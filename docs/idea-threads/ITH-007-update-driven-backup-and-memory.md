@@ -2192,7 +2192,8 @@ Source inspection showed that the explicit image setting admitted the pipeline
 while the ordinary/Library resolver set was still hidden behind the unrelated
 graph-replay preference.
 
-Draft PR #159 at head `cd49514` removes only that manual-bootstrap coupling.
+Draft PR #159 includes code commit `cd49514`, which removes only that
+manual-bootstrap coupling.
 The existing exact route, verified-raw, owner-context, durable-output,
 four-active-attempt, shared byte-budget and no-retry limits remain unchanged.
 Focused tests, the full-suite union, TypeScript, lint, formatting, production
@@ -2476,4 +2477,4 @@ the exact draft-PR head is installed.
 - S72 — local receipt `CLAUDE-MANUAL-BASELINE-20261127`; visibility: local-only; 12-target aggregate, preserve-only File/Obsidian hash-length reconciliation, no raw content or identifiers
 - S73 — [Claude manual baseline and Artifact route acceptance](../../STATUS.md#claude-manual-baseline-and-artifact-route-acceptance)
 - S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
-- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), head `cd49514`; replay-independent manual attachment wiring, installed canary and final gates pending
+- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed canary and final gates pending
