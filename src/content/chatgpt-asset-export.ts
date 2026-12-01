@@ -145,12 +145,12 @@ export interface ChatGptAssetExportDependencies {
   observeInterpreterResolvers?: (
     context: ChatGptAssetExportContext
   ) => Promise<ChatGptAssetResolverObservation>;
-  /** Strict replay only: a metric probe before passive observation, never acquisition. */
+  /** Optional metric probe before passive observation; it never acquires bytes. */
   observeActiveResolvers?: (
     context: ChatGptAssetExportContext,
     eligibleAssetIds: readonly string[]
   ) => Promise<ChatGptAssetResolverObservation>;
-  /** Separate single-item route, called sequentially at most four times in strict replay. */
+  /** Separate single-item route, called sequentially at most four times per bounded export. */
   resolveActiveAsset?: (
     context: ChatGptAssetExportContext,
     item: ChatGptActiveAssetPlanItem
