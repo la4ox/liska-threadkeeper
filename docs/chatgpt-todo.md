@@ -1502,3 +1502,9 @@ add XHR/DOM/all-network capture by reflex. The next separately reviewed evidence
 must distinguish another page transport/path from worker/server-rendered or
 hydrated data. Only that evidence may justify a new narrow observer. Account
 baseline, update discovery and scheduling remain gated.
+
+PR #161's exact reviewed head `8c88b38` passed CI, Code Review and Security
+Review without findings and merged as `ba1e69e`; reviewed-head ancestry was
+verified. Retain the no-candidate fetch window as transport-specific negative
+evidence. Next perform a source-backed transport/path audit; do not add generic
+XHR or network capture.

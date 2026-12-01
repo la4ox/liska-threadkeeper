@@ -2339,6 +2339,14 @@ contract; it must not become generic network capture.
 Trigger: repository-safe evidence identifies one narrower current transport or
 route family worth observing without reading chat content or identifiers.
 
+### E74 — PR #161 merges the fetch-only negative evidence gate
+
+Exact reviewed head `8c88b38` passed CI, Code Review and Security Review without
+findings and merged into `main` as `ba1e69e`. A fresh fetch proved reviewed-head
+ancestry and the current-head review-thread set was empty. The merge accepts the
+armed fetch-only negative observation; it does not establish current transport,
+request grammar or authenticated scope.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2507,6 +2515,7 @@ route family worth observing without reading chat content or identifiers.
 - [evidence] E73: the installed fetch observer reached birth, pinned MAIN and ready, then closed cleanly without one qualifying conversation-family fetch #local-only
 - [decision] D45: keep the negative fetch window transport-specific and require a new hypothesis before any XHR or broader observation
 - [tail] T39: distinguish another page transport/path from worker/server-rendered or hydrated data before adding a new observer
+- [evidence] E74: PR #161 merged the reviewed fetch-only gate cleanly while transport, grammar and scope stayed unresolved
 
 ## Relations
 
@@ -2599,3 +2608,4 @@ route family worth observing without reading chat content or identifiers.
 - S79 — [PR #160](https://github.com/la4ox/liska-threadkeeper/pull/160), exact reviewed head `100fe3d`, merged main `6b1dcf5`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S80 — [ADR-090: Observe one ChatGPT conversation-family fetch request shape](../adr/090-chatgpt-request-grammar-observation.md)
 - S81 — local receipt `LISKA-CHATGPT-REQUEST-GRAMMAR-20261202`; visibility: local-only; installed aggregate, three true milestones, terminal page timeout and confirmed cleanup only
+- S82 — [PR #161](https://github.com/la4ox/liska-threadkeeper/pull/161), exact reviewed head `8c88b38`, merged main `ba1e69e`; CI/Code/Security Review clean, zero review threads, ancestry verified

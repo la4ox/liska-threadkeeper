@@ -7348,3 +7348,10 @@ repository statements from 555 to 592 (+37), sufficient even at the lower edge
 of the rounded CI percentage; every originally identified request-grammar line
 is covered except one structurally unreachable defensive catch. A new exact-head
 CI/review cycle remains required.
+
+PR #161's exact reviewed head `8c88b38` passed CI, Code Review and Security
+Review without findings and merged into `main` as `ba1e69e`. A fresh fetch
+proved reviewed-head ancestry; review threads were empty and merge state was
+clean. This accepts the transport-specific negative fetch evidence, not current
+ChatGPT list grammar or account scope. The next slice must establish a narrower
+source-backed transport/path hypothesis before any new observer.
