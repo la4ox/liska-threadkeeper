@@ -122,6 +122,8 @@ function buildPopupDom(): void {
   ).join('\n');
 
   document.body.innerHTML = `
+    <button id="probeChatGptScopeSchemaBtn" type="button"></button>
+    <div id="chatGptScopeSchemaEvidence" hidden></div>
     <section id="obsidianSettings">
       <div class="api-key-wrapper">
         <input type="password" id="apiKey" />

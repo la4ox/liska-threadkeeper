@@ -1164,6 +1164,23 @@
   "settings_probeClaudeLists": {
     "message": "Claude のリストを確認"
   },
+  "chatGptScopeSchemaAction": {
+    "message": "ChatGPT の一覧レスポンスのヘッダー名を確認"
+  },
+  "chatGptScopeSchemaHelp": {
+    "message": "ChatGPT タブを選択した状態で、一時タブの応答を 1 件観測します。値やコンテンツは保存しません。このポップアップを閉じると結果が失われる場合があります。"
+  },
+  "chatGptScopeSchemaRunning": {
+    "message": "一時タブの ChatGPT ページによる一覧応答を待っています。"
+  },
+  "chatGptScopeSchemaObserved": {
+    "message": "候補スキーマを観測しました（HTTP 200、JSON、ヘッダー名 $COUNT$ 件）。スコープは確定していません。",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "chatGptScopeSchemaStopped": {
+    "message": "候補スキーマは記録されませんでした：$REASON$。スコープは確定していません。",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "会話内容を書き出さず、選択中の Claude チャットでアクティブ／アーカイブ済みリストの限定メタデータを確認します"
   },

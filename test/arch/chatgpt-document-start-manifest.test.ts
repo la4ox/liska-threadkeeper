@@ -52,4 +52,30 @@ describe('ChatGPT document-start manifest entry', () => {
       js: ['src/content/index.ts'],
     });
   });
+
+  it('runs one separate top-frame isolated birth witness before the ordered MAIN entry', () => {
+    const scripts = manifest.content_scripts as ContentScript[];
+    const witness = {
+      matches: ['https://chatgpt.com/*'],
+      js: ['src/content/capture/chatgpt-scope-schema-birth.iife.ts'],
+      run_at: 'document_start',
+      world: 'ISOLATED',
+      all_frames: false,
+    };
+    const isolated = scripts.filter(
+      script =>
+        script.run_at === 'document_start' &&
+        script.world === 'ISOLATED' &&
+        Array.isArray(script.matches) &&
+        script.matches.includes('https://chatgpt.com/*')
+    );
+    expect(isolated).toEqual([witness]);
+    expect(scripts.indexOf(isolated[0])).toBeLessThan(
+      scripts.findIndex(
+        script =>
+          Array.isArray(script.js) &&
+          script.js.includes('src/content/capture/chatgpt-document-start.ts')
+      )
+    );
+  });
 });

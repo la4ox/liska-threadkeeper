@@ -93,6 +93,7 @@ import {
   isDotsSchemaProbeResponse,
 } from '../lib/dots-schema-probe-contract';
 import { isAuthorizedDotsSchemaProbeSender, probeDotsSchemaInActiveTab } from './dots-schema-probe';
+import { routeChatGptScopeSchema } from './chatgpt-scope-schema-route';
 import {
   isAuthorizedClaudeListProbeSender,
   probeClaudeListsInActiveTab,
@@ -363,6 +364,9 @@ chrome.runtime.onMessage.addListener(
     // Entry admission for these closed routes shares one own action descriptor.
     // Collectors must see the original envelope, including any invalid extra fields.
     const entryAction = readOwnPropertyDescriptor(message, 'action');
+    if (entryAction?.value === 'probeChatGptScopeSchema') {
+      return routeChatGptScopeSchema(message, sender, sendResponse, hasScriptingPermission);
+    }
     const catalogRoute = routeAccountCatalogMessage(
       message,
       entryAction,

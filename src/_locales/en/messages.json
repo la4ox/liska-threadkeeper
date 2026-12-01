@@ -1283,6 +1283,23 @@
   "settings_probeClaudeLists": {
     "message": "Inspect Claude lists"
   },
+  "chatGptScopeSchemaAction": {
+    "message": "Inspect ChatGPT list header names"
+  },
+  "chatGptScopeSchemaHelp": {
+    "message": "With a ChatGPT tab selected, observe one page response in a temporary tab. No values or content are kept. Closing this popup may lose the result."
+  },
+  "chatGptScopeSchemaRunning": {
+    "message": "Waiting for the temporary ChatGPT page’s own list response."
+  },
+  "chatGptScopeSchemaObserved": {
+    "message": "Candidate schema observed (HTTP 200, JSON, $COUNT$ header names). No scope admitted.",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "chatGptScopeSchemaStopped": {
+    "message": "No candidate schema recorded: $REASON$. No scope admitted.",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "Inspect bounded active and archived list metadata in the selected Claude chat without exporting content"
   },

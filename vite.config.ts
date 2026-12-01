@@ -7,6 +7,7 @@ import manifest from './src/manifest.json' with { type: 'json' };
 
 const outDir = 'dist';
 const localesDir = resolve(import.meta.dirname, 'src/_locales');
+const scopeBirthWitness = 'src/content/capture/chatgpt-scope-schema-birth.iife.ts';
 // The browser export eagerly touches document, including in CRXJS worker
 // chunks. Pin only this package to its equivalent DOM-free table decoder.
 const pureCharacterReferenceDecoder = normalizePath(
@@ -42,7 +43,19 @@ export default defineConfig(({ command }) => {
       ],
     },
     plugins: [
-      crx({ manifest }),
+      crx({
+        // CRXJS serves content scripts through asynchronous dev loaders. Never
+        // let one masquerade as a synchronous birth witness outside the build.
+        manifest:
+          command === 'build'
+            ? manifest
+            : {
+                ...manifest,
+                content_scripts: manifest.content_scripts.filter(
+                  entry => !entry.js.includes(scopeBirthWitness)
+                ),
+              },
+      }),
       {
         name: 'liska-copy-locales',
         configResolved(config) {

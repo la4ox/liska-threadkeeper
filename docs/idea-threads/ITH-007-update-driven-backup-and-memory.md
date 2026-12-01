@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-01
+last_turn: 2026-12-02
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -2059,6 +2059,11 @@ detail/File baseline work.
 Trigger: explicit ChatGPT scope evidence and the complete fresh installed
 regression pass are available.
 
+Current state: E70 closes the fresh installed attachment regression. E71 adds a
+fail-closed installed scope-schema gate, but its exact historical list request
+was not observed within one bounded run. T36 therefore remains open; timeout is
+not scope evidence.
+
 ### E66 — PR-3 wires explicit local slots to a single-scope Claude collector
 
 On base main `961c109` (including PR #153 slots/owners and PR #154 offline
@@ -2218,6 +2223,10 @@ honestly `not-attempted`. This proves the tested
 manual authority no longer depends on replay; it does not prove complete asset
 coverage, another account, natural raw capture above 16 MiB or automation.
 
+The exact reviewed head passed CI, Code Review and Security Review without
+findings and merged as `fb60d33`; ancestry verification proves the reviewed
+commit is contained in current main.
+
 ### X7 — Do not require experimental graph replay to honor image export
 
 Making users enable replay, or silently enabling it for them, would make an
@@ -2242,12 +2251,51 @@ Evidence: E69, E70
 
 ### T37 — Accept the replay-independent installed candidate
 
-The installed replay-off asset canary is fulfilled by E70. Retain the exact
-candidate evidence and require clean current-head CI, Code Review and Security
-Review before merge.
+Fulfilled by E70 and merge `fb60d33`. Retain the installed receipt and exact
+reviewed-head ancestry while authenticated ChatGPT scope remains separate.
 
-Trigger: promote the exact accepted documentation head to Ready only after its
-GitHub gates are current and clean.
+Trigger: none; the installed and GitHub gates are complete.
+
+### E71 — Installed scope-schema gate stops without inventing evidence
+
+ADR-089 adds one explicit popup action that can retain only bounded response
+header names from the page's own exact ordinary-list request. A synchronous
+top-frame ISOLATED birth witness records only whether the document began at the
+nonce marker. Chrome's returned top-frame document ID is pinned before any MAIN
+reader, so a root-born replacement that restores the marker cannot forge the
+receipt. No permission, host access, web-accessible resource, request-header
+value, response value beyond bounded `content-type` → JSON classification,
+response body, storage, scope key, catalog or retry was added.
+
+The reviewed production build and installed Comet directory matched aggregate
+SHA-256 `7204ec707e6f5749650eb1a635a2c5a110aa77a0a1b38c060549372384a50783`.
+One trusted click on the authenticated ChatGPT root opened one inactive
+temporary tab, entered the waiting state and stopped `timed-out`. The popup
+recorded no candidate schema, retained unresolved scope, and cleanup removed
+the temporary tab. The live receipt proves only installed dispatch, one tab,
+terminal UI and cleanup; it does not expose whether witness/pin completed before
+the deadline. Those boundaries are accepted by tests and review. The timeout
+does not prove the historical exact query is current or that list/scope headers
+are absent.
+
+### D44 — Preserve timeout as non-evidence and do not broaden the run
+
+Keep `scopeBinding: unresolved`. Do not retry, relax the query, inspect values,
+fall back to session endpoints or admit a catalog from E71. Treat the missing
+exact response as a separate request-grammar evidence problem.
+
+Evidence: E71
+
+### T38 — Observe the current ChatGPT page-owned list grammar separately
+
+Use a separately reviewed, content-free observation to identify the current
+native list path and bounded query-name/value-class grammar. It must not read
+body content or secret values, synthesize provider requests, persist a receipt
+or enumerate chats. Only observed current grammar may revise the exact
+header-name probe.
+
+Trigger: one explicit installed run yields bounded, source-linked request-shape
+evidence with no provider dispatch added by Liska.
 
 ## Observations
 
@@ -2322,7 +2370,7 @@ GitHub gates are current and clean.
 - [evidence] E67: PR #155 is merged with clean current-head gates; installed current-account slot adoption and same-scope observation pass with safe aggregates and no detail/download/write, while identity, isolation, completeness and exhaustive visual QA remain unproved #live
 - [evidence] E68: one bounded 12-target manual baseline preserved 12 raw/manifest pairs and 9 nonempty canonical/Markdown pairs, with 3 honest empty targets, 42 files total and per-capture File/Obsidian hash-length parity; account completeness, attachments, iframe bytes and resumable automation remain unproved #live
 - [evidence] E69: one installed ChatGPT matrix passed ordinary, long, selected, all-branches, preview, stop and append-no-op paths; the same image chat proved 0/6 assets with replay off versus four exact JPEG/PNG assets with replay on, while the replay-independent candidate still awaits its installed canary #live
-- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; two records remained honestly not-attempted #live
+- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; exact-head GitHub gates passed and the reviewed head merged with verified ancestry #live
 - [rejected] X1: a full daily reopen or fixed list is not a trustworthy default change detector
 - [rejected] X2: collapsing archive evidence and living memory would give inference silent rewrite authority
 - [rejected] X3: detail timestamps and synthetic list schemas are not trustworthy discovery watermarks
@@ -2409,7 +2457,10 @@ GitHub gates are current and clean.
 - [tail] T34: fulfilled locally by E65/D40 with explicit offline copy-only adoption; production wiring and GitHub gates remain separate
 - [tail] T35: fulfilled by the installed current-account canary E67; preserve its no-write and non-completeness limits, with spare-account/KYC still deferred
 - [tail] T36: establish ChatGPT scope separately and pass a fresh installed regression matrix after Claude before detail/File baseline work
-- [tail] T37: installed replay-off acquisition is fulfilled; retain the evidence and close exact-head GitHub gates before merge
+- [tail] T37: fulfilled by E70 and merge `fb60d33`; retain the installed receipt and reviewed-head ancestry
+- [evidence] E71: the installed names-only scope-schema gate timed out without a candidate schema, retained unresolved scope and cleaned its temporary tab #local-only
+- [decision] D44: preserve the timeout as non-evidence; do not retry, broaden, inspect values or admit scope from it
+- [tail] T38: separately observe the current page-owned list request grammar before revising the exact header-name probe
 
 ## Relations
 
@@ -2495,5 +2546,7 @@ GitHub gates are current and clean.
 - S72 — local receipt `CLAUDE-MANUAL-BASELINE-20261127`; visibility: local-only; 12-target aggregate, preserve-only File/Obsidian hash-length reconciliation, no raw content or identifiers
 - S73 — [Claude manual baseline and Artifact route acceptance](../../STATUS.md#claude-manual-baseline-and-artifact-route-acceptance)
 - S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
-- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed acceptance in S76, final GitHub gates pending
+- S75 — [PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), exact reviewed head `65414c6`, merged main `fb60d33`; current-head CI/Code/Security Review clean and ancestry verified
 - S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
+- S77 — [ADR-089: Observe ChatGPT list response header names without admitting scope](../adr/089-chatgpt-list-scope-schema-observation.md)
+- S78 — local receipt `LISKA-CHATGPT-SCOPE-SCHEMA-20261202`; visibility: local-only; installed inventory aggregate, terminal timeout, unresolved scope and cleanup only
