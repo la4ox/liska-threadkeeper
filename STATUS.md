@@ -7174,7 +7174,7 @@ original acquisition and destination reconciliation. Nested/tool files,
 generated Artifact downloads, isolated frames, account completeness,
 runner/scheduler and cross-account behavior remain separate.
 
-## PR #159 ChatGPT replay-independent attachment candidate — 2026-12-01
+## PR #159 ChatGPT replay-independent attachment installed acceptance — 2026-12-01
 
 A fresh installed regression on current main `4670a78` covered ordinary
 current capture plus immediate re-export, a 6,416-node long graph, one explicit
@@ -7209,12 +7209,31 @@ the affected 61 files / 1,521 tests passed. TypeScript, full lint with zero
 errors and the existing warnings, formatting, diff checks, production build
 and independent review are clean.
 
-The candidate build is installed and the original settings are restored:
-image export remains enabled, while append and experimental replay are off.
-The post-fix replay-off canary is still pending because an unrelated Windows
-firewall prompt for an existing `wacs` process blocks Comet and is deliberately
-not automated. PR #159 remains draft; its exact-head CI is running. Do not mark
-this slice accepted, Ready or mergeable until that canary produces the same
-four verified binaries, the receipt is recorded, and current-head CI, Code
-Review and Security Review are clean. Authenticated ChatGPT scope remains the
-next separate gate before any owner-bound baseline runner or scheduler.
+The first post-fix attempt produced another 0/6 capture because Comet's unpacked
+extension still pointed at a separate older `dist`; Reload had correctly
+reloaded that stale directory rather than the worktree build. Comet's exact
+loaded path was then read from its own profile settings. The current 66-file /
+6,220,170-byte build was installed there through an independently verified
+stream-copy stage after Windows exposed a false-positive hard-link condition in
+the conservative updater. Source and installed inventories matched aggregate
+SHA-256 `c2a4859c562c22683fd26a5acae51289b53a3433714f5782bd3c3025a59ca64f`;
+the previous build remains in a unique rollback. Only Liska and the selected
+ChatGPT tab were reloaded. Original settings remained image export on, append
+off and experimental replay off.
+
+The valid installed replay-off canary created capture
+`capture-chatgpt-e20c4c4d-d39b-4f22-a532-d6f8460f2ff0`. It fetched the same two
+JPEG and two PNG assets as the replay-on control and left the same two records
+honestly `not-attempted`. All four physical files matched manifest lengths,
+signatures and SHA-256 in File and Obsidian. All seven common files matched
+between destinations; graph, messages and branches were complete; active
+resolver evidence reported selected/completed/observed 4/4 with no unknown
+dispatch or reported resolver failure. File-only HTML/text indexes and receipts
+matched their declared bytes and hashes. Temporary resolver tabs closed cleanly.
+
+This accepts replay-independent bounded attachment acquisition for the tested
+manual ChatGPT path. It does not claim complete assets, another MIME family,
+natural raw capture above 16 MiB, authenticated account scope, baseline
+execution, update discovery or scheduler authority. PR #159 remains draft
+until the final documentation head has clean current-head CI, Code Review and
+Security Review; authenticated ChatGPT scope remains the next separate gate.

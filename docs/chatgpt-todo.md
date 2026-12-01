@@ -1440,9 +1440,14 @@ JPEG/PNG assets with destination parity and left two honestly not-attempted.
 Draft PR #159 makes the existing bounded resolver set follow the explicit image
 setting while preserving all route, owner, budget, attempt and no-retry limits.
 
-Before PR #159 becomes Ready, repeat the installed canary with replay off and
-require the same four physical binaries and finalized destination evidence.
-Then require exact-head CI, Code Review and Security Review. After this
-regression slice merges, return to authenticated ChatGPT scope admission;
-account-wide baseline execution, update discovery and the scheduler remain
-separate later gates.
+The exact installed-path replay-off canary now fetches the same two JPEG and two
+PNG assets as the replay-on control. Four physical binaries match lengths,
+signatures and SHA-256 in File and Obsidian; 7/7 common files match, resolver
+evidence is 4/4 with no reported failure, and two records remain honestly
+not-attempted. This closes the tested hidden-coupling defect without widening
+families or limits.
+
+Before PR #159 merges, require clean exact-head CI, Code Review and Security
+Review. After this regression slice merges, return to authenticated ChatGPT
+scope admission; account-wide baseline execution, update discovery and the
+scheduler remain separate later gates.

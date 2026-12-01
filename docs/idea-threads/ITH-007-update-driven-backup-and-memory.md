@@ -2200,6 +2200,24 @@ Focused tests, the full-suite union, TypeScript, lint, formatting, production
 build and independent review pass. A post-fix installed replay-off canary and
 current-head GitHub gates are still required before merge.
 
+### E70 — Exact installed-path canary closes replay-independent acquisition
+
+The first apparent post-fix failure was not code evidence: Comet reloaded a
+separate stale installed `dist`, so the resulting 0/6 capture repeated the old
+behavior. After resolving Comet's exact unpacked source, the 66-file candidate
+was installed through a verified independent-byte stage with the previous
+directory retained as rollback. Source and installed aggregate hashes matched.
+
+With image export enabled, append disabled and experimental replay disabled,
+the valid installed candidate entered the active resolver route and fetched
+the same two JPEG and two PNG assets as the replay-on control. All four lengths,
+signatures and SHA-256 values matched in File and Obsidian; all seven common
+capture files matched. Resolver evidence reported selected/completed/observed
+4/4 with no unknown dispatch or reported failure. Two records remained
+honestly `not-attempted`. This proves the tested
+manual authority no longer depends on replay; it does not prove complete asset
+coverage, another account, natural raw capture above 16 MiB or automation.
+
 ### X7 — Do not require experimental graph replay to honor image export
 
 Making users enable replay, or silently enabling it for them, would make an
@@ -2220,17 +2238,16 @@ ordinary/Library/interpreter resolver set. Experimental replay continues to
 control only graph-capture strategy. Do not add MIME families, retries,
 fallback fan-out, wider budgets, account enumeration or scheduler authority.
 
-Evidence: E69
+Evidence: E69, E70
 
 ### T37 — Accept the replay-independent installed candidate
 
-Repeat the same image conversation with the candidate installed, image export
-enabled and replay disabled. Require the same four verified JPEG/PNG assets,
-destination-finalized manifests and physical hash parity, then clean exact-head
-CI, Code Review and Security Review before merge.
+The installed replay-off asset canary is fulfilled by E70. Retain the exact
+candidate evidence and require clean current-head CI, Code Review and Security
+Review before merge.
 
-Trigger: the unrelated Windows permission dialog no longer blocks Comet and
-the exact draft-PR head is installed.
+Trigger: promote the exact accepted documentation head to Ready only after its
+GitHub gates are current and clean.
 
 ## Observations
 
@@ -2305,6 +2322,7 @@ the exact draft-PR head is installed.
 - [evidence] E67: PR #155 is merged with clean current-head gates; installed current-account slot adoption and same-scope observation pass with safe aggregates and no detail/download/write, while identity, isolation, completeness and exhaustive visual QA remain unproved #live
 - [evidence] E68: one bounded 12-target manual baseline preserved 12 raw/manifest pairs and 9 nonempty canonical/Markdown pairs, with 3 honest empty targets, 42 files total and per-capture File/Obsidian hash-length parity; account completeness, attachments, iframe bytes and resumable automation remain unproved #live
 - [evidence] E69: one installed ChatGPT matrix passed ordinary, long, selected, all-branches, preview, stop and append-no-op paths; the same image chat proved 0/6 assets with replay off versus four exact JPEG/PNG assets with replay on, while the replay-independent candidate still awaits its installed canary #live
+- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; two records remained honestly not-attempted #live
 - [rejected] X1: a full daily reopen or fixed list is not a trustworthy default change detector
 - [rejected] X2: collapsing archive evidence and living memory would give inference silent rewrite authority
 - [rejected] X3: detail timestamps and synthetic list schemas are not trustworthy discovery watermarks
@@ -2391,7 +2409,7 @@ the exact draft-PR head is installed.
 - [tail] T34: fulfilled locally by E65/D40 with explicit offline copy-only adoption; production wiring and GitHub gates remain separate
 - [tail] T35: fulfilled by the installed current-account canary E67; preserve its no-write and non-completeness limits, with spare-account/KYC still deferred
 - [tail] T36: establish ChatGPT scope separately and pass a fresh installed regression matrix after Claude before detail/File baseline work
-- [tail] T37: accept the replay-independent installed candidate through a replay-off asset canary and exact-head GitHub gates
+- [tail] T37: installed replay-off acquisition is fulfilled; retain the evidence and close exact-head GitHub gates before merge
 
 ## Relations
 
@@ -2477,4 +2495,5 @@ the exact draft-PR head is installed.
 - S72 — local receipt `CLAUDE-MANUAL-BASELINE-20261127`; visibility: local-only; 12-target aggregate, preserve-only File/Obsidian hash-length reconciliation, no raw content or identifiers
 - S73 — [Claude manual baseline and Artifact route acceptance](../../STATUS.md#claude-manual-baseline-and-artifact-route-acceptance)
 - S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
-- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed canary and final gates pending
+- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed acceptance in S76, final GitHub gates pending
+- S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
