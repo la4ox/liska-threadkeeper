@@ -7283,3 +7283,10 @@ passed 389 files / 13,127 tests and exposed one stale LF-source pin for the
 type-only `src/lib/messaging.ts` extension; updating only that exact pin made the
 previously failed harness pass 18/18. The earlier 389-file inputs were otherwise
 unchanged.
+
+PR #160's exact reviewed head `100fe3d` passed CI, Code Review and Security
+Review without findings and merged into `main` as `6b1dcf5`. A fresh fetch
+proved the reviewed head is an ancestor of the merge commit; review threads were
+empty and merge state was clean. This accepts the bounded names-only gate and
+its honest installed timeout. It does not establish ChatGPT account scope or
+current list grammar; those remain the next separate evidence slice.

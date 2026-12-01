@@ -1474,3 +1474,8 @@ list request path and bounded query-name/value-class grammar without reading
 content or secret values and without sending a provider request. Only observed
 current grammar may revise the exact names-only probe. Account-wide baseline,
 update discovery and the scheduler remain gated.
+
+PR #160's exact reviewed head `100fe3d` passed CI, Code Review and Security
+Review without findings and merged as `6b1dcf5`; reviewed-head ancestry was
+verified. Preserve the timeout as non-evidence. Continue only with the separate
+current list-grammar observation gate.

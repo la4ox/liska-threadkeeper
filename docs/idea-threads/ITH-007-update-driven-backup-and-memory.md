@@ -2297,6 +2297,14 @@ header-name probe.
 Trigger: one explicit installed run yields bounded, source-linked request-shape
 evidence with no provider dispatch added by Liska.
 
+### E72 — PR #160 merges the bounded scope-schema gate without admitting scope
+
+Exact reviewed head `100fe3d` passed CI, Code Review and Security Review without
+findings and merged into `main` as `6b1dcf5`. A fresh fetch proved reviewed-head
+ancestry; the current-head review-thread set was empty. The merge accepts the
+explicit names-only gate and installed terminal timeout, not authenticated
+scope or current request grammar.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2461,6 +2469,7 @@ evidence with no provider dispatch added by Liska.
 - [evidence] E71: the installed names-only scope-schema gate timed out without a candidate schema, retained unresolved scope and cleaned its temporary tab #local-only
 - [decision] D44: preserve the timeout as non-evidence; do not retry, broaden, inspect values or admit scope from it
 - [tail] T38: separately observe the current page-owned list request grammar before revising the exact header-name probe
+- [evidence] E72: PR #160 merged the reviewed names-only gate cleanly while scope and current request grammar stayed unresolved
 
 ## Relations
 
@@ -2550,3 +2559,4 @@ evidence with no provider dispatch added by Liska.
 - S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
 - S77 — [ADR-089: Observe ChatGPT list response header names without admitting scope](../adr/089-chatgpt-list-scope-schema-observation.md)
 - S78 — local receipt `LISKA-CHATGPT-SCOPE-SCHEMA-20261202`; visibility: local-only; installed inventory aggregate, terminal timeout, unresolved scope and cleanup only
+- S79 — [PR #160](https://github.com/la4ox/liska-threadkeeper/pull/160), exact reviewed head `100fe3d`, merged main `6b1dcf5`; CI/Code/Security Review clean, zero review threads, ancestry verified
