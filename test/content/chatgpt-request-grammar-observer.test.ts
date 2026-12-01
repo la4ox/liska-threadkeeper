@@ -34,6 +34,17 @@ function sandbox(fetch = vi.fn(() => Promise.resolve(new Response())), href = ma
 }
 
 describe('ChatGPT fetch-only request grammar', () => {
+  it('rejects malformed marker nonces and fails closed when the hook slot cannot be created', () => {
+    const malformed = sandbox(undefined, marker.replace(nonce, `${nonce.slice(0, -1)}A`));
+    expect(malformed.arm()).toEqual({ kind: 'inert' });
+    expect(malformed.page.setTimeout).not.toHaveBeenCalled();
+
+    const locked = sandbox();
+    Object.preventExtensions(locked.page);
+    expect(locked.arm()).toEqual({ kind: 'error', code: 'hook-state-failed' });
+    expect(Object.getOwnPropertyDescriptor(locked.page, slot)).toBeUndefined();
+  });
+
   it('forwards the exact receiver, all arguments, and opaque return value; never checks then or response', () => {
     const read = vi.fn(() => {
       throw new Error('PRIVATE_RESULT');
@@ -176,6 +187,73 @@ describe('ChatGPT fetch-only request grammar', () => {
       terminal: { candidate: { unknownNamePresent: true, ambiguousRawEncoding: false } },
     });
     expect(probe.wire()).not.toMatch(/PRIVATE|unknown|%ff/);
+  });
+
+  it('marks invalid method tokens unavailable and never consults an inherited method', () => {
+    const invalid = sandbox();
+    invalid.arm();
+    invalid.invoke([ordinary, { method: 'GET with credentials' }]);
+    expect(invalid.result()).toMatchObject({
+      kind: 'terminal',
+      terminal: { status: 'observed', candidate: { method: 'unavailable' } },
+    });
+
+    const inherited = sandbox();
+    inherited.arm();
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, 'method');
+    try {
+      Object.defineProperty(Object.prototype, 'method', {
+        value: 'POST',
+        configurable: true,
+      });
+      inherited.invoke([ordinary, {}]);
+    } finally {
+      if (previous) Object.defineProperty(Object.prototype, 'method', previous);
+      else delete (Object.prototype as { method?: unknown }).method;
+    }
+    expect(inherited.result()).toMatchObject({
+      kind: 'terminal',
+      terminal: { status: 'observed', candidate: { method: 'unavailable' } },
+    });
+  });
+
+  it('reports route changes and a throwing location getter without observing the request', () => {
+    const changed = sandbox();
+    changed.arm();
+    changed.page.location.href = `${root}c/PRIVATE_NAVIGATION`;
+    changed.invoke([ordinary]);
+    changed.page.location.href = root;
+    expect(changed.result()).toEqual({
+      kind: 'terminal',
+      terminal: { status: 'stopped', code: 'navigation-changed' },
+    });
+
+    const throwing = sandbox();
+    throwing.arm();
+    Object.defineProperty(throwing.page.location, 'href', {
+      configurable: true,
+      get() {
+        throw new Error('PRIVATE_LOCATION');
+      },
+    });
+    expect(throwing.result()).toEqual({ kind: 'route-mismatch' });
+    expect(throwing.wire()).toBe('liska-chatgpt-request-grammar-wire/1:route-mismatch');
+  });
+
+  it('removes only its own wrapper when fetch was inherited', () => {
+    const probe = sandbox();
+    const original = probe.page.fetch;
+    delete probe.page.fetch;
+    Object.setPrototypeOf(probe.page, { fetch: original });
+    expect(Object.hasOwn(probe.page, 'fetch')).toBe(false);
+    expect(probe.arm()).toEqual({ kind: 'ready' });
+    probe.invoke([ordinary]);
+    expect(Object.hasOwn(probe.page, 'fetch')).toBe(false);
+    expect(probe.page.fetch).toBe(original);
+    expect(probe.result()).toMatchObject({
+      kind: 'terminal',
+      terminal: { status: 'observed' },
+    });
   });
 
   it.each([

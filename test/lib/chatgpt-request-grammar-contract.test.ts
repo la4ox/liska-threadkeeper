@@ -110,6 +110,52 @@ describe('request grammar closed primitives', () => {
     expect(getter).not.toHaveBeenCalled();
   });
 
+  it('rejects sparse query arrays and cleanup states inconsistent with a stop code', () => {
+    const sparse = new Array(1);
+    expect(
+      snapshotChatGptRequestGrammarResult({
+        ...observations,
+        candidate: { ...observations.candidate, knownQuery: sparse },
+      })
+    ).toBeUndefined();
+
+    const { candidate: _candidate, ...base } = observations;
+    expect(
+      snapshotChatGptRequestGrammarResult({
+        ...base,
+        status: 'stopped',
+        code: 'page-timeout',
+        cleanup: 'failed',
+      })
+    ).toBeUndefined();
+  });
+
+  it('validates birth and document-replacement milestones in both directions', () => {
+    const { candidate: _candidate, ...base } = observations;
+    const stopped = (code: string, overrides: Record<string, unknown> = {}) =>
+      snapshotChatGptRequestGrammarResult({
+        ...base,
+        birthVerified: false,
+        mainReaderReached: false,
+        observerReady: false,
+        cleanup: 'closed',
+        status: 'stopped',
+        code,
+        ...overrides,
+      });
+
+    expect(stopped('birth-unavailable')).toMatchObject({ code: 'birth-unavailable' });
+    expect(
+      stopped('birth-unavailable', { birthVerified: true, mainReaderReached: false })
+    ).toBeUndefined();
+    expect(stopped('birth-unavailable', { cleanup: 'not-created' })).toBeUndefined();
+    expect(stopped('document-replaced')).toBeUndefined();
+    expect(stopped('document-replaced', { birthVerified: true })).toMatchObject({
+      code: 'document-replaced',
+      birthVerified: true,
+    });
+  });
+
   it('freezes only the selected exact ChatGPT target and admits its action envelope by value', () => {
     const tab = { id: 1, windowId: 9, active: true, url: 'https://chatgpt.com/c/PRIVATE' };
     const active = selectedChatGptRequestGrammarTarget([tab]);
@@ -143,5 +189,13 @@ describe('request grammar closed primitives', () => {
     expect(
       selectedChatGptRequestGrammarTarget([{ ...tab, url: 'https://chatgpt.com.invalid/' }])
     ).toBeUndefined();
+    for (const target of [
+      { ...active, tabId: '1' },
+      { ...active, windowId: '9' },
+      { ...active, url: 9 },
+    ])
+      expect(
+        snapshotChatGptRequestGrammarAction({ action: envelope.action, target })
+      ).toBeUndefined();
   });
 });

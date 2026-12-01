@@ -7338,3 +7338,13 @@ The deliberate safety-over-liveness
 residual is that a Chrome `tabs.remove` which never settles can keep this action
 blocked until service-worker restart rather than falsely reporting `closed` or
 opening a second tab.
+
+PR #161's first CI run completed the test suite but reported global statement
+coverage `94.92%` below the existing `95%` gate. The threshold and source were
+left unchanged. Five request-grammar test files now exercise the real serialized
+reader, route rejection, late-cleanup, hostile method/navigation, contract and
+popup failure branches: 79/79 pass. Targeted instrumentation increased covered
+repository statements from 555 to 592 (+37), sufficient even at the lower edge
+of the rounded CI percentage; every originally identified request-grammar line
+is covered except one structurally unreachable defensive catch. A new exact-head
+CI/review cycle remains required.

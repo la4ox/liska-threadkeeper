@@ -105,4 +105,22 @@ describe('request grammar ephemeral popup', () => {
     expect(f.output.innerHTML).not.toContain('PRIVATE_SENTINEL');
     expect(sendMessage).toHaveBeenCalledOnce();
   });
+
+  it('renders a fixed invalid receipt when active-tab lookup or dispatch rejects', async () => {
+    const f = fixture();
+    vi.mocked(sendMessage).mockRejectedValueOnce(new Error('PRIVATE_DISPATCH_FAILURE'));
+    f.click();
+    await vi.waitFor(() => expect(f.output.textContent).toContain('result-invalid'));
+    expect(f.output.textContent).not.toContain('PRIVATE_DISPATCH_FAILURE');
+    expect(f.button.disabled).toBe(false);
+    expect(sendMessage).toHaveBeenCalledOnce();
+
+    f.query.mockRejectedValueOnce(new Error('PRIVATE_QUERY_FAILURE'));
+    f.output.textContent = 'query-pending';
+    f.click();
+    await vi.waitFor(() => expect(f.output.textContent).toContain('result-invalid'));
+    expect(f.output.textContent).not.toContain('PRIVATE_QUERY_FAILURE');
+    expect(f.button.disabled).toBe(false);
+    expect(sendMessage).toHaveBeenCalledOnce();
+  });
 });

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createContext, runInContext } from 'node:vm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   probeChatGptRequestGrammar,
@@ -79,7 +80,87 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('serialized request grammar readers', () => {
+  it('accepts only a capped primitive birth latch from an immutable descriptor', () => {
+    const key = '__liskaChatGptRequestGrammarBirth';
+    const nativeDescriptor = Object.getOwnPropertyDescriptor;
+    expect(nativeDescriptor(globalThis, key)).toBeUndefined();
+    expect(readChatGptRequestGrammarBirth()).toBeNull();
+
+    const descriptorSpy = vi
+      .spyOn(Object, 'getOwnPropertyDescriptor')
+      .mockImplementation((object, property) =>
+        object === globalThis && property === key
+          ? {
+              value: birth,
+              writable: false,
+              enumerable: false,
+              configurable: false,
+            }
+          : nativeDescriptor(object, property)
+      );
+    expect(readChatGptRequestGrammarBirth()).toBe(birth);
+    descriptorSpy.mockRestore();
+
+    const serialized = `(${readChatGptRequestGrammarBirth.toString()})()`;
+    const readInIsolatedRealm = (descriptor: PropertyDescriptor) => {
+      const isolated = createContext({});
+      Object.defineProperty(isolated, key, descriptor);
+      return runInContext(serialized, isolated);
+    };
+    for (const value of [null, 'x'.repeat(201), 1])
+      expect(
+        readInIsolatedRealm({
+          value,
+          writable: false,
+          enumerable: false,
+          configurable: false,
+        })
+      ).toBeNull();
+    const invalidDescriptors: PropertyDescriptor[] = [
+      { value: birth, writable: false, enumerable: true, configurable: false },
+      { value: birth, writable: true, enumerable: false, configurable: false },
+    ];
+    for (const descriptor of invalidDescriptors) expect(readInIsolatedRealm(descriptor)).toBeNull();
+  });
+
+  it('reads only the expected root/marker route and a bounded string wire', () => {
+    const page: Record<string, unknown> = { location: { href: marker } };
+    vi.stubGlobal('window', page);
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(missing);
+    page.location = { href: `${root}c/PRIVATE` };
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(`${WIRE}route-mismatch`);
+    page.location = { href: marker };
+    page[`__liskaChatGptRequestGrammar_${nonce}`] = () => ready;
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(ready);
+    page[`__liskaChatGptRequestGrammar_${nonce}`] = () => 'x'.repeat(2_049);
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(`${WIRE}invalid`);
+    page[`__liskaChatGptRequestGrammar_${nonce}`] = null;
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(`${WIRE}invalid`);
+    page[`__liskaChatGptRequestGrammar_${nonce}`] = () => {
+      throw new Error('PRIVATE_PAGE_ERROR');
+    };
+    expect(readChatGptRequestGrammarPageWire(nonce)).toBe(`${WIRE}invalid`);
+  });
+});
+
 describe('request grammar disposable lifecycle', () => {
+  it('rejects an invalid generated nonce before creating a disposable tab', async () => {
+    const test = scenario();
+    test.deps.createNonce = () => 'invalid nonce';
+
+    expect(await test.run()).toEqual(
+      receipt({
+        ...noStages,
+        cleanup: 'not-created',
+        status: 'stopped',
+        code: 'tab-unavailable',
+      })
+    );
+    expect(test.tabs.query).not.toHaveBeenCalled();
+    expect(test.tabs.create).not.toHaveBeenCalled();
+  });
+
   it('allows ISOLATED birth → missing → ready → observed, never repins, then closes one owned tab', async () => {
     vi.useFakeTimers();
     const test = scenario(missing, ready, observed);
@@ -140,6 +221,30 @@ describe('request grammar disposable lifecycle', () => {
       expect(snapshotChatGptRequestGrammarResult(result)).toEqual(result);
     }
   );
+
+  it('releases the in-flight guard when late owned-tab cleanup rejects', async () => {
+    vi.useFakeTimers();
+    const test = scenario();
+    const creation = deferred<{ id: number }>();
+    test.tabs.create.mockReturnValueOnce(creation.promise);
+    const pending = test.run();
+    await vi.advanceTimersByTimeAsync(25_000);
+    expect(await pending).toEqual(
+      receipt({ ...noStages, cleanup: 'late-pending', status: 'stopped', code: 'worker-timeout' })
+    );
+
+    test.tabs.remove.mockRejectedValueOnce(new Error('PRIVATE_REMOVE'));
+    creation.resolve({ id: tab.id });
+    test.deps.permitted = async () => false;
+    await vi.waitFor(async () =>
+      expect(await test.run()).toMatchObject({
+        code: 'permission-unavailable',
+        cleanup: 'not-created',
+      })
+    );
+    expect(test.tabs.remove).toHaveBeenCalledExactlyOnceWith(tab.id);
+    expect(test.tabs.create).toHaveBeenCalledOnce();
+  });
 
   it.each([
     ['running-create', 'worker-timeout', noStages, 'late-pending'],
