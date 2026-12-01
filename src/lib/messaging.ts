@@ -6,6 +6,7 @@
 import type { ChatGptCaptureResponse } from './chatgpt-capture-contract';
 import { takePreparedRuntimeMessage } from './export-operation-scope';
 import type { ChatGptOpaqueProbeResponse } from './chatgpt-opaque-probe-contract';
+import type { ChatGptScopeSchemaResult } from './chatgpt-scope-schema-contract';
 import type { ChatGptOpaqueReplayResponse } from './chatgpt-opaque-replay-contract';
 import type { ChatGptOpaqueResolverResponse } from './chatgpt-opaque-resolver-contract';
 import type { ChatGptActiveResolverResponse } from './chatgpt-active-resolver-contract';
@@ -34,6 +35,7 @@ interface MessageResponseMap {
   saveSettings: SettingsSaveResponse;
   testConnection: { success: boolean; error?: string };
   probeDotsSchema: DotsSchemaProbeResponse;
+  probeChatGptScopeSchema: ChatGptScopeSchemaResult;
   listAccountCatalogSlots: import('./account-slot-contract').SlotInventory;
   adoptLegacyClaudeCatalog: import('./account-slot-contract').AdoptionReceipt;
   collectClaudeAccountCatalog: import('./claude-account-collector-contract').CollectorSummary;

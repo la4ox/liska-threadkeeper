@@ -29,7 +29,7 @@ export const CSP =
 /** LF source-context hashes pin every denied ambient-default replacement, not real core logic. */
 export const DENIED_SOURCES = Object.freeze({
   'src/lib/messaging.ts': {
-    sha256: '890dad007d933ca3ecd9ebc0f0ed22759bd4b8c93dff198c21682189aacfa283',
+    sha256: '6370fb9cf003fdb0816f6a515f6ac3aa404f0615b87aa94a60a5941c2e715499',
     exports: ['sendMessage'],
   },
   'src/lib/export-operation-scope.ts': {

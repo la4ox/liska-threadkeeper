@@ -50,6 +50,13 @@
     },
     {
       "matches": ["https://chatgpt.com/*"],
+      "js": ["src/content/capture/chatgpt-scope-schema-birth.iife.ts"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
       "js": [
         "src/content/capture/chatgpt-document-start.ts",
         "src/content/capture/dots-schema-document-start.ts"

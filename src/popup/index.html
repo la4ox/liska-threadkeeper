@@ -243,6 +243,29 @@
             </span>
           </button>
           <div id="claudeListEvidence" class="claude-list-evidence" aria-live="polite" hidden></div>
+          <button
+            id="probeChatGptScopeSchemaBtn"
+            class="tool-action"
+            type="button"
+            aria-describedby="chatGptScopeSchemaEvidence"
+            disabled
+          >
+            <span class="toggle-icon" aria-hidden="true">🔎</span>
+            <span class="toggle-label">
+              <span data-i18n="chatGptScopeSchemaAction">Inspect ChatGPT list header names</span>
+              <span class="toggle-sublabel" data-i18n="chatGptScopeSchemaHelp">
+                With a ChatGPT tab selected, observe one page response in a temporary tab. No values
+                or content are kept. Closing this popup may lose the result.
+              </span>
+            </span>
+          </button>
+          <div
+            id="chatGptScopeSchemaEvidence"
+            class="claude-list-evidence"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
           <a
             class="tool-action"
             href="../snapshot-analysis/snapshot-analysis.html"

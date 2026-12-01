@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-01
+last_turn: 2026-12-02
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -2059,6 +2059,11 @@ detail/File baseline work.
 Trigger: explicit ChatGPT scope evidence and the complete fresh installed
 regression pass are available.
 
+Current state: E70 closes the fresh installed attachment regression. E71 adds a
+fail-closed installed scope-schema gate, but its exact historical list request
+was not observed within one bounded run. T36 therefore remains open; timeout is
+not scope evidence.
+
 ### E66 — PR-3 wires explicit local slots to a single-scope Claude collector
 
 On base main `961c109` (including PR #153 slots/owners and PR #154 offline
@@ -2251,6 +2256,47 @@ reviewed-head ancestry while authenticated ChatGPT scope remains separate.
 
 Trigger: none; the installed and GitHub gates are complete.
 
+### E71 — Installed scope-schema gate stops without inventing evidence
+
+ADR-089 adds one explicit popup action that can retain only bounded response
+header names from the page's own exact ordinary-list request. A synchronous
+top-frame ISOLATED birth witness records only whether the document began at the
+nonce marker. Chrome's returned top-frame document ID is pinned before any MAIN
+reader, so a root-born replacement that restores the marker cannot forge the
+receipt. No permission, host access, web-accessible resource, request-header
+value, response value beyond bounded `content-type` → JSON classification,
+response body, storage, scope key, catalog or retry was added.
+
+The reviewed production build and installed Comet directory matched aggregate
+SHA-256 `7204ec707e6f5749650eb1a635a2c5a110aa77a0a1b38c060549372384a50783`.
+One trusted click on the authenticated ChatGPT root opened one inactive
+temporary tab, entered the waiting state and stopped `timed-out`. The popup
+recorded no candidate schema, retained unresolved scope, and cleanup removed
+the temporary tab. The live receipt proves only installed dispatch, one tab,
+terminal UI and cleanup; it does not expose whether witness/pin completed before
+the deadline. Those boundaries are accepted by tests and review. The timeout
+does not prove the historical exact query is current or that list/scope headers
+are absent.
+
+### D44 — Preserve timeout as non-evidence and do not broaden the run
+
+Keep `scopeBinding: unresolved`. Do not retry, relax the query, inspect values,
+fall back to session endpoints or admit a catalog from E71. Treat the missing
+exact response as a separate request-grammar evidence problem.
+
+Evidence: E71
+
+### T38 — Observe the current ChatGPT page-owned list grammar separately
+
+Use a separately reviewed, content-free observation to identify the current
+native list path and bounded query-name/value-class grammar. It must not read
+body content or secret values, synthesize provider requests, persist a receipt
+or enumerate chats. Only observed current grammar may revise the exact
+header-name probe.
+
+Trigger: one explicit installed run yields bounded, source-linked request-shape
+evidence with no provider dispatch added by Liska.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2412,6 +2458,9 @@ Trigger: none; the installed and GitHub gates are complete.
 - [tail] T35: fulfilled by the installed current-account canary E67; preserve its no-write and non-completeness limits, with spare-account/KYC still deferred
 - [tail] T36: establish ChatGPT scope separately and pass a fresh installed regression matrix after Claude before detail/File baseline work
 - [tail] T37: fulfilled by E70 and merge `fb60d33`; retain the installed receipt and reviewed-head ancestry
+- [evidence] E71: the installed names-only scope-schema gate timed out without a candidate schema, retained unresolved scope and cleaned its temporary tab #local-only
+- [decision] D44: preserve the timeout as non-evidence; do not retry, broaden, inspect values or admit scope from it
+- [tail] T38: separately observe the current page-owned list request grammar before revising the exact header-name probe
 
 ## Relations
 
@@ -2499,3 +2548,5 @@ Trigger: none; the installed and GitHub gates are complete.
 - S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
 - S75 — [PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), exact reviewed head `65414c6`, merged main `fb60d33`; current-head CI/Code/Security Review clean and ancestry verified
 - S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
+- S77 — [ADR-089: Observe ChatGPT list response header names without admitting scope](../adr/089-chatgpt-list-scope-schema-observation.md)
+- S78 — local receipt `LISKA-CHATGPT-SCOPE-SCHEMA-20261202`; visibility: local-only; installed inventory aggregate, terminal timeout, unresolved scope and cleanup only

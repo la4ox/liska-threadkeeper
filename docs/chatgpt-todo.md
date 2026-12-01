@@ -1452,3 +1452,25 @@ Review without findings and merged as `fb60d33`; reviewed-head ancestry was
 verified. Return now to authenticated ChatGPT scope evidence. Account-wide
 baseline execution, update discovery and the scheduler remain separate later
 gates.
+
+## 2026-12-02 ChatGPT scope-schema checkpoint
+
+The installed ADR-089 candidate adds one explicit, trusted-click-only header-name
+observation. A synchronous top-frame isolated witness authenticates the
+marker-born document before every MAIN read is pinned to Chrome's document ID.
+It reads no request-header values, no response value except bounded
+`content-type` → JSON classification, and no body; it persists nothing,
+synthesizes no list request and cannot admit account scope.
+
+The exact installed 67-file build matched source aggregate SHA-256
+`7204ec707e6f5749650eb1a635a2c5a110aa77a0a1b38c060549372384a50783`.
+One authenticated ChatGPT-root run opened one inactive disposable tab and ended
+`timed-out`; the popup recorded no candidate schema, admitted no scope and the
+tab closed. Do not reinterpret this as evidence that lists or candidate headers
+are absent, and do not retry or broaden the same run.
+
+Next: in a separately reviewed evidence slice, identify the current page-owned
+list request path and bounded query-name/value-class grammar without reading
+content or secret values and without sending a provider request. Only observed
+current grammar may revise the exact names-only probe. Account-wide baseline,
+update discovery and the scheduler remain gated.

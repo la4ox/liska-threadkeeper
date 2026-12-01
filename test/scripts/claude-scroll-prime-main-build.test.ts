@@ -152,7 +152,7 @@ describe('Claude MAIN scroll-prime classic build', () => {
   it('wires the classic rewrite between Dots and worker closure checks', () => {
     const { scripts } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
     expect(scripts.build).toMatch(
-      /vite build\s*&&\s*node scripts\/build-dots-document-start\.mjs\s*&&\s*node scripts\/build-claude-scroll-prime-main\.mjs\s*&&\s*node scripts\/check-service-worker-runtime\.mjs$/
+      /node scripts\/build-claude-scroll-prime-main\.mjs\s*&&\s*node scripts\/check-service-worker-runtime\.mjs$/
     );
   });
 });

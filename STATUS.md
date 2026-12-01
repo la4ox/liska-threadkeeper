@@ -7244,3 +7244,42 @@ proved the reviewed head is an ancestor of the merge commit. The attachment
 slice is therefore closed; the next branch returns to authenticated ChatGPT
 scope evidence without granting list traversal, catalog, baseline or scheduler
 authority.
+
+## ChatGPT scope-schema installed negative observation — 2026-12-02
+
+ADR-089 adds one explicit Settings → Archive Tools action that observes only
+response header names from the page's own exact ordinary-list request. It reads
+no request-header values, no response value except bounded `content-type` → JSON
+classification, and no body; it creates no scope key, catalog record, owner,
+baseline or retry. The popup freezes the selected ChatGPT tab before dispatch; the worker
+rechecks it immediately before opening one inactive disposable tab. A separate
+synchronous top-frame ISOLATED birth witness pins Chrome's document ID before
+any MAIN-world reader is trusted, so a root-born replacement cannot restore the
+marker and forge evidence. Independent review reproduced that attack and found
+the corrected candidate ready.
+
+The 67-file production build was installed into Comet's exact unpacked path.
+Source and installed inventories matched aggregate SHA-256
+`7204ec707e6f5749650eb1a635a2c5a110aa77a0a1b38c060549372384a50783`;
+the previous build remains as rollback
+`liska-rollback-manual-20261201T194907063Z-0f8a172dc5244a17b7e4fb7968564c4e`.
+Only Liska was reloaded. One trusted click from the authenticated ChatGPT root
+opened exactly one inactive temporary tab, entered the bounded waiting state,
+then stopped with `timed-out`: no candidate schema was recorded, no scope was
+admitted, and the temporary tab closed.
+
+The live result proves only the installed action, one disposable tab, terminal
+UI and cleanup. It does not expose whether the isolated witness or pinned MAIN
+read completed before the deadline; their boundary is accepted by tests and
+independent review, not by this timeout. It also does not prove that ChatGPT
+made no list request, that the historical exact query is current, or that
+candidate scope headers are absent. This run was not retried or broadened. The
+next separate slice must identify the current page-owned list-request grammar
+without values, content, synthetic provider requests, persistence or traversal.
+
+Production build, TypeScript, formatting, diff checks and lint with zero errors
+passed. Independent review passed 290 focused/sibling tests. The full suite
+passed 389 files / 13,127 tests and exposed one stale LF-source pin for the
+type-only `src/lib/messaging.ts` extension; updating only that exact pin made the
+previously failed harness pass 18/18. The earlier 389-file inputs were otherwise
+unchanged.

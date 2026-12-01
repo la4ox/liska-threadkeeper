@@ -6,6 +6,8 @@
  * issued the request itself.
  */
 
+import { startChatGptScopeSchemaProbe } from './chatgpt-scope-schema-observer';
+
 const CHATGPT_ORIGIN = 'https://chatgpt.com';
 const CAPTURE_FRAGMENT_PATTERN =
   /^#liska-capture=([a-z0-9-]{16,128})(?:&liska-observe-asset-resolvers=(1))?$/i;
@@ -5916,7 +5918,10 @@ function armInterpreterResolver(
 export function startChatGptDocumentStartCapture(
   pageWindow: PageWindow = window
 ): ChatGptDocumentStartResult {
-  const target = markerTargetFromHref(pageWindow.location.href);
+  const href = pageWindow.location.href;
+  const scopeSchema = startChatGptScopeSchemaProbe(pageWindow, href);
+  if (scopeSchema.kind === 'ready' || scopeSchema.kind === 'error') return scopeSchema;
+  const target = markerTargetFromHref(href);
   if (target === undefined) return { kind: 'inert' };
 
   const primordials = pagePrimordials(pageWindow);

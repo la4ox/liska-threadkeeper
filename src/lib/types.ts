@@ -715,6 +715,10 @@ type ExtensionActionMessage =
   | { action: 'testConnection' }
   | { action: 'probeDotsSchema' }
   | { action: 'probeClaudeLists' }
+  | {
+      action: 'probeChatGptScopeSchema';
+      target: import('./chatgpt-scope-schema-contract').ChatGptScopeSchemaTarget;
+    }
   | import('./account-slot-contract').SlotRequest
   | {
       action: 'collectClaudeAccountCatalog';
