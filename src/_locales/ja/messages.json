@@ -1181,6 +1181,25 @@
     "message": "候補スキーマは記録されませんでした：$REASON$。スコープは確定していません。",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptRequestGrammarAction": {
+    "message": "ChatGPT のリクエスト形式を確認"
+  },
+  "chatGptRequestGrammarHelp": {
+    "message": "ChatGPT タブを選択した状態で、一時タブの候補 fetch を 1 件観測します。元の値や応答内容は出力・保存しません。このポップアップを閉じると結果が失われる場合があります。"
+  },
+  "chatGptRequestGrammarRunning": {
+    "message": "一時タブの ChatGPT ページで候補 fetch を待っています。"
+  },
+  "chatGptRequestGrammarObserved": {
+    "message": "候補リクエストの形式を観測しました。一覧とスコープは未確認です。"
+  },
+  "chatGptRequestGrammarStopped": {
+    "message": "候補リクエストの形式は記録されませんでした：$REASON$。スコープは確定していません。",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
+  "chatGptRequestGrammarPageTimeout": {
+    "message": "観測の準備はできましたが、観測時間内にこのページで条件に合う fetch は確認できませんでした。スコープは確定していません。"
+  },
   "settings_probeClaudeListsHelp": {
     "message": "会話内容を書き出さず、選択中の Claude チャットでアクティブ／アーカイブ済みリストの限定メタデータを確認します"
   },

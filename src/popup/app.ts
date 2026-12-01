@@ -28,6 +28,7 @@ import {
 import { getMessage } from '../lib/i18n';
 import { sendMessage } from '../lib/messaging';
 import { setupChatGptScopeSchemaTool } from './chatgpt-scope-schema-tool';
+import { setupChatGptRequestGrammarTool } from './chatgpt-request-grammar-tool';
 import type {
   ClaudeListProbePage,
   ClaudeListProbeResponse,
@@ -208,6 +209,10 @@ export async function initPopup(): Promise<void> {
     setupChatGptScopeSchemaTool(
       getElement<HTMLButtonElement>('probeChatGptScopeSchemaBtn'),
       getElement<HTMLElement>('chatGptScopeSchemaEvidence')
+    );
+    setupChatGptRequestGrammarTool(
+      getElement<HTMLButtonElement>('probeChatGptRequestGrammarBtn'),
+      getElement<HTMLElement>('chatGptRequestGrammarEvidence')
     );
     await accountCatalog.refresh();
     setupArchiveToolListeners();

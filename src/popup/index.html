@@ -266,6 +266,29 @@
             aria-live="polite"
             hidden
           ></div>
+          <button
+            id="probeChatGptRequestGrammarBtn"
+            class="tool-action"
+            type="button"
+            aria-describedby="chatGptRequestGrammarEvidence"
+            disabled
+          >
+            <span class="toggle-icon" aria-hidden="true">🔎</span>
+            <span class="toggle-label">
+              <span data-i18n="chatGptRequestGrammarAction">Inspect ChatGPT request shape</span>
+              <span class="toggle-sublabel" data-i18n="chatGptRequestGrammarHelp">
+                With a ChatGPT tab selected, observe one candidate fetch in a temporary tab. No raw
+                values or response content are read out or saved.
+              </span>
+            </span>
+          </button>
+          <div
+            id="chatGptRequestGrammarEvidence"
+            class="claude-list-evidence"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
           <a
             class="tool-action"
             href="../snapshot-analysis/snapshot-analysis.html"

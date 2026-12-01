@@ -719,6 +719,10 @@ type ExtensionActionMessage =
       action: 'probeChatGptScopeSchema';
       target: import('./chatgpt-scope-schema-contract').ChatGptScopeSchemaTarget;
     }
+  | {
+      action: 'probeChatGptRequestGrammar';
+      target: import('./chatgpt-request-grammar-contract').ChatGptRequestGrammarTarget;
+    }
   | import('./account-slot-contract').SlotRequest
   | {
       action: 'collectClaudeAccountCatalog';

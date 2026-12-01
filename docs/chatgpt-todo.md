@@ -1474,3 +1474,31 @@ list request path and bounded query-name/value-class grammar without reading
 content or secret values and without sending a provider request. Only observed
 current grammar may revise the exact names-only probe. Account-wide baseline,
 update discovery and the scheduler remain gated.
+
+PR #160's exact reviewed head `100fe3d` passed CI, Code Review and Security
+Review without findings and merged as `6b1dcf5`; reviewed-head ancestry was
+verified. Preserve the timeout as non-evidence. Continue only with the separate
+current list-grammar observation gate.
+
+## 2026-12-02 fetch-only request-shape checkpoint
+
+ADR-090 implements a separate explicit observer for one page-owned fetch whose
+last raw path segment is literal `conversations`. It retains only a fixed route
+class, method enum, allowlisted query-name occurrence/value classes and masked
+unknown/ambiguity Booleans. It reads no response, request header, body, cookie,
+storage or DOM; sends no provider request; and creates no scope, catalog,
+traversal, persistence or retry authority.
+
+The exact installed 67-file source/target pair matched 6,269,045 bytes and
+aggregate SHA-256
+`748b0f06e5fd89342b038c4c2fd20afa5cb0f39e1b540ef07676250bd26100be`.
+One authenticated ChatGPT-root run reached the isolated birth witness, pinned
+MAIN reader and armed observer, then ended `page-timeout`; cleanup closed the
+single temporary tab. No qualifying fetch was seen and no grammar or scope was
+admitted.
+
+Do not reinterpret this as “ChatGPT no longer has a list endpoint” and do not
+add XHR/DOM/all-network capture by reflex. The next separately reviewed evidence
+must distinguish another page transport/path from worker/server-rendered or
+hydrated data. Only that evidence may justify a new narrow observer. Account
+baseline, update discovery and scheduling remain gated.

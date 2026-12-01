@@ -1,18 +1,28 @@
 /** Static, top-frame ISOLATED document_start. The page cannot rewrite this realm's latch. */
 (() => {
   if (window.top !== window) return;
-  const key = '__liskaChatGptScopeSchemaBirth';
-  if (Object.getOwnPropertyDescriptor(globalThis, key)) return;
-  const birth =
-    /^https:\/\/chatgpt\.com\/#liska-chatgpt-scope-schema=([a-z0-9-]{16,128})(?![\s\S])/.exec(
-      window.location.href
-    );
-  Object.defineProperty(globalThis, key, {
-    value: birth
-      ? `liska-chatgpt-scope-schema-birth/1:marker:${birth[1]}`
-      : 'liska-chatgpt-scope-schema-birth/1:other',
-    configurable: false,
-    enumerable: false,
-    writable: false,
-  });
+  const href = window.location.href;
+  for (const [key, prefix, marker] of [
+    [
+      '__liskaChatGptScopeSchemaBirth',
+      'liska-chatgpt-scope-schema-birth/1:',
+      /^https:\/\/chatgpt\.com\/#liska-chatgpt-scope-schema=([a-z0-9-]{16,128})(?![\s\S])/,
+    ],
+    [
+      '__liskaChatGptRequestGrammarBirth',
+      'liska-chatgpt-request-grammar-birth/1:',
+      /^https:\/\/chatgpt\.com\/#liska-chatgpt-request-grammar=([a-z0-9-]{16,128})(?![\s\S])/,
+    ],
+  ]) {
+    if (typeof key !== 'string' || typeof prefix !== 'string' || !(marker instanceof RegExp))
+      continue;
+    if (Object.getOwnPropertyDescriptor(globalThis, key)) continue;
+    const birth = marker.exec(href);
+    Object.defineProperty(globalThis, key, {
+      value: birth ? `${prefix}marker:${birth[1]}` : `${prefix}other`,
+      configurable: false,
+      enumerable: false,
+      writable: false,
+    });
+  }
 })();
