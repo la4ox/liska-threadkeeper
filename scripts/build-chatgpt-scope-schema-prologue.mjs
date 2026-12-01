@@ -1,4 +1,4 @@
-/** Prepend only the scope-schema marker to the existing classic loader. */
+/** Prepend the two bounded marker observers to the existing classic loader. */
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import console from 'node:console';
@@ -11,6 +11,7 @@ import { build as viteBuild } from 'vite';
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = resolve(ROOT, 'dist');
 const SOURCE = resolve(ROOT, 'src/content/capture/chatgpt-scope-schema-observer.ts');
+const GRAMMAR = resolve(ROOT, 'src/content/capture/chatgpt-request-grammar-observer.ts');
 const ASSET = /^assets\/chatgpt-document-start\.ts-loader-[A-Za-z0-9_-]+\.js$/;
 const MODULE = /^\.\/chatgpt-document-start\.ts-[A-Za-z0-9_-]+\.js$/;
 const DOTS = 'dots-schema-document-start.js';
@@ -43,7 +44,7 @@ function importsIn(code) {
   return imports;
 }
 
-export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
+async function compileMarker(sourcePath, name, entryPoint) {
   const output = await viteBuild({
     configFile: false,
     logLevel: 'silent',
@@ -55,8 +56,8 @@ export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
       lib: {
         entry: sourcePath,
         formats: ['iife'],
-        name: 'LiskaChatGptScopeSchemaPrologue',
-        fileName: () => 'chatgpt-scope-schema-prologue.js',
+        name,
+        fileName: () => 'chatgpt-archive-tool-prologue.js',
       },
     },
   });
@@ -67,14 +68,26 @@ export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
     part?.type !== 'chunk' ||
     !part.isEntry ||
     part.exports.length !== 1 ||
-    part.exports[0] !== 'startChatGptScopeSchemaProbe'
+    part.exports[0] !== entryPoint
   ) {
     fail('unexpected-prologue-bundle');
   }
   if (importsIn(part.code).length) fail('async-prologue');
-  const start =
-    `${PREFIX}(function () {\n'use strict';\n${part.code}\n` +
-    `if (typeof window !== 'undefined' && LiskaChatGptScopeSchemaPrologue.startChatGptScopeSchemaProbe(window).kind !== 'inert') return;\n`;
+  return `${part.code}\nif (typeof window !== 'undefined' && ${name}.${entryPoint}(window).kind !== 'inert') return;\n`;
+}
+
+export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
+  const scope = await compileMarker(
+    sourcePath,
+    'LiskaChatGptScopeSchemaPrologue',
+    'startChatGptScopeSchemaProbe'
+  );
+  const grammar = await compileMarker(
+    GRAMMAR,
+    'LiskaChatGptRequestGrammarPrologue',
+    'startChatGptRequestGrammarProbe'
+  );
+  const start = `${PREFIX}(function () {\n'use strict';\n${scope}${grammar}`;
   new Script(`${start}})();\n`);
   return start;
 }

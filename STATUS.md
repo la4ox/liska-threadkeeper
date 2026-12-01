@@ -7290,3 +7290,51 @@ proved the reviewed head is an ancestor of the merge commit; review threads were
 empty and merge state was clean. This accepts the bounded names-only gate and
 its honest installed timeout. It does not establish ChatGPT account scope or
 current list grammar; those remain the next separate evidence slice.
+
+## ChatGPT request-grammar installed observation — 2026-12-02
+
+ADR-090 adds a separate trusted-click fetch-only observer rather than weakening
+ADR-089's exact response/header gate. It opens one inactive disposable root tab,
+proves exact marker birth through the isolated witness, pins every
+MAIN read to Chrome's document ID, and forwards the first eligible page fetch
+with its exact receiver, arguments, return value or synchronous throw. It reads
+no response, request headers, body, cookies, storage or DOM and creates no
+provider request, scope key, catalog, traversal, retry or persistence.
+
+Known query names can project only occurrence and coarse value classes; unknown
+names are masked to one Boolean and their values are not classified. Raw paths,
+opaque segments, unknown names/values, URLs and identifiers cannot enter the
+public receipt. The internal primitive wire is nonce-bound and may contain only
+fixed allowlisted names and classes. Worker milestones distinguish birth, MAIN-reader and observer
+readiness. Cleanup distinguishes no creation, confirmed close, failure and an
+honest late-pending create; the late owner retains single-flight until its create
+and removal settle.
+
+The installed source/target inventories matched 67 files / 6,269,045 bytes and
+aggregate SHA-256
+`748b0f06e5fd89342b038c4c2fd20afa5cb0f39e1b540ef07676250bd26100be`.
+The previous aggregate `7204ec707e6f5749650eb1a635a2c5a110aa77a0a1b38c060549372384a50783`
+remains as rollback
+`liska-rollback-manual-20261201T204405902Z-754b4032b93f4ab8be0d5f4a4d2777f6`.
+Only Liska was reloaded.
+
+One explicit run from the authenticated ChatGPT root produced `page-timeout`
+with `birthVerified=true`, `mainReaderReached=true`, `observerReady=true` and
+`cleanup=closed`; the one inactive temporary tab was absent afterwards. Thus
+the installed observer was fully armed but saw no qualifying page `fetch` whose
+last raw path segment was literal `conversations` during this window. This does
+not establish endpoint absence or current grammar. XHR, another path/realm,
+worker traffic and server-rendered/hydrated or application-cache sources remain
+unobserved. No second run or automatic transport broadening followed.
+
+The connected 18-file matrix passed 668/668. Production build, TypeScript,
+service-worker gates, Prettier, diff checks and lint with zero errors passed;
+independent review found no blocking defect. The full run passed 394 files /
+13,216 tests and had one five-second `missing-observer` timeout in the unchanged
+provider-owner lifecycle browser harness; the exact suite then passed 65/65 in
+isolation. Documentation links/parity passed 115/115. CI remains the clean
+current-head gate rather than treating the timing retry as a full green run.
+The deliberate safety-over-liveness
+residual is that a Chrome `tabs.remove` which never settles can keep this action
+blocked until service-worker restart rather than falsely reporting `closed` or
+opening a second tab.

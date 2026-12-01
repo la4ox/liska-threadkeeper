@@ -1300,6 +1300,25 @@
     "message": "No candidate schema recorded: $REASON$. No scope admitted.",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptRequestGrammarAction": {
+    "message": "Inspect ChatGPT request shape"
+  },
+  "chatGptRequestGrammarHelp": {
+    "message": "With a ChatGPT tab selected, observe one candidate fetch in a temporary tab. No raw values or response content are read out or saved. Closing this popup may lose the result."
+  },
+  "chatGptRequestGrammarRunning": {
+    "message": "Waiting for a candidate fetch from the temporary ChatGPT page."
+  },
+  "chatGptRequestGrammarObserved": {
+    "message": "Candidate request shape observed. List and scope are unconfirmed."
+  },
+  "chatGptRequestGrammarStopped": {
+    "message": "No candidate request shape recorded: $REASON$. No scope admitted.",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
+  "chatGptRequestGrammarPageTimeout": {
+    "message": "Observer ready, but no qualifying fetch was seen in this document during the observation window. No scope admitted."
+  },
   "settings_probeClaudeListsHelp": {
     "message": "Inspect bounded active and archived list metadata in the selected Claude chat without exporting content"
   },

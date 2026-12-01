@@ -13,6 +13,11 @@ import {
   readChatGptScopeSchemaPageWire,
 } from '../../src/background/chatgpt-scope-schema-probe';
 import { parseChatGptScopeSchemaWire } from '../../src/lib/chatgpt-scope-schema-contract';
+import {
+  readChatGptRequestGrammarBirth,
+  readChatGptRequestGrammarPageWire,
+} from '../../src/background/chatgpt-request-grammar-probe';
+import { parseChatGptRequestGrammarWire } from '../../src/lib/chatgpt-request-grammar-contract';
 import sourceManifest from '../../src/manifest.json';
 
 const LOADER = 'assets/chatgpt-document-start.ts-loader-Abc123.js';
@@ -23,6 +28,8 @@ const NONCE = '12345678-1234-1234-1234-123456789abc';
 const MARKER = `https://chatgpt.com/#liska-chatgpt-scope-schema=${NONCE}`;
 const ROOT = 'https://chatgpt.com/';
 const BIRTH = 'liska-chatgpt-scope-schema-birth/1:';
+const GRAMMAR = `https://chatgpt.com/#liska-chatgpt-request-grammar=${NONCE}`;
+const GRAMMAR_BIRTH = 'liska-chatgpt-request-grammar-birth/1:';
 const witnessSource = readFileSync(
   resolve(import.meta.dirname, '../../src/content/capture/chatgpt-scope-schema-birth.iife.ts'),
   'utf8'
@@ -244,6 +251,139 @@ describe('ChatGPT scope-schema classic prologue', () => {
       const child = createContext({ window: { top: {}, location: { href: MARKER } } });
       runInContext(code, child);
       expect(runInContext(read, child)).toBeNull();
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it('arms the separate grammar marker before import and hands off a primitive after page-global poisoning', async () => {
+    const { root } = buildFixture();
+    try {
+      await buildChatGptScopeSchemaPrologue(root);
+      const code = readFileSync(join(root, LOADER), 'utf8');
+      const poisoned = vi.fn(() => {
+        throw new Error('PRIVATE_POISON');
+      });
+      const legacyStarted = vi.fn();
+      const returnValue = new Proxy({}, { get: poisoned });
+      const calls: unknown[][] = [];
+      const pageFetch = (...args: unknown[]) => {
+        calls.push(args);
+        return returnValue;
+      };
+      const ctx = createContext({
+        poisoned,
+        legacyStarted,
+        URL,
+        Request,
+        fetch: pageFetch,
+        location: { href: GRAMMAR },
+        setTimeout: vi.fn(() => 1),
+        clearTimeout: vi.fn(),
+      });
+      // Use a normal object to model the page, not Node's contextified-global
+      // exotic object (V8 can crash when reflecting on it after prototype poisoning).
+      runInContext(
+        'this.window = { Object, Reflect, String, URL, Request, RegExp, fetch, location, setTimeout, clearTimeout }; window.top = window;',
+        ctx
+      );
+      runInContext(code, ctx);
+      expect(
+        runInContext(`window[${JSON.stringify(`__liskaChatGptScopeSchema_${NONCE}`)}]`, ctx)
+      ).toBeUndefined();
+      const slot = `__liskaChatGptRequestGrammar_${NONCE}`;
+      const reader = `(${readChatGptRequestGrammarPageWire.toString()})(${JSON.stringify(NONCE)})`;
+      expect(parseChatGptRequestGrammarWire(runInContext(reader, ctx), NONCE)).toEqual({
+        kind: 'ready',
+      });
+      expect(
+        runInContext(
+          `Reflect.defineProperty(window, ${JSON.stringify(slot)}, { value: poisoned })`,
+          ctx
+        )
+      ).toBe(false);
+      runInContext(
+        `
+        Object.defineProperty(Object.prototype, 'get', { get: poisoned });
+        Object.defineProperty = poisoned;
+        Object.getOwnPropertyDescriptor = poisoned;
+        Reflect.ownKeys = poisoned;
+        Reflect.apply = poisoned;
+        JSON.stringify = poisoned;
+        Object.prototype.toJSON = poisoned;
+        Object.prototype.then = poisoned;
+        Array.prototype.sort = poisoned;
+        String.prototype.indexOf = poisoned;
+        String.prototype.slice = poisoned;
+        String.prototype.lastIndexOf = poisoned;
+        String.prototype[Symbol.split] = poisoned;
+        RegExp.prototype.exec = poisoned;
+        `,
+        ctx
+      );
+      const exact =
+        '/backend-api/gizmos/PRIVATE_ROUTE/conversations?limit=123&%6cimit=PRIVATE_VALUE';
+      expect(
+        Object.is(runInContext(`window.fetch(${JSON.stringify(exact)})`, ctx), returnValue)
+      ).toBe(true);
+      const wire = runInContext(reader, ctx);
+      expect(typeof wire).toBe('string');
+      expect(wire).not.toMatch(/PRIVATE|%6cimit|123&/);
+      expect(parseChatGptRequestGrammarWire(wire, NONCE)).toMatchObject({
+        kind: 'terminal',
+        terminal: {
+          status: 'observed',
+          candidate: {
+            route: 'gizmo-candidate',
+            method: 'GET',
+            unknownNamePresent: true,
+            ambiguousRawEncoding: true,
+            knownQuery: [{ name: 'limit', occurrences: 'one', valueClasses: ['unsigned-decimal'] }],
+          },
+        },
+      });
+      expect(runInContext('window.fetch', ctx)).toBe(pageFetch);
+      expect(poisoned).not.toHaveBeenCalled();
+      expect(calls).toEqual([[exact]]);
+      expect(legacyStarted).not.toHaveBeenCalled();
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it('latches the grammar and scope-schema births independently, with no root-rehash authorization', async () => {
+    const { root, witnessPath } = buildFixture();
+    try {
+      await buildChatGptScopeSchemaPrologue(root);
+      const code = readFileSync(witnessPath, 'utf8');
+      const grammarRead = `(${readChatGptRequestGrammarBirth.toString()})()`;
+      const scopeRead = `(${readChatGptScopeSchemaBirth.toString()})()`;
+      for (const [born, grammarResult, scopeResult] of [
+        [GRAMMAR, `${GRAMMAR_BIRTH}marker:${NONCE}`, `${BIRTH}other`],
+        [MARKER, `${GRAMMAR_BIRTH}other`, `${BIRTH}marker:${NONCE}`],
+        [ROOT, `${GRAMMAR_BIRTH}other`, `${BIRTH}other`],
+        [`${GRAMMAR}&extra`, `${GRAMMAR_BIRTH}other`, `${BIRTH}other`],
+      ]) {
+        const window = { location: { href: born }, top: undefined as unknown };
+        window.top = window;
+        const realm = createContext({ window });
+        runInContext(code, realm);
+        window.location.href = GRAMMAR;
+        runInContext(code, realm);
+        expect(runInContext(grammarRead, realm)).toBe(grammarResult);
+        expect(runInContext(scopeRead, realm)).toBe(scopeResult);
+        expect(
+          runInContext(
+            'Object.getOwnPropertyDescriptor(globalThis, "__liskaChatGptRequestGrammarBirth")',
+            realm
+          )
+        ).toEqual({
+          value: grammarResult,
+          writable: false,
+          enumerable: false,
+          configurable: false,
+        });
+      }
     } finally {
       rmSync(root, { force: true, recursive: true });
     }

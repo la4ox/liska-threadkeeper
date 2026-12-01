@@ -2305,6 +2305,40 @@ ancestry; the current-head review-thread set was empty. The merge accepts the
 explicit names-only gate and installed terminal timeout, not authenticated
 scope or current request grammar.
 
+### E73 — Installed fetch observer arms fully but sees no candidate invocation
+
+ADR-090 adds a separate fetch-only request-shape gate; it does not relax the
+ADR-089 response observer. The installed source/target pair matched 67 files,
+6,269,045 bytes and aggregate SHA-256
+`748b0f06e5fd89342b038c4c2fd20afa5cb0f39e1b540ef07676250bd26100be`.
+One trusted ChatGPT-root click opened one inactive disposable tab and returned
+`page-timeout` with `birthVerified=true`, `mainReaderReached=true`,
+`observerReady=true` and `cleanup=closed`. The temporary tab was then absent.
+
+The installed hook saw no page fetch whose final raw path segment was literal
+`conversations` inside that marker-born document and time window. No candidate
+route, method or query shape was therefore retained. This does not prove list absence: XHR,
+another path/realm, worker traffic, server rendering, hydration or application
+cache remain outside the evidence.
+
+### D45 — Do not broaden one negative fetch window into all-network capture
+
+Preserve E73 as transport-specific negative evidence. Do not rerun automatically,
+add XHR, inspect DOM/hydration, collect arbitrary URLs or relax ADR-089 from this
+receipt. Require a separate source-backed transport/path hypothesis first.
+
+Evidence: E73
+
+### T39 — Establish the next ChatGPT list transport hypothesis
+
+Use a separately reviewed source audit or bounded observation to distinguish a
+different page transport/path from worker/server-rendered or hydrated data. Any
+future XHR or other observer must have its own exact lifecycle and privacy
+contract; it must not become generic network capture.
+
+Trigger: repository-safe evidence identifies one narrower current transport or
+route family worth observing without reading chat content or identifiers.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2470,6 +2504,9 @@ scope or current request grammar.
 - [decision] D44: preserve the timeout as non-evidence; do not retry, broaden, inspect values or admit scope from it
 - [tail] T38: separately observe the current page-owned list request grammar before revising the exact header-name probe
 - [evidence] E72: PR #160 merged the reviewed names-only gate cleanly while scope and current request grammar stayed unresolved
+- [evidence] E73: the installed fetch observer reached birth, pinned MAIN and ready, then closed cleanly without one qualifying conversation-family fetch #local-only
+- [decision] D45: keep the negative fetch window transport-specific and require a new hypothesis before any XHR or broader observation
+- [tail] T39: distinguish another page transport/path from worker/server-rendered or hydrated data before adding a new observer
 
 ## Relations
 
@@ -2560,3 +2597,5 @@ scope or current request grammar.
 - S77 — [ADR-089: Observe ChatGPT list response header names without admitting scope](../adr/089-chatgpt-list-scope-schema-observation.md)
 - S78 — local receipt `LISKA-CHATGPT-SCOPE-SCHEMA-20261202`; visibility: local-only; installed inventory aggregate, terminal timeout, unresolved scope and cleanup only
 - S79 — [PR #160](https://github.com/la4ox/liska-threadkeeper/pull/160), exact reviewed head `100fe3d`, merged main `6b1dcf5`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S80 — [ADR-090: Observe one ChatGPT conversation-family fetch request shape](../adr/090-chatgpt-request-grammar-observation.md)
+- S81 — local receipt `LISKA-CHATGPT-REQUEST-GRAMMAR-20261202`; visibility: local-only; installed aggregate, three true milestones, terminal page timeout and confirmed cleanup only

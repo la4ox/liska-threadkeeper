@@ -94,6 +94,7 @@ import {
 } from '../lib/dots-schema-probe-contract';
 import { isAuthorizedDotsSchemaProbeSender, probeDotsSchemaInActiveTab } from './dots-schema-probe';
 import { routeChatGptScopeSchema } from './chatgpt-scope-schema-route';
+import { routeChatGptRequestGrammar } from './chatgpt-request-grammar-route';
 import {
   isAuthorizedClaudeListProbeSender,
   probeClaudeListsInActiveTab,
@@ -366,6 +367,9 @@ chrome.runtime.onMessage.addListener(
     const entryAction = readOwnPropertyDescriptor(message, 'action');
     if (entryAction?.value === 'probeChatGptScopeSchema') {
       return routeChatGptScopeSchema(message, sender, sendResponse, hasScriptingPermission);
+    }
+    if (entryAction?.value === 'probeChatGptRequestGrammar') {
+      return routeChatGptRequestGrammar(message, sender, sendResponse, hasScriptingPermission);
     }
     const catalogRoute = routeAccountCatalogMessage(
       message,
