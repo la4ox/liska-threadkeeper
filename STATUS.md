@@ -7173,3 +7173,48 @@ retained as a boundary fact. This accepts exact top-level Claude ordinary-image
 original acquisition and destination reconciliation. Nested/tool files,
 generated Artifact downloads, isolated frames, account completeness,
 runner/scheduler and cross-account behavior remain separate.
+
+## PR #159 ChatGPT replay-independent attachment candidate — 2026-12-01
+
+A fresh installed regression on current main `4670a78` covered ordinary
+current capture plus immediate re-export, a 6,416-node long graph, one explicit
+non-current leaf, a two-leaf all-branches bundle, selected reading downloads in
+Text, Markdown, HTML, DOCX and PDF, branch preparation Stop/reopen, and an
+unchanged append no-op. Common raw/manifest/canonical artifacts were
+byte-identical between File and Obsidian; format receipts matched physical
+bytes. The append note retained its exact prior length, SHA-256 and mtime, and
+the stopped preparation created no later capture. This does not establish
+authenticated ChatGPT account scope or a natural raw response above 16 MiB.
+
+The image conversation exposed a hidden settings dependency rather than a
+provider or byte-pipeline failure. With image export enabled and experimental
+full-graph replay disabled, all six records remained `not-attempted`. With
+replay temporarily enabled, the same bounded route fetched four of six assets:
+two JPEG and two PNG files. All four matched declared lengths, file signatures
+and SHA-256 values; the binary set matched across File and Obsidian. Audit
+evidence records four known dispatches and observations with zero reported
+resolver errors. The other two assets remained `not-attempted`; no broader
+coverage is claimed.
+
+Source showed that the visible image-export opt-in admitted the attachment
+pipeline while ordinary/Library resolvers were still conditional on the
+unrelated replay preference. Commit `cd49514` on draft PR #159 removes only
+that manual-bootstrap coupling. Existing verified-raw, exact route,
+owner-context, durable-destination, four-active-attempt, shared byte-budget and
+no-retry limits remain unchanged. The focused attachment matrix passes 86/86.
+The first full run passed 343 files / 12,121 tests before 41 suites failed at
+import because the declared and locked `fake-indexeddb@6.2.7` package was
+physically absent from this worktree; after restoring exactly that dependency,
+the affected 61 files / 1,521 tests passed. TypeScript, full lint with zero
+errors and the existing warnings, formatting, diff checks, production build
+and independent review are clean.
+
+The candidate build is installed and the original settings are restored:
+image export remains enabled, while append and experimental replay are off.
+The post-fix replay-off canary is still pending because an unrelated Windows
+firewall prompt for an existing `wacs` process blocks Comet and is deliberately
+not automated. PR #159 remains draft; its exact-head CI is running. Do not mark
+this slice accepted, Ready or mergeable until that canary produces the same
+four verified binaries, the receipt is recorded, and current-head CI, Code
+Review and Security Review are clean. Authenticated ChatGPT scope remains the
+next separate gate before any owner-bound baseline runner or scheduler.
