@@ -111,6 +111,15 @@ import {
   observeChatGptInterpreterAssetResolvers,
 } from '../../src/content/capture/chatgpt-current-branch';
 
+const expectedAttachmentResolvers = {
+  observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
+  observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
+  resolveActiveAsset: resolveChatGptActiveImageAsset,
+  resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
+  resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
+  resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
+};
+
 const settings: ContentScriptSettings = {
   obsidianUrl: 'http://127.0.0.1:27123',
   vaultPath: 'AI/{platform}',
@@ -420,7 +429,7 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
     }
   );
 
-  it('runs attachment finalization before the current-branch Markdown note and propagates its caveat', async () => {
+  it('finalizes current-branch attachments with replay off before saving the Markdown note', async () => {
     vi.useFakeTimers();
     try {
       mocks.extract.mockResolvedValue(noteResult);
@@ -433,20 +442,12 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
         companion,
         expect.stringMatching(/\.md$/),
         ['file'],
-        expect.objectContaining({
+        {
           persistArtifacts: expect.any(Function),
           expectedSyncSettingsSnapshot: serializeSyncSettingsSnapshot(settings),
-          observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
-        })
+          ...expectedAttachmentResolvers,
+        }
       );
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('observeResolvers');
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveActiveAsset');
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveLibraryAsset');
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveLibraryCsvAsset');
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty(
-        'resolveLibraryTextPlainAsset'
-      );
-      expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('presentationContext');
       expect(mocks.html).not.toHaveBeenCalled();
       expect(mocks.sendMessage).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -641,49 +642,38 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
     }
   });
 
-  it('injects passive observation and separate ordinary/Library image and CSV routes only for strict replay', async () => {
+  it('keeps the same bounded resolver set when replay capture is enabled', async () => {
     settings.enableChatGptOpaqueReplay = true;
     mocks.extract.mockResolvedValue(noteResult);
 
     await handleSync();
 
+    expect(mocks.applySettings).toHaveBeenCalledWith(
+      expect.objectContaining({ enableChatGptOpaqueReplay: true })
+    );
     expect(mocks.attachmentExport).toHaveBeenCalledWith(
       context,
       companion,
       expect.stringMatching(/\.md$/),
       ['file'],
-      expect.objectContaining({
+      {
         persistArtifacts: expect.any(Function),
-        observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
-        observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
-        resolveActiveAsset: resolveChatGptActiveImageAsset,
-        resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
-        resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
-        resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
-      })
+        expectedSyncSettingsSnapshot: serializeSyncSettingsSnapshot(settings),
+        ...expectedAttachmentResolvers,
+      }
     );
   });
 
-  it('wires the same passive observer and ordinary image data route for a selected replay branch', async () => {
-    settings.enableChatGptOpaqueReplay = true;
+  it('wires the bounded resolver set for a selected branch without replay', async () => {
     mocks.extract.mockResolvedValue(noteResult);
 
     await handleSync('selected');
 
     expect(mocks.setBranchExportMode).toHaveBeenCalledWith('selected');
-    expect(mocks.attachmentExport.mock.calls[0][4]).toEqual(
-      expect.objectContaining({
-        observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
-        observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
-        resolveActiveAsset: resolveChatGptActiveImageAsset,
-        resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
-        resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
-        resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
-      })
-    );
+    expect(mocks.attachmentExport.mock.calls[0][4]).toMatchObject(expectedAttachmentResolvers);
   });
 
-  it('writes the all-branches presentation only to attachment-complete destinations and retains caveats', async () => {
+  it('finalizes all-branches attachments with replay off and presents only complete destinations', async () => {
     const allBranchesResult: ExtractionResult = {
       success: true,
       archiveCompanion: companion,
@@ -713,15 +703,8 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
       ['file'],
       expect.objectContaining({
         persistArtifacts: expect.any(Function),
-        observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
+        ...expectedAttachmentResolvers,
       })
-    );
-    expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('observeResolvers');
-    expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveActiveAsset');
-    expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveLibraryAsset');
-    expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty('resolveLibraryCsvAsset');
-    expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty(
-      'resolveLibraryTextPlainAsset'
     );
     expect(mocks.attachmentExport.mock.calls[0][4]).not.toHaveProperty(
       'archivePresentationContext'
@@ -860,6 +843,7 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
   it('wires the full-trio plain path without acquiring attachments when image export is disabled', async () => {
     settings.enableImageExport = false;
     settings.enableHtmlExport = true;
+    settings.enableChatGptOpaqueReplay = true;
     mocks.extract.mockResolvedValue({
       success: true,
       archiveCompanion: companion,
@@ -1103,7 +1087,7 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
     );
   });
 
-  it('uses the same passive candidate observer for an all-branches replay export', async () => {
+  it('uses the same bounded resolver set for an all-branches replay export', async () => {
     mocks.persistAllBranchesPresentation.mockResolvedValueOnce({
       status: 'failed',
       phase: 'archive',
@@ -1134,14 +1118,7 @@ describe('ChatGPT opt-in attachment bootstrap orchestration', () => {
       companion,
       'chatgpt-all-branches.md',
       ['file'],
-      expect.objectContaining({
-        observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
-        observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
-        resolveActiveAsset: resolveChatGptActiveImageAsset,
-        resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
-        resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
-        resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
-      })
+      expect.objectContaining(expectedAttachmentResolvers)
     );
     expect(mocks.persistAllBranchesPresentation).toHaveBeenCalledOnce();
   });

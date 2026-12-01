@@ -1586,8 +1586,8 @@ async function localizedNoteForDestination(
   }
 }
 
+// The attachment gate admits these resolvers independently of the replay capture preference.
 const chatGptAttachmentDependencies = (
-  strictReplay: boolean,
   expectedSyncSettingsSnapshot: string,
   writeLedger?: OperationWriteLedger,
   presentationContext?: ExtractionResult['structuredPresentationContext'],
@@ -1599,15 +1599,11 @@ const chatGptAttachmentDependencies = (
   ...(archivePresentationContext && { archivePresentationContext }),
   persistArtifacts: persistArchiveCompanionArtifacts,
   observeInterpreterResolvers: observeChatGptInterpreterAssetResolvers,
-  ...(strictReplay
-    ? {
-        observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
-        resolveActiveAsset: resolveChatGptActiveImageAsset,
-        resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
-        resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
-        resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
-      }
-    : {}),
+  observeResolvers: observeChatGptAssetResolversViaOpaqueSource,
+  resolveActiveAsset: resolveChatGptActiveImageAsset,
+  resolveLibraryAsset: resolveChatGptLibraryJpegAsset,
+  resolveLibraryCsvAsset: resolveChatGptLibraryCsvAsset,
+  resolveLibraryTextPlainAsset: resolveChatGptLibraryTextPlainAsset,
 });
 
 interface DeepSeekOperationIdentity {
@@ -1877,7 +1873,6 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
           'chatgpt-all-branches.md',
           enabledOutputs,
           chatGptAttachmentDependencies(
-            settings.enableChatGptOpaqueReplay === true,
             expectedSyncSettingsSnapshot,
             writeLedger,
             undefined,
@@ -1959,7 +1954,6 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
         note.fileName,
         enabledOutputs,
         chatGptAttachmentDependencies(
-          settings.enableChatGptOpaqueReplay === true,
           expectedSyncSettingsSnapshot,
           undefined,
           (settings.enableHtmlExport === true || settings.enableTextExport === true) &&

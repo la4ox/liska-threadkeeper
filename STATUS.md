@@ -7173,3 +7173,67 @@ retained as a boundary fact. This accepts exact top-level Claude ordinary-image
 original acquisition and destination reconciliation. Nested/tool files,
 generated Artifact downloads, isolated frames, account completeness,
 runner/scheduler and cross-account behavior remain separate.
+
+## PR #159 ChatGPT replay-independent attachment installed acceptance — 2026-12-01
+
+A fresh installed regression on current main `4670a78` covered ordinary
+current capture plus immediate re-export, a 6,416-node long graph, one explicit
+non-current leaf, a two-leaf all-branches bundle, selected reading downloads in
+Text, Markdown, HTML, DOCX and PDF, branch preparation Stop/reopen, and an
+unchanged append no-op. Common raw/manifest/canonical artifacts were
+byte-identical between File and Obsidian; format receipts matched physical
+bytes. The append note retained its exact prior length, SHA-256 and mtime, and
+the stopped preparation created no later capture. This does not establish
+authenticated ChatGPT account scope or a natural raw response above 16 MiB.
+
+The image conversation exposed a hidden settings dependency rather than a
+provider or byte-pipeline failure. With image export enabled and experimental
+full-graph replay disabled, all six records remained `not-attempted`. With
+replay temporarily enabled, the same bounded route fetched four of six assets:
+two JPEG and two PNG files. All four matched declared lengths, file signatures
+and SHA-256 values; the binary set matched across File and Obsidian. Audit
+evidence records four known dispatches and observations with zero reported
+resolver errors. The other two assets remained `not-attempted`; no broader
+coverage is claimed.
+
+Source showed that the visible image-export opt-in admitted the attachment
+pipeline while ordinary/Library resolvers were still conditional on the
+unrelated replay preference. Commit `cd49514` on draft PR #159 removes only
+that manual-bootstrap coupling. Existing verified-raw, exact route,
+owner-context, durable-destination, four-active-attempt, shared byte-budget and
+no-retry limits remain unchanged. The focused attachment matrix passes 86/86.
+The first full run passed 343 files / 12,121 tests before 41 suites failed at
+import because the declared and locked `fake-indexeddb@6.2.7` package was
+physically absent from this worktree; after restoring exactly that dependency,
+the affected 61 files / 1,521 tests passed. TypeScript, full lint with zero
+errors and the existing warnings, formatting, diff checks, production build
+and independent review are clean.
+
+The first post-fix attempt produced another 0/6 capture because Comet's unpacked
+extension still pointed at a separate older `dist`; Reload had correctly
+reloaded that stale directory rather than the worktree build. Comet's exact
+loaded path was then read from its own profile settings. The current 66-file /
+6,220,170-byte build was installed there through an independently verified
+stream-copy stage after Windows exposed a false-positive hard-link condition in
+the conservative updater. Source and installed inventories matched aggregate
+SHA-256 `c2a4859c562c22683fd26a5acae51289b53a3433714f5782bd3c3025a59ca64f`;
+the previous build remains in a unique rollback. Only Liska and the selected
+ChatGPT tab were reloaded. Original settings remained image export on, append
+off and experimental replay off.
+
+The valid installed replay-off canary created capture
+`capture-chatgpt-e20c4c4d-d39b-4f22-a532-d6f8460f2ff0`. It fetched the same two
+JPEG and two PNG assets as the replay-on control and left the same two records
+honestly `not-attempted`. All four physical files matched manifest lengths,
+signatures and SHA-256 in File and Obsidian. All seven common files matched
+between destinations; graph, messages and branches were complete; active
+resolver evidence reported selected/completed/observed 4/4 with no unknown
+dispatch or reported resolver failure. File-only HTML/text indexes and receipts
+matched their declared bytes and hashes. Temporary resolver tabs closed cleanly.
+
+This accepts replay-independent bounded attachment acquisition for the tested
+manual ChatGPT path. It does not claim complete assets, another MIME family,
+natural raw capture above 16 MiB, authenticated account scope, baseline
+execution, update discovery or scheduler authority. PR #159 remains draft
+until the final documentation head has clean current-head CI, Code Review and
+Security Review; authenticated ChatGPT scope remains the next separate gate.

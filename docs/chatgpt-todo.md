@@ -1423,3 +1423,31 @@ now has installed File/Obsidian proof; fresh non-image files, generated Artifact
 downloads and isolated Artifact-frame capture remain distinct evidence-gated
 work. The manual baseline does not enable a scheduler or establish provider
 completeness.
+
+## 2026-12-01 fresh installed regression checkpoint
+
+The ordinary, long, selected, all-branches, selected-preview, Stop/reopen and
+unchanged-append paths now have fresh installed evidence on current main.
+File/Obsidian common archives and terminal Text/Markdown/HTML/DOCX/PDF outputs
+were reconciled to physical bytes. The natural raw response above 16 MiB and
+authenticated account scope remain open and must not be inferred from this
+matrix.
+
+The image canary exposed one product-contract defect: image export was enabled,
+but ordinary/Library resolver wiring still depended on experimental graph
+replay. Replay off retained 0/6 assets; a replay-on control fetched four exact
+JPEG/PNG assets with destination parity and left two honestly not-attempted.
+Draft PR #159 makes the existing bounded resolver set follow the explicit image
+setting while preserving all route, owner, budget, attempt and no-retry limits.
+
+The exact installed-path replay-off canary now fetches the same two JPEG and two
+PNG assets as the replay-on control. Four physical binaries match lengths,
+signatures and SHA-256 in File and Obsidian; 7/7 common files match, resolver
+evidence is 4/4 with no reported failure, and two records remain honestly
+not-attempted. This closes the tested hidden-coupling defect without widening
+families or limits.
+
+Before PR #159 merges, require clean exact-head CI, Code Review and Security
+Review. After this regression slice merges, return to authenticated ChatGPT
+scope admission; account-wide baseline execution, update discovery and the
+scheduler remain separate later gates.

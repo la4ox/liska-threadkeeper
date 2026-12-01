@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-11-27
+last_turn: 2026-12-01
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -2171,6 +2171,84 @@ afterward do the runner and separate Claude binary/Artifact capture proceed.
 
 Evidence: E68
 
+### E69 — Fresh ChatGPT regression exposes a hidden attachment/replay coupling
+
+One installed current-main pass covered ordinary current capture and immediate
+re-export, a 6,416-node branch-heavy graph, an explicit non-current leaf, a
+two-leaf all-branches export, selected reading downloads in Text, Markdown,
+HTML, DOCX and PDF, Stop/reopen without a new capture, and an unchanged append
+no-op. Common raw/manifest/canonical artifacts matched between File and
+Obsidian; format receipts matched their physical files. This closes the tested
+manual presentation paths, not authenticated account scope or the natural raw
+response above 16 MiB.
+
+The same historical image conversation provided a decisive settings
+experiment. With image export enabled and experimental replay disabled, all
+six asset records remained `not-attempted`. With replay temporarily enabled,
+the unchanged bounded pipeline fetched four of six assets: two JPEG and two
+PNG files whose lengths, signatures and SHA-256 values matched in both durable
+destinations. The remaining two records stayed honestly `not-attempted`.
+Source inspection showed that the explicit image setting admitted the pipeline
+while the ordinary/Library resolver set was still hidden behind the unrelated
+graph-replay preference.
+
+Draft PR #159 includes code commit `cd49514`, which removes only that
+manual-bootstrap coupling.
+The existing exact route, verified-raw, owner-context, durable-output,
+four-active-attempt, shared byte-budget and no-retry limits remain unchanged.
+Focused tests, the full-suite union, TypeScript, lint, formatting, production
+build and independent review pass. A post-fix installed replay-off canary and
+current-head GitHub gates are still required before merge.
+
+### E70 — Exact installed-path canary closes replay-independent acquisition
+
+The first apparent post-fix failure was not code evidence: Comet reloaded a
+separate stale installed `dist`, so the resulting 0/6 capture repeated the old
+behavior. After resolving Comet's exact unpacked source, the 66-file candidate
+was installed through a verified independent-byte stage with the previous
+directory retained as rollback. Source and installed aggregate hashes matched.
+
+With image export enabled, append disabled and experimental replay disabled,
+the valid installed candidate entered the active resolver route and fetched
+the same two JPEG and two PNG assets as the replay-on control. All four lengths,
+signatures and SHA-256 values matched in File and Obsidian; all seven common
+capture files matched. Resolver evidence reported selected/completed/observed
+4/4 with no unknown dispatch or reported failure. Two records remained
+honestly `not-attempted`. This proves the tested
+manual authority no longer depends on replay; it does not prove complete asset
+coverage, another account, natural raw capture above 16 MiB or automation.
+
+### X7 — Do not require experimental graph replay to honor image export
+
+Making users enable replay, or silently enabling it for them, would make an
+unrelated graph-capture strategy stand in for the visible attachment-export
+authority. The resolver transports re-verify the committed raw evidence and
+retain their own bounded request and byte limits, so the replay preference is
+not the honest authorization boundary.
+
+Revisit when: a concrete provider transport proves that one admitted resolver
+family requires replay provenance rather than verified raw and exact
+conversation binding.
+
+### D43 — Bind the established bounded resolver set to explicit image export
+
+For trusted manual ChatGPT export, the image setting plus an admitted durable
+destination and verified attachment context authorizes the already accepted
+ordinary/Library/interpreter resolver set. Experimental replay continues to
+control only graph-capture strategy. Do not add MIME families, retries,
+fallback fan-out, wider budgets, account enumeration or scheduler authority.
+
+Evidence: E69, E70
+
+### T37 — Accept the replay-independent installed candidate
+
+The installed replay-off asset canary is fulfilled by E70. Retain the exact
+candidate evidence and require clean current-head CI, Code Review and Security
+Review before merge.
+
+Trigger: promote the exact accepted documentation head to Ready only after its
+GitHub gates are current and clean.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2243,12 +2321,15 @@ Evidence: E68
 - [evidence] E66: local PR-3 adds an explicit slot popup and single-scope Claude collector; offline checks pass, but install/current-account canary and GitHub gates remain pending #code
 - [evidence] E67: PR #155 is merged with clean current-head gates; installed current-account slot adoption and same-scope observation pass with safe aggregates and no detail/download/write, while identity, isolation, completeness and exhaustive visual QA remain unproved #live
 - [evidence] E68: one bounded 12-target manual baseline preserved 12 raw/manifest pairs and 9 nonempty canonical/Markdown pairs, with 3 honest empty targets, 42 files total and per-capture File/Obsidian hash-length parity; account completeness, attachments, iframe bytes and resumable automation remain unproved #live
+- [evidence] E69: one installed ChatGPT matrix passed ordinary, long, selected, all-branches, preview, stop and append-no-op paths; the same image chat proved 0/6 assets with replay off versus four exact JPEG/PNG assets with replay on, while the replay-independent candidate still awaits its installed canary #live
+- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; two records remained honestly not-attempted #live
 - [rejected] X1: a full daily reopen or fixed list is not a trustworthy default change detector
 - [rejected] X2: collapsing archive evidence and living memory would give inference silent rewrite authority
 - [rejected] X3: detail timestamps and synthetic list schemas are not trustworthy discovery watermarks
 - [rejected] X4: widening an accepted v1 owner or treating scope hash alone as human account identity
 - [rejected] X5: open-on-missing can create a database and destructive move/delete loses the source across non-atomic domains, so adoption remains explicit copy-only
 - [rejected] X6: do not default to a slot or silently add a second scope; observe matching owners, stop on mismatch, and reserve multi-scope writes for explicit add-workspace #privacy
+- [rejected] X7: do not require or silently enable experimental graph replay to honor the explicit image-export setting
 - [decision] D1: preserve four separate layers and pause automation until explicit discovery design
 - [decision] D2: sequence future backup as local catalog, slow resumable baseline and provider-specific update polling
 - [decision] D3: start with a rebuildable manifest-only catalog that grants no provider, persistence or mutation authority
@@ -2291,6 +2372,7 @@ Evidence: E68
 - [decision] D40: require explicit noncreating legacy discovery, canonical copy into the selected owner and separate commit/read-back/cleanup truth
 - [decision] D41: wire exact popup list/adopt/collect routes with click-bound target freezing, new-slot-only adoption, and atomic single-scope first-owner creation
 - [decision] D42: retain bounded manual baseline evidence without granting completeness or scheduler authority; keep the owner-bound runner separate
+- [decision] D43: bind the existing bounded manual attachment resolver set to explicit image export while replay remains only a graph-capture preference
 - [tail] T1: build resumable provider-specific update discovery after archive reliability is accepted
 - [tail] T2: scope living memory independently after the archival layers have boring recovery
 - [tail] T3: the catalog and subsequent inert journal are accepted and installed-live verified; preserve both non-authorizing boundaries
@@ -2327,6 +2409,7 @@ Evidence: E68
 - [tail] T34: fulfilled locally by E65/D40 with explicit offline copy-only adoption; production wiring and GitHub gates remain separate
 - [tail] T35: fulfilled by the installed current-account canary E67; preserve its no-write and non-completeness limits, with spare-account/KYC still deferred
 - [tail] T36: establish ChatGPT scope separately and pass a fresh installed regression matrix after Claude before detail/File baseline work
+- [tail] T37: installed replay-off acquisition is fulfilled; retain the evidence and close exact-head GitHub gates before merge
 
 ## Relations
 
@@ -2411,3 +2494,6 @@ Evidence: E68
 - S71 — [ADR-087: Admit Claude Artifact archives from an exact selected route](../adr/087-claude-artifact-archive-route-admission.md)
 - S72 — local receipt `CLAUDE-MANUAL-BASELINE-20261127`; visibility: local-only; 12-target aggregate, preserve-only File/Obsidian hash-length reconciliation, no raw content or identifiers
 - S73 — [Claude manual baseline and Artifact route acceptance](../../STATUS.md#claude-manual-baseline-and-artifact-route-acceptance)
+- S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
+- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed acceptance in S76, final GitHub gates pending
+- S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
