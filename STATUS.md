@@ -7237,3 +7237,10 @@ natural raw capture above 16 MiB, authenticated account scope, baseline
 execution, update discovery or scheduler authority. PR #159 remains draft
 until the final documentation head has clean current-head CI, Code Review and
 Security Review; authenticated ChatGPT scope remains the next separate gate.
+
+PR #159's exact reviewed head `65414c6` passed CI, Code Review and Security
+Review without findings and merged into `main` as `fb60d33`. A fresh fetch
+proved the reviewed head is an ancestor of the merge commit. The attachment
+slice is therefore closed; the next branch returns to authenticated ChatGPT
+scope evidence without granting list traversal, catalog, baseline or scheduler
+authority.

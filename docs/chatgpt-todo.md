@@ -1447,7 +1447,8 @@ evidence is 4/4 with no reported failure, and two records remain honestly
 not-attempted. This closes the tested hidden-coupling defect without widening
 families or limits.
 
-Before PR #159 merges, require clean exact-head CI, Code Review and Security
-Review. After this regression slice merges, return to authenticated ChatGPT
-scope admission; account-wide baseline execution, update discovery and the
-scheduler remain separate later gates.
+PR #159's exact reviewed head `65414c6` passed CI, Code Review and Security
+Review without findings and merged as `fb60d33`; reviewed-head ancestry was
+verified. Return now to authenticated ChatGPT scope evidence. Account-wide
+baseline execution, update discovery and the scheduler remain separate later
+gates.

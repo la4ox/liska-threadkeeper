@@ -2218,6 +2218,10 @@ honestly `not-attempted`. This proves the tested
 manual authority no longer depends on replay; it does not prove complete asset
 coverage, another account, natural raw capture above 16 MiB or automation.
 
+The exact reviewed head passed CI, Code Review and Security Review without
+findings and merged as `fb60d33`; ancestry verification proves the reviewed
+commit is contained in current main.
+
 ### X7 — Do not require experimental graph replay to honor image export
 
 Making users enable replay, or silently enabling it for them, would make an
@@ -2242,12 +2246,10 @@ Evidence: E69, E70
 
 ### T37 — Accept the replay-independent installed candidate
 
-The installed replay-off asset canary is fulfilled by E70. Retain the exact
-candidate evidence and require clean current-head CI, Code Review and Security
-Review before merge.
+Fulfilled by E70 and merge `fb60d33`. Retain the installed receipt and exact
+reviewed-head ancestry while authenticated ChatGPT scope remains separate.
 
-Trigger: promote the exact accepted documentation head to Ready only after its
-GitHub gates are current and clean.
+Trigger: none; the installed and GitHub gates are complete.
 
 ## Observations
 
@@ -2322,7 +2324,7 @@ GitHub gates are current and clean.
 - [evidence] E67: PR #155 is merged with clean current-head gates; installed current-account slot adoption and same-scope observation pass with safe aggregates and no detail/download/write, while identity, isolation, completeness and exhaustive visual QA remain unproved #live
 - [evidence] E68: one bounded 12-target manual baseline preserved 12 raw/manifest pairs and 9 nonempty canonical/Markdown pairs, with 3 honest empty targets, 42 files total and per-capture File/Obsidian hash-length parity; account completeness, attachments, iframe bytes and resumable automation remain unproved #live
 - [evidence] E69: one installed ChatGPT matrix passed ordinary, long, selected, all-branches, preview, stop and append-no-op paths; the same image chat proved 0/6 assets with replay off versus four exact JPEG/PNG assets with replay on, while the replay-independent candidate still awaits its installed canary #live
-- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; two records remained honestly not-attempted #live
+- [evidence] E70: after replacing the actual unpacked source with a hash-matched build, the replay-off candidate fetched the same four verified JPEG/PNG assets with 7/7 common-file parity and clean 4/4 resolver evidence; exact-head GitHub gates passed and the reviewed head merged with verified ancestry #live
 - [rejected] X1: a full daily reopen or fixed list is not a trustworthy default change detector
 - [rejected] X2: collapsing archive evidence and living memory would give inference silent rewrite authority
 - [rejected] X3: detail timestamps and synthetic list schemas are not trustworthy discovery watermarks
@@ -2409,7 +2411,7 @@ GitHub gates are current and clean.
 - [tail] T34: fulfilled locally by E65/D40 with explicit offline copy-only adoption; production wiring and GitHub gates remain separate
 - [tail] T35: fulfilled by the installed current-account canary E67; preserve its no-write and non-completeness limits, with spare-account/KYC still deferred
 - [tail] T36: establish ChatGPT scope separately and pass a fresh installed regression matrix after Claude before detail/File baseline work
-- [tail] T37: installed replay-off acquisition is fulfilled; retain the evidence and close exact-head GitHub gates before merge
+- [tail] T37: fulfilled by E70 and merge `fb60d33`; retain the installed receipt and reviewed-head ancestry
 
 ## Relations
 
@@ -2495,5 +2497,5 @@ GitHub gates are current and clean.
 - S72 — local receipt `CLAUDE-MANUAL-BASELINE-20261127`; visibility: local-only; 12-target aggregate, preserve-only File/Obsidian hash-length reconciliation, no raw content or identifiers
 - S73 — [Claude manual baseline and Artifact route acceptance](../../STATUS.md#claude-manual-baseline-and-artifact-route-acceptance)
 - S74 — local receipt `LISKA-CHATGPT-REGRESSION-20261201`; visibility: local-only; safe aggregate counts, hashes and terminal states only
-- S75 — [Draft PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), code commit `cd49514`; replay-independent manual attachment wiring, installed acceptance in S76, final GitHub gates pending
+- S75 — [PR #159](https://github.com/la4ox/liska-threadkeeper/pull/159), exact reviewed head `65414c6`, merged main `fb60d33`; current-head CI/Code/Security Review clean and ancestry verified
 - S76 — local receipt `LISKA-CHATGPT-REPLAY-INDEPENDENT-20261201`; visibility: local-only; exact installed inventory aggregate, rollback fact, 4/6 asset states, physical hashes and terminal cleanup only
