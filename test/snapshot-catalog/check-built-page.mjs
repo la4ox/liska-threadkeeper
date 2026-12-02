@@ -9,6 +9,7 @@ const ALLOWED_CHROME = [
   'chrome.i18n.getMessage',
   'chrome.i18n.getUILanguage',
   'chrome.runtime.lastError',
+  'chrome.runtime.sendMessage',
   'chrome.downloads.download',
   'chrome.downloads.search',
   'chrome.downloads.onChanged.addListener',
@@ -121,6 +122,7 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
   const pending = [...scripts];
   const visited = new Set();
   const shared = [];
+  let combined = '';
   while (pending.length) {
     const file = pending.pop();
     if (visited.has(file)) continue;
@@ -130,6 +132,7 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
       'destination-layer-in-page-closure'
     );
     const source = fs.readFileSync(file, 'utf8');
+    combined += source;
     const publicChunk = exposed(relative(file));
     if (publicChunk) {
       assert(!PRIVATE_CODE.test(source), 'analyzer-or-ui-exposed-as-war');
@@ -142,6 +145,17 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
     const source = fs.readFileSync(file, 'utf8');
     assert(!/@import|url\s*\(/iu.test(source), 'external-style-resource');
   }
+  assert(
+    combined.includes('previewClaudeSlotBaseline') &&
+      combined.includes('listClaudeSnapshotPreviewSlots'),
+    'missing-slot-preview'
+  );
+  assert(
+    !/liska-claude-slot-target-seed\/1|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
+      combined
+    ),
+    'private-owner-or-dispatch-in-catalog-page'
+  );
   const loader = fs.readFileSync(path.join(dist, manifest.background.service_worker), 'utf8');
   assert(
     /service-worker\.ts-/u.test(loader) && !/snapshotCatalog/u.test(loader),

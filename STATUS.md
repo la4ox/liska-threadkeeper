@@ -7792,3 +7792,56 @@ live adapter or run, the user must explicitly accept the weaker ordinary-data,
 trusted-at-document-birth provenance boundary; if strict native-wire or
 provider-certified owner proof is required, this path stops and owner slots
 remain explicit/manual instead.
+
+PR #171's exact reviewed head `a3ed125` passed CI, Code Review and Security
+Review without findings and merged into `main` as `f125f51`. A fresh fetch
+proved the reviewed head is an ancestor of the merge; review threads were empty
+and merge state was clean. This accepts only the offline projection prerequisite
+and Proposed ADR-097. It does not authorize a live ChatGPT adapter or run.
+
+## Claude slot-bound manual baseline preview — 2026-12-02
+
+The next baseline audit found that the accepted account catalog and snapshot
+catalog are intentionally different truths. The account owner retains one
+Claude `{slot, scope, collection, target inventory}` lineage. The older
+provider owner/2 instead plans from manifests of already existing snapshots and
+contains no slot, scope or collection identity. It must not be relabelled as an
+account-wide execution owner. Ordinary Claude export also does not yet emit the
+strict intent-bound producer receipts needed by a durable baseline operation.
+
+[ADR-098](docs/adr/098-claude-slot-bound-manual-preview.md) therefore adds the
+first production-path bridge as a read-only preview. On the extension-owned
+Snapshot Catalog page the user must first build the canonical manifest-only
+catalog, explicitly choose one existing Claude slot, attest that the selected
+archive root belongs to it and click Preview. The worker resolves exactly one
+persisted owner for that slot and derives a private ephemeral
+`liska-claude-slot-target-seed/1`; no caller-supplied scope, collection or owner
+is accepted.
+
+A valid matching manifest becomes `preserved-manual-hold`, which means only
+“preserve and do not redispatch silently.” It does not claim historical owner
+execution, completeness, destination verification, freshness or unchanged
+attachments. Every owner target without such evidence remains `unresolved`,
+never capture-eligible. The 12-target-like fixture therefore produces 9 holds
+and 3 unresolved targets, not 12 completed items.
+
+Only the safe `liska-claude-slot-preview/1` aggregate crosses back to the page:
+fixed evidence labels, counts and explicit zero execution/provider/export
+authority. No owner/target IDs, scope, collection, seed/catalog/owner hashes or
+paths leave the worker. Opening/listing does not choose, attest, preview, create
+or mutate storage; an existing-only IndexedDB adapter aborts `upgradeneeded` so
+an absent or concurrently deleted catalog database remains absent. Changing the
+catalog, slot or attestation invalidates late results.
+
+Focused parent checks pass 59/59 with 96% statements and 93.79% branches across
+the new boundary; the implementation handoff also passed 108/108 focused,
+309/309 extended and 1,887/1,889 architecture/archive checks with two expected
+skips. The parent full suite passes 13,562 tests across 414 files, with three
+tests and one file skipped as expected before the final replacement-selection
+correction; that corrected path passes 53/53 focused tests. TypeScript, lint,
+formatting, production build and emitted-page closure checks pass. Independent
+review found and closed the stale-root re-arming defect and corrected the
+evidence wording to `user-attested-manifest-identities`. Exact-head CI remains
+the full-suite proof for the final source. Repository reviews and one installed
+trusted-click/native-IDB preview remain pending; no browser/provider request or
+export was run.

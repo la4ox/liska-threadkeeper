@@ -4,6 +4,7 @@
  */
 
 import { routeAccountCatalogMessage } from './account-catalog-routes';
+import { routeSlotPreview } from './slot-preview-route';
 import { ExportOperationController } from './export-operation-controller';
 import { TextPreviewController } from './text-preview-controller';
 import {
@@ -367,6 +368,8 @@ chrome.runtime.onMessage.addListener(
     // Entry admission for these closed routes shares one own action descriptor.
     // Collectors must see the original envelope, including any invalid extra fields.
     const entryAction = readOwnPropertyDescriptor(message, 'action');
+    const slotPreview = routeSlotPreview(message, entryAction, sender, sendResponse);
+    if (slotPreview !== undefined) return slotPreview;
     if (entryAction?.value === 'probeChatGptScopeSchema') {
       return routeChatGptScopeSchema(message, sender, sendResponse, hasScriptingPermission);
     }

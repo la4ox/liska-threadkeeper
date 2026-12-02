@@ -7,6 +7,8 @@ import { encodeSnapshotCatalog, SnapshotCatalogError } from '../../src/archive/c
 import { CATALOG_PAGE_LIMITS } from '../../src/snapshot-catalog/limits';
 import { renderCatalog } from '../../src/snapshot-catalog/render';
 import { COPY, t } from '../../src/snapshot-catalog/text';
+import { previewView } from '../../src/lib/slot-preview-contract';
+import { slotInventory } from '../../src/lib/account-slot-contract';
 import { catalog, picked, TRUSTED, UNTRUSTED, CANARY, deferred } from './fixtures';
 
 const markup = readFileSync(
@@ -47,6 +49,123 @@ afterEach(() => {
 });
 
 describe('catalog page local authority and lifecycle', () => {
+  it.each(['clear', 'rebuild', 'dispose', 'revoke', 'invalid-selection', 'picker-value-only'])(
+    'invalidates a pending comparison on %s',
+    async mode => {
+      const slotId = 'account-slot/1:' + 'a'.repeat(32);
+      const result = deferred<unknown>();
+      const { page } = mount(true, {
+        preview: {
+          list: async () =>
+            slotInventory('listed', [{ provider: 'claude', slotId, label: 'Personal' }]),
+          preview: async () => result.promise,
+        },
+      });
+      page.select(TRUSTED, [picked('r/manifest.json').file]);
+      await page.build(TRUSTED);
+      const slot = document.getElementById('preview-slot') as HTMLSelectElement;
+      const check = document.getElementById('preview-attest') as HTMLInputElement;
+      slot.value = slotId;
+      page.preview.select(TRUSTED);
+      check.checked = true;
+      page.preview.attest(TRUSTED);
+      const pending = page.preview.run(TRUSTED);
+      expect(document.getElementById('preview-status')!.textContent).toBe(COPY.catalog_previewBusy);
+      if (mode === 'clear') page.clear(TRUSTED);
+      if (mode === 'rebuild') await page.build(TRUSTED);
+      if (mode === 'dispose') page.dispose();
+      if (mode === 'revoke') {
+        check.checked = false;
+        page.preview.attest(TRUSTED);
+      }
+      if (mode === 'invalid-selection') page.select(TRUSTED, [picked('bad').file]);
+      if (mode === 'picker-value-only') {
+        slot.value = '';
+        result.resolve(previewView('previewed'));
+      } else result.reject(new Error(CANARY));
+      await pending;
+      expect(document.getElementById('preview-status')!.textContent).toBe('');
+      expect(check.checked).toBe(false);
+      expect(button('preview-run').disabled).toBe(true);
+    }
+  );
+  it('requires a built catalog, a deliberate slot and same-root attestation; drops stale results', async () => {
+    const slots = [1, 2].map(i => ({
+      provider: 'claude' as const,
+      slotId: 'account-slot/1:' + String(i).padStart(32, '0'),
+      label: 'Personal',
+    }));
+    const pending = deferred<unknown>();
+    const view = previewView('previewed', {
+      targets: 12,
+      holds: 9,
+      unresolved: 3,
+      outside: 0,
+      skipped: 0,
+      duplicates: 0,
+      captures: 9,
+    });
+    const preview = vi
+      .fn()
+      .mockReturnValueOnce(pending.promise)
+      .mockResolvedValueOnce(view)
+      .mockResolvedValueOnce({ ...view, path: CANARY });
+    const list = vi.fn(async () => slotInventory('listed', slots));
+    const { page } = mount(true, { preview: { list, preview } });
+    const slot = document.getElementById('preview-slot') as HTMLSelectElement,
+      consent = document.getElementById('preview-attest') as HTMLInputElement;
+    const status = document.getElementById('preview-status')!,
+      run = button('preview-run');
+    await vi.waitFor(() => expect(slot.options.length).toBe(3));
+    expect(slot.disabled).toBe(true);
+    expect(slot.value).toBe('');
+    expect(consent.checked).toBe(false);
+    expect(list).toHaveBeenCalledOnce();
+    expect(preview).not.toHaveBeenCalled();
+    page.select(TRUSTED, [picked('r/manifest.json').file]);
+    await page.build(TRUSTED);
+    expect(slot.disabled).toBe(false);
+    expect(run.disabled).toBe(true);
+    slot.value = slots[0].slotId;
+    page.preview.select(UNTRUSTED);
+    expect(consent.disabled).toBe(true);
+    page.preview.select(TRUSTED);
+    expect(consent.disabled).toBe(false);
+    consent.checked = true;
+    page.preview.attest(UNTRUSTED);
+    await page.preview.run(TRUSTED);
+    expect(preview).not.toHaveBeenCalled();
+    page.preview.attest(TRUSTED);
+    run.click();
+    await page.preview.run(UNTRUSTED);
+    expect(preview).not.toHaveBeenCalled();
+    const inflight = page.preview.run(TRUSTED);
+    await page.preview.run(TRUSTED);
+    expect(preview).toHaveBeenCalledExactlyOnceWith(
+      slots[0].slotId,
+      new TextDecoder().decode(encodeSnapshotCatalog(catalog()))
+    );
+    slot.value = slots[1].slotId;
+    page.preview.select(TRUSTED);
+    expect(consent.checked).toBe(false);
+    expect(run.disabled).toBe(true);
+    pending.resolve(view);
+    await inflight;
+    expect(status.textContent).toBe('');
+    consent.checked = true;
+    page.preview.attest(TRUSTED);
+    await page.preview.run(TRUSTED);
+    expect(status.textContent).toContain('Manual holds: 9');
+    expect(status.textContent).toContain('Unresolved: 3');
+    await page.preview.run(TRUSTED);
+    expect(status.textContent).toBe(COPY.catalog_previewStopped);
+    expect(document.body.textContent).not.toContain(CANARY);
+    await page.build(TRUSTED);
+    expect(consent.checked).toBe(false);
+    expect(slot.value).toBe('');
+    expect(status.textContent).toBe('');
+    expect(preview).toHaveBeenCalledTimes(3);
+  });
   it('starts inert and gates every action on trusted events', async () => {
     const { page, picker, build, save } = mount();
     const source = picked(`${CANARY}/manifest.json`);
@@ -117,7 +236,9 @@ describe('catalog page local authority and lifecycle', () => {
     expect(JSON.parse(json).entries[0].conversationId).toBe(CANARY);
     expect(json).not.toMatch(/relativePath|snap\/|responses\/|rootLocator|archiveRoot/u);
     expect(document.getElementById('download-status')!.textContent).toBe(COPY.catalog_confirmed);
-    expect(chrome.runtime.sendMessage).not.toHaveBeenCalled();
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledExactlyOnceWith({
+      action: 'listClaudeSnapshotPreviewSlots',
+    });
     expect(chrome.storage.local.get).not.toHaveBeenCalled();
     expect(chrome.storage.local.set).not.toHaveBeenCalled();
     expect(chrome.storage.sync.get).not.toHaveBeenCalled();
@@ -256,19 +377,44 @@ describe('catalog page local authority and lifecycle', () => {
     }
   );
 
-  it('keeps the current report and observer when the picker is cancelled or rejects a new folder', async () => {
-    const { page, reset } = mount();
+  it('keeps the current report only when the picker is cancelled; a rejected replacement revokes it', async () => {
+    const slotId = 'account-slot/1:' + 'a'.repeat(32);
+    const preview = vi.fn(async () => previewView('previewed'));
+    const { page, reset } = mount(true, {
+      preview: {
+        list: async () =>
+          slotInventory('listed', [{ provider: 'claude', slotId, label: 'Personal' }]),
+        preview,
+      },
+    });
     page.select(TRUSTED, [picked('r/manifest.json').file]);
     await page.build(TRUSTED);
     await page.save(TRUSTED);
     const content = document.getElementById('catalog-report')!.textContent;
     page.select(TRUSTED, []);
-    page.select(TRUSTED, [picked('bad').file]);
     expect(document.getElementById('catalog-report')!.textContent).toBe(content);
-    expect(reset).not.toHaveBeenCalled();
-    page.select(TRUSTED, [picked('new/manifest.json').file]);
-    expect(reset).toHaveBeenCalledOnce();
+    page.select(TRUSTED, [picked('bad').file]);
+    expect(document.getElementById('catalog-report')!.textContent).toBe('');
+    expect(document.getElementById('catalog-report')!.hidden).toBe(true);
+    expect(button('build-catalog').disabled).toBe(true);
     expect(button('save-catalog').disabled).toBe(true);
+    expect(button('preview-run').disabled).toBe(true);
+    await page.preview.run(TRUSTED);
+    expect(preview).not.toHaveBeenCalled();
+    expect(reset).toHaveBeenCalledOnce();
+    page.select(TRUSTED, [picked('new/manifest.json').file]);
+    await page.build(TRUSTED);
+    const slot = document.getElementById('preview-slot') as HTMLSelectElement;
+    const check = document.getElementById('preview-attest') as HTMLInputElement;
+    await vi.waitFor(() => expect(slot.options).toHaveLength(2));
+    slot.value = slotId;
+    page.preview.select(TRUSTED);
+    check.checked = true;
+    page.preview.attest(TRUSTED);
+    await page.preview.run(TRUSTED);
+    expect(preview).toHaveBeenCalledOnce();
+    expect(reset).toHaveBeenCalledOnce();
+    expect(button('save-catalog').disabled).toBe(false);
   });
 
   it('sanitizes hostile selection failures, manifest read failures, and encoder failures', async () => {

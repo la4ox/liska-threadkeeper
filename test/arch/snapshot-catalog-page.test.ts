@@ -60,15 +60,27 @@ describe('snapshot catalog private page architecture', () => {
     expect(visited.has('src/archive/catalog/index.ts')).toBe(true);
   });
 
-  it('has zero messaging, network, storage, file mutation or remembered-handle capabilities', () => {
+  it('admits only the two fixed preview messages, with no network, storage or file mutation', () => {
     for (const file of readdirSync(path.join(root, 'src/snapshot-catalog')).filter(value =>
       value.endsWith('.ts')
     )) {
       const source = read('src/snapshot-catalog/' + file);
+      const permitted =
+        file === 'slot-preview.ts'
+          ? source
+              .replace(
+                /chrome\.runtime\.sendMessage\(\{\s*action:\s*LIST_PREVIEW_SLOTS\s*\}\)/u,
+                ''
+              )
+              .replace(
+                /chrome\.runtime\.sendMessage\(\{\s*action:\s*PREVIEW_SLOT,\s*slotId,\s*attestation:\s*SAME_SLOT,\s*catalogText,?\s*\}\)/u,
+                ''
+              )
+          : source;
       expect(source).not.toMatch(
         /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|showDirectoryPicker|showOpenFilePicker|showSaveFilePicker|createWritable|removeEntry|indexedDB|localStorage|sessionStorage)\s*[.(]/u
       );
-      expect(source).not.toMatch(
+      expect(permitted).not.toMatch(
         /chrome\.(?:storage|scripting|tabs|offscreen)|runtime\.(?:sendMessage|connect)|\.innerHTML\s*=/u
       );
       expect(source).not.toMatch(/console\.(?:log|error|warn|info|debug)\s*\(/u);

@@ -1,4 +1,30 @@
 {
+  "catalog_previewTitle": { "message": "Compare with a Claude slot" },
+  "catalog_previewHelp": {
+    "message": "Build a catalog, then choose the local slot that owns this archive root. A matching manifest puts a target on manual hold. An unresolved target is not authorized for capture. Neither state verifies completeness, destination or freshness."
+  },
+  "catalog_previewSlot": { "message": "Local Claude slot" },
+  "catalog_previewChoose": { "message": "Choose a slot…" },
+  "catalog_previewAttest": {
+    "message": "I confirm that this archive root belongs to the selected slot."
+  },
+  "catalog_previewRun": { "message": "Preview baseline" },
+  "catalog_previewBoundary": {
+    "message": "Read-only preview. Nothing is saved; no provider requests or exports are made."
+  },
+  "catalog_previewBusy": { "message": "Comparing manifest identities…" },
+  "catalog_previewStopped": {
+    "message": "Preview unavailable. Check the slot and rebuild the catalog if needed."
+  },
+  "catalog_previewNoSlots": { "message": "No existing slots." },
+  "catalog_previewInventoryUnavailable": { "message": "Local slot inventory is unavailable." },
+  "catalog_preview_targets": { "message": "Observed targets" },
+  "catalog_preview_holds": { "message": "Manual holds" },
+  "catalog_preview_unresolved": { "message": "Unresolved" },
+  "catalog_preview_outside": { "message": "Identities outside the slot inventory" },
+  "catalog_preview_skipped": { "message": "Invalid or unsupported manifests" },
+  "catalog_preview_duplicates": { "message": "Repeat captures" },
+  "catalog_preview_captures": { "message": "Valid manifest occurrences" },
   "journal_title": {
     "message": "Resumability journal"
   },

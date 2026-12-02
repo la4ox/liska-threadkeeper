@@ -2727,6 +2727,52 @@ pretending that client-side evidence proves more than it does.
 Trigger: the user accepts the weaker boundary or requires the strict manual
 alternative.
 
+### E94 — The offline ChatGPT scope prerequisite passed the repository gate
+
+PR #171 merged the reviewed projection kernel and Proposed ADR-097 after CI,
+Code Review and Security Review completed without findings. No live marker,
+wire, browser action or catalog authority entered production.
+
+### E95 — Account targets and snapshot manifests are different catalog truths
+
+Current source proves that the stored Claude account owner is keyed by local
+slot and observed scope and retains one collection of list targets. Provider
+owner/2 instead accepts a canonical catalog of existing capture manifests and
+has no slot, scope or collection identity. Ordinary Claude export also lacks the
+strict intent-bound producer receipt needed by an owner-run operation. Wiring
+those pieces directly would misstate both provenance and progress.
+
+### D54 — Preview slot-bound historical holds before any execution owner
+
+Add a fresh private account-target seed derived only from one persisted owner,
+an explicitly user-associated manifest catalog and independently recomputed
+conversation keys. A valid matching manifest creates a manual preservation
+hold, not historical completion. Missing evidence remains unresolved. The safe
+page view exposes counts only and grants no persistence, reservation, provider,
+export or retry authority.
+
+Evidence: E68, E95
+
+### E96 — The read-only production preview is implemented locally
+
+ADR-098 connects the extension-owned Snapshot Catalog page to a dedicated
+worker route and one existing persisted Claude owner. The private seed retains
+slot/scope/collection identity while the page receives only fixed aggregates.
+The 12-target-like fixture yields 9 holds and 3 unresolved targets. Focused,
+extended, architecture, build and emitted-page checks pass; installed
+trusted-click and native-IDB acceptance remain open.
+
+### T48 — Accept the preview, then build one vertical owner-bound operation
+
+After exact-head review and one installed read-only preview, design a new
+slot-bound durable owner format rather than widening owner/2. Its first vertical
+milestone must reserve exactly one target, pass pre-write intent into ordinary
+Claude export, retain factual producer receipts, reopen paused and prove that a
+preserved/touched target is never silently dispatched again.
+
+Trigger: the reviewed preview passes one explicit installed run with zero
+provider requests, exports and storage mutation.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2931,6 +2977,11 @@ alternative.
 - [decision] D53: extract and verify one synchronous offline projection kernel, but do not build or run a live adapter until the weaker ordinary-data and trusted-at-document-birth boundary is explicitly accepted
 - [evidence] E93: the unwired projection kernel passes 67/67 at 100% coverage, matches the merged implementation across 1,344 ordinary synthetic cases and is absent from the production build #code
 - [tail] T47: explicitly choose between the weaker same-invocation client-side provenance of ADR-097 and strict manual owner slots before implementing T46
+- [evidence] E94: PR #171 cleanly merged the offline ChatGPT scope prerequisite while live and catalog authority stayed absent #code
+- [evidence] E95: the account target catalog, snapshot manifest catalog and ordinary Claude producer receipts remain three distinct boundaries #code
+- [decision] D54: add a slot-bound read-only historical-hold preview before any new durable execution owner
+- [evidence] E96: the production preview derives one private slot/scope/collection seed and exposes only aggregate 9-hold/3-unresolved-style evidence; installed acceptance remains open #code
+- [tail] T48: accept the preview, then prove one intent-bound durable Claude operation with no silent redispatch
 
 ## Relations
 
@@ -3055,3 +3106,6 @@ alternative.
 - S111 — [PR #170](https://github.com/la4ox/liska-threadkeeper/pull/170), exact reviewed head `86989fd`, merged main `bfa24c7`; CI/Code/Security Review clean, zero live authority
 - S112 — [ADR-097: Propose a ChatGPT request-scope live evidence action](../adr/097-chatgpt-request-scope-live-evidence.md)
 - S113 — [offline projection kernel](../../src/lib/chatgpt-request-scope-projection.ts) and [focused tests](../../test/lib/chatgpt-request-scope-projection.test.ts); 67/67 at 100% coverage, 1,344-case differential parity, absent from production `dist`
+- S114 — [PR #171](https://github.com/la4ox/liska-threadkeeper/pull/171), exact reviewed head `a3ed125`, merged main `f125f51`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S115 — [ADR-098: Slot-bound Claude baseline preview](../adr/098-claude-slot-bound-manual-preview.md)
+- S116 — local receipt `LISKA-CLAUDE-SLOT-PREVIEW-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only

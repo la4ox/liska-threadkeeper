@@ -116,13 +116,19 @@ describe('multi-account catalog storage boundary', () => {
           offlineAdoption,
           'src/background/claude-account-collector.ts',
           'src/background/account-slot-actions.ts',
+          'src/background/slot-preview-route.ts',
         ].includes(file)
       ) {
         expect(read(file), file).toMatch(/from '\.\.\/account-catalog-owner';/u);
+      } else if (file === 'src/slot-preview/seed.ts') {
+        expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
+          "from '../account-catalog-owner/codec'",
+        ]);
       } else {
         const source = read(file);
         const remainder = [
           'src/lib/account-slot-contract.ts',
+          'src/lib/account-slot-read-contract.ts',
           'src/popup/account-catalog.ts',
         ].includes(file)
           ? source.replaceAll('account-slot/1:', '')

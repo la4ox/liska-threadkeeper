@@ -20,10 +20,12 @@ import {
   type ReadProgress,
 } from './selection';
 import { localize, t, type CopyKey } from './text';
+import { initSlotPreview, previewPort } from './slot-preview';
 
 type TrustedEvent = Pick<Event, 'isTrusted'>;
 type Phase = 'empty' | 'selected' | 'reading' | 'building' | 'ready' | 'cancelled' | 'error';
 export interface Dependencies {
+  preview: typeof previewPort;
   build: typeof buildSnapshotCatalog;
   encode: typeof encodeSnapshotCatalog;
   hash: typeof cancellableSha256;
@@ -31,6 +33,7 @@ export interface Dependencies {
 }
 
 const DEFAULTS: Dependencies = {
+  preview: previewPort,
   build: buildSnapshotCatalog,
   encode: encodeSnapshotCatalog,
   hash: cancellableSha256,
@@ -83,6 +86,7 @@ export function initSnapshotCatalogPage(
 ) {
   const deps = { ...DEFAULTS, ...overrides };
   localize(root);
+  const preview = initSlotPreview(root, deps.preview);
   const input = element<HTMLInputElement>(root, 'catalog-picker');
   const pick = element<HTMLButtonElement>(root, 'choose-archive');
   const build = element<HTMLButtonElement>(root, 'build-catalog');
@@ -106,6 +110,7 @@ export function initSnapshotCatalogPage(
   let downloader: CatalogDownloader | undefined;
 
   function refresh() {
+    preview.catalog(state.report);
     const busy = state.phase === 'reading' || state.phase === 'building';
     const locked = state.disposed || busy;
     pick.disabled = locked || !supported || state.saving === 'saving';
@@ -123,6 +128,7 @@ export function initSnapshotCatalogPage(
     state.abort?.abort();
     state.abort = undefined;
     state.report = undefined;
+    preview.catalog(undefined);
     state.saving = '';
     downloader?.reset();
     downloader = undefined;
@@ -201,6 +207,7 @@ export function initSnapshotCatalogPage(
   }
 
   const actions = {
+    preview,
     pick(event: TrustedEvent) {
       if (!event.isTrusted || state.disposed || pick.disabled) return;
       input.click();
@@ -209,8 +216,12 @@ export function initSnapshotCatalogPage(
       if (!event.isTrusted || state.disposed || !supported) return;
       try {
         if (files.length === 0) return;
-        const candidate = snapshotSelectedArchive(files);
+        // A nonempty replacement attempt revokes the prior hidden root before
+        // admission. Otherwise a rejected B could silently re-arm report A.
         invalidate();
+        state.archive = undefined;
+        renderSelection(selection, undefined);
+        const candidate = snapshotSelectedArchive(files);
         state.archive = candidate;
         selected();
       } catch (error) {
@@ -258,6 +269,7 @@ export function initSnapshotCatalogPage(
     dispose() {
       if (state.disposed) return;
       state.disposed = true;
+      preview.dispose();
       invalidate();
       state.archive = undefined;
       input.value = '';

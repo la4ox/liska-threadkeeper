@@ -37,7 +37,8 @@ describe('collector production boundary', () => {
         ],
       ],
       [contract, ['./account-slot-contract']],
-      ['src/lib/account-slot-contract.ts', []],
+      ['src/lib/account-slot-contract.ts', ['./account-slot-read-contract']],
+      ['src/lib/account-slot-read-contract.ts', []],
       [
         'src/background/account-catalog-routes.ts',
         [
