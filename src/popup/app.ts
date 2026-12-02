@@ -30,6 +30,7 @@ import { sendMessage } from '../lib/messaging';
 import { setupChatGptScopeSchemaTool } from './chatgpt-scope-schema-tool';
 import { setupChatGptRequestGrammarTool } from './chatgpt-request-grammar-tool';
 import { setupChatGptInteractiveGrammarTool } from './chatgpt-interactive-grammar-tool';
+import { setupChatGptInteractiveHeaderNamesTool } from './chatgpt-interactive-header-names-tool';
 import type {
   ClaudeListProbePage,
   ClaudeListProbeResponse,
@@ -204,6 +205,11 @@ export async function initPopup(): Promise<void> {
       getElement<HTMLButtonElement>('startChatGptInteractiveGrammarBtn'),
       getElement<HTMLButtonElement>('readChatGptInteractiveGrammarBtn'),
       getElement<HTMLElement>('chatGptInteractiveGrammarEvidence')
+    );
+    setupChatGptInteractiveHeaderNamesTool(
+      getElement<HTMLButtonElement>('startChatGptInteractiveHeaderNamesBtn'),
+      getElement<HTMLButtonElement>('readChatGptInteractiveHeaderNamesBtn'),
+      getElement<HTMLElement>('chatGptInteractiveHeaderNamesEvidence')
     );
     // Never populate an editable form with defaults after an unreadable store.
     const settings = await getSettingsOrThrow();

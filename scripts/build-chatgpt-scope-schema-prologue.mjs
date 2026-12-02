@@ -1,4 +1,4 @@
-/** Prepend the two bounded marker observers to the existing classic loader. */
+/** Prepend the bounded marker observers to the existing classic loader. */
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import console from 'node:console';
@@ -12,6 +12,10 @@ const ROOT = resolve(import.meta.dirname, '..');
 const DIST = resolve(ROOT, 'dist');
 const SOURCE = resolve(ROOT, 'src/content/capture/chatgpt-scope-schema-observer.ts');
 const GRAMMAR = resolve(ROOT, 'src/content/capture/chatgpt-request-grammar-observer.ts');
+const HEADER_NAMES = resolve(
+  ROOT,
+  'src/content/capture/chatgpt-interactive-header-names-observer.ts'
+);
 const ASSET = /^assets\/chatgpt-document-start\.ts-loader-[A-Za-z0-9_-]+\.js$/;
 const MODULE = /^\.\/chatgpt-document-start\.ts-[A-Za-z0-9_-]+\.js$/;
 const DOTS = 'dots-schema-document-start.js';
@@ -87,7 +91,12 @@ export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
     'LiskaChatGptRequestGrammarPrologue',
     'startChatGptRequestGrammarProbe'
   );
-  const start = `${PREFIX}(function () {\n'use strict';\n${scope}${grammar}`;
+  const headerNames = await compileMarker(
+    HEADER_NAMES,
+    'LiskaChatGptInteractiveHeaderNamesPrologue',
+    'startChatGptInteractiveHeaderNames'
+  );
+  const start = `${PREFIX}(function () {\n'use strict';\n${scope}${grammar}${headerNames}`;
   new Script(`${start}})();\n`);
   return start;
 }

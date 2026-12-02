@@ -7,7 +7,16 @@ import {
   isChatGptRequestGrammarPopup,
   probeChatGptRequestGrammar,
 } from './chatgpt-request-grammar-probe';
-import { interactiveGrammarLeaseClear } from './chatgpt-interactive-grammar';
+import { interactiveGrammarLeaseClear as grammarLeaseClear } from './chatgpt-interactive-grammar';
+import { headerNamesLeaseClear } from './chatgpt-interactive-header-names-session';
+
+async function interactiveGrammarLeaseClear(): Promise<boolean> {
+  const [grammarClear, headersClear] = await Promise.all([
+    grammarLeaseClear(),
+    headerNamesLeaseClear(),
+  ]);
+  return grammarClear && headersClear;
+}
 
 /** Closed route on the original popup envelope, before general transport handling. */
 export function routeChatGptRequestGrammar(

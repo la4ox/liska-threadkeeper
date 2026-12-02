@@ -373,7 +373,10 @@ export async function probeChatGptRequestGrammar(
   try {
     if (!(await bounded(deps.permitted(), run.remaining())))
       return stopChatGptRequestGrammar('permission-unavailable');
-    if (deps.interactiveLeaseClear && !(await deps.interactiveLeaseClear()))
+    if (
+      deps.interactiveLeaseClear &&
+      !(await bounded(deps.interactiveLeaseClear(), run.remaining()))
+    )
       return stopChatGptRequestGrammar('operation-in-progress');
     if (run.remaining() <= 0) return stopChatGptRequestGrammar('worker-timeout');
     const nonce = (deps.createNonce ?? (() => crypto.randomUUID()))();

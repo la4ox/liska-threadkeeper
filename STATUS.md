@@ -7490,3 +7490,63 @@ that reveals a stable scope-key pair, a later separately reviewed step may
 derive a local non-reversible account fingerprint without retaining raw values.
 Until then account scope, owner-bound ChatGPT catalog admission, resumable
 baseline execution, update discovery and the scheduler remain gated.
+
+## ChatGPT session-owned response-header names boundary — 2026-12-02
+
+[ADR-093](docs/adr/093-session-owned-chatgpt-list-response-header-names.md)
+adds a separate trusted action around the accepted current request grammar. It
+does not mutate ADR-089's exact historical response gate, ADR-090's
+response-blind fetch observer or ADR-092's session receipt. The new marker-born
+observer claims the first conversation-family invocation, requires the exact
+same-origin route, GET, all eight single-occurrence coarse query classes and no
+unknown/duplicate/ambiguous input, then binds only that call's original promise.
+
+The page still receives the original fetch receiver, arguments, promise and
+synchronous throw. Only a nonredirected exact-URL HTTP 200 response that passes
+the existing bounded `content-type → JSON` classifier may expose native
+`Headers.keys()` names. Names are lowercase token-validated, sorted, unique and
+bounded to 64 × 128 code units. No clone, body, header value, query value, raw
+URL, account/chat identifier, DOM or storage content enters the wire or receipt.
+The successful public projection remains `scopeBinding=unresolved` and
+`probeDispatchCount=0`.
+
+This action has its own strict contract, session key, marker, birth proof,
+pinned MAIN reader, cleanup and popup routes. A startup candidate can enter a
+private pending state and suppress activation; it cannot become success before
+the original response settles and the exact owned tab is confirmed closed.
+ADR-090 passive grammar, ADR-092 interactive grammar and this action share one
+in-worker flight plus read-only foreign-lease admission. Each interactive action
+reconciles only its own record and marker. ADR-089 remains on its separate
+sessionless exact-historical flight.
+
+Independent review found no material defect. After senior review corrected the
+candidate boundary, the final related matrix passes 31 files / 745 tests,
+including unchanged ADR-089/090/092 suites, popup integration and exact owner
+harnesses. Six new suites pass 156/156 with 95.04% statement and 91.19% branch
+coverage across new sources. Production build, TypeScript, service-worker
+runtime, platform lint, Prettier and diff checks pass; targeted ESLint has zero
+errors and three pre-existing warning locations.
+
+The first full coverage run exposed one real integration-fixture omission plus
+three unchanged provider-owner lifecycle timeouts under load. Adding the new
+controls and the same module mock used by the existing interactive tool made the
+exact popup suite pass 89/89. The exact lifecycle harness then passed 65/65. A
+second full coverage body reached 407 passing files / 13,446 passing tests and
+stopped only on one five-second `missing-observer` timing case in that unchanged
+harness. Before the final same-origin candidate correction, a full non-coverage
+run passed 408 files / 13,447 tests with only the repository's one-file /
+three-test skips. The post-correction related matrix is green, while exact-head
+CI remains the authoritative final full-suite and global-coverage gate.
+
+Native worker termination and cross-worker pending session-write ordering remain
+explicit residuals. A `creating` run interrupted before its returned tab ID is
+bound cannot be cleared by guessing or manually closing a tab and remains
+blocked until the extension session ends. Attaching the native response handler
+may suppress an otherwise unhandled page rejection event, although the caller
+still receives the exact original promise, fulfillment/rejection and synchronous
+throw. No authenticated run, installation, scope admission, fingerprint,
+catalog, baseline, update discovery or scheduler authority follows from
+implementation alone. After clean exact-head review/merge, at most one installed
+names-only observation may run. If it yields no usable scope-name candidate,
+the next step is a public source-provenance audit, not retry or
+value/body/transport broadening.

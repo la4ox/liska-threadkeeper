@@ -96,6 +96,7 @@ import { isAuthorizedDotsSchemaProbeSender, probeDotsSchemaInActiveTab } from '.
 import { routeChatGptScopeSchema } from './chatgpt-scope-schema-route';
 import { routeChatGptRequestGrammar } from './chatgpt-request-grammar-route';
 import { routeChatGptInteractiveGrammar } from './chatgpt-interactive-grammar-route';
+import { routeChatGptInteractiveHeaderNames } from './chatgpt-interactive-header-names-route';
 import {
   isAuthorizedClaudeListProbeSender,
   probeClaudeListsInActiveTab,
@@ -377,6 +378,18 @@ chrome.runtime.onMessage.addListener(
       entryAction?.value === 'readChatGptInteractiveGrammar'
     ) {
       return routeChatGptInteractiveGrammar(
+        entryAction.value,
+        message,
+        sender,
+        sendResponse,
+        hasScriptingPermission
+      );
+    }
+    if (
+      entryAction?.value === 'startChatGptInteractiveHeaderNames' ||
+      entryAction?.value === 'readChatGptInteractiveHeaderNames'
+    ) {
+      return routeChatGptInteractiveHeaderNames(
         entryAction.value,
         message,
         sender,

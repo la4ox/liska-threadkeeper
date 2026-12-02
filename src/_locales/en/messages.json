@@ -1351,6 +1351,42 @@
     "message": "Interactive evidence unavailable: $REASON$.",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptInteractiveHeaderNamesAction": {
+    "message": "Inspect ChatGPT response header names"
+  },
+  "chatGptInteractiveHeaderNamesHelp": {
+    "message": "Start from ChatGPT. Liska selects one temporary ChatGPT tab when the observer is ready; do not switch to it yourself. If it opens and Show more is available, you may click it once. A request can arrive first. Liska sends no requests and keeps only response header names, not values. Scope remains unresolved."
+  },
+  "chatGptInteractiveHeaderNamesRefresh": {
+    "message": "Refresh header names receipt"
+  },
+  "chatGptInteractiveHeaderNamesPreparing": {
+    "message": "Preparing the temporary tab. Wait for Liska to select it, or reopen this popup to check the receipt if a request arrived first."
+  },
+  "chatGptInteractiveHeaderNamesReady": {
+    "message": "Observer ready. If Liska selects the temporary tab and Show more is available, you may click it once."
+  },
+  "chatGptInteractiveHeaderNamesFinishing": {
+    "message": "Waiting to confirm the temporary tab is closed. Refresh to check."
+  },
+  "chatGptInteractiveHeaderNamesObserved": {
+    "message": "Response header names only, from the first candidate. Show more is not established as the cause. Scope remains unresolved."
+  },
+  "chatGptInteractiveHeaderNamesStopped": {
+    "message": "Observation stopped: $REASON$ (cleanup: $CLEANUP$). No header names retained.",
+    "placeholders": { "reason": { "content": "$1" }, "cleanup": { "content": "$2" } }
+  },
+  "chatGptInteractiveHeaderNamesInterrupted": {
+    "message": "Observation was interrupted (cleanup: $CLEANUP$). No header names retained.",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveHeaderNamesUncertain": {
+    "message": "Could not confirm cleanup. No results are available and new runs are blocked. Only if Liska had already selected its temporary tab, close that exact tab and refresh. A run interrupted before Liska recorded a tab cannot be cleared until the extension session ends."
+  },
+  "chatGptInteractiveHeaderNamesError": {
+    "message": "Header names receipt unavailable: $REASON$.",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "Inspect bounded active and archived list metadata in the selected Claude chat without exporting content"
   },

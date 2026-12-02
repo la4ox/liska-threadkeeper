@@ -2518,6 +2518,22 @@ fingerprint step with explicit collision, rotation and account-switch behavior.
 Trigger: an installed response-name receipt identifies a bounded candidate
 scope pair without raw values or provider content.
 
+### E84 — Session-owned response-name observation is implemented separately
+
+ADR-093 adds a distinct marker, strict session record, pinned response observer
+and owned cleanup around the accepted eight-name current request grammar. It
+attaches only to the original fetch promise, retains bounded native header names
+after exact response gates and confirmed cleanup, and leaves scope unresolved.
+ADR-089/090/092 schemas and observers remain unchanged.
+
+The post-review related matrix passes 31 files / 745 tests and new sources reach
+95.04% statement coverage. The repaired popup integration
+suite passes 89/89 and the unchanged provider-owner lifecycle harness passes
+65/65 in isolation. A full coverage body reached 13,446 passing tests and one
+known five-second harness timeout. A pre-final-correction full non-coverage run
+passed 408 files / 13,447 tests; exact-head CI remains the final full-suite and
+global-coverage gate. No installed observation has run.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2702,6 +2718,7 @@ scope pair without raw values or provider content.
 - [evidence] E83: the separate response-header names run timed out, admitted no scope and cleaned its tab; header absence is not established #local-only
 - [decision] D48: accept request grammar while keeping response names, raw values and owner scope as separate evidence boundaries
 - [tail] T42: establish one bounded response-name receipt and only then design local owner fingerprinting
+- [evidence] E84: ADR-093 implements a separate names-only response action with strict session ownership and cleanup; exact-head review and one installed observation remain #code
 
 ## Relations
 
@@ -2807,3 +2824,5 @@ scope pair without raw values or provider content.
 - S92 — [PR #163](https://github.com/la4ox/liska-threadkeeper/pull/163), replacement reviewed head `0c3fb4f`, merged main `373210b`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S93 — local receipt `LISKA-CHATGPT-INTERACTIVE-GRAMMAR-INSTALLED-20261202`; visibility: local-only; installed inventory aggregate, first-candidate name/class projection, lifecycle milestones and confirmed cleanup only
 - S94 — local receipt `LISKA-CHATGPT-RESPONSE-NAMES-TIMEOUT-20261202`; visibility: local-only; terminal timeout, unresolved scope and confirmed temporary-tab absence only
+- S95 — [ADR-093: Observe ChatGPT list response-header names in a session-owned run](../adr/093-session-owned-chatgpt-list-response-header-names.md)
+- S96 — local receipt `LISKA-CHATGPT-INTERACTIVE-HEADER-NAMES-IMPLEMENTATION-20261202`; visibility: local-only; safe test/build counts, strict lifecycle decisions and unresolved-scope limits only

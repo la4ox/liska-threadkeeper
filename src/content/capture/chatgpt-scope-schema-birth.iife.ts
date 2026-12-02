@@ -13,6 +13,11 @@
       'liska-chatgpt-request-grammar-birth/1:',
       /^https:\/\/chatgpt\.com\/#liska-chatgpt-request-grammar=([a-z0-9-]{16,128})(?![\s\S])/,
     ],
+    [
+      '__liskaChatGptInteractiveHeaderNamesBirth',
+      'liska-chatgpt-interactive-header-names-birth/1:',
+      /^https:\/\/chatgpt\.com\/#liska-chatgpt-interactive-header-names=([a-z0-9-]{16,128})(?![\s\S])/,
+    ],
   ]) {
     if (typeof key !== 'string' || typeof prefix !== 'string' || !(marker instanceof RegExp))
       continue;
