@@ -2347,6 +2347,41 @@ ancestry and the current-head review-thread set was empty. The merge accepts the
 armed fetch-only negative observation; it does not establish current transport,
 request grammar or authenticated scope.
 
+### E75 — Current source keeps the ordinary ChatGPT list on global fetch
+
+ADR-091 audited exact installed AI Exporter 4.6.3 and capped unauthenticated
+public ChatGPT startup assets. AI Exporter has only selected-conversation detail
+export plus a credential/header ChatGPT fetch observer; it does not construct or
+enumerate the account list. Public ChatGPT module `fHS7` constructs
+`Request.safeGet("/conversations")`, and the traced request chain passes its GET
+URL/init through a diagnostics wrapper to the bare global `fetch`.
+
+Thus E73 did not miss this standard caller merely because it used XHR, beacon,
+worker messaging or a native bridge. It proves only that no qualifying call
+reached the armed wrapper in that one inactive root window. Hydration/cache, an
+untriggered caller, later fetch replacement and authenticated drift remain open.
+
+### D46 — Reject generic transport capture; bind the next pass to a real trigger
+
+Do not add XHR, service-worker, native-bridge or all-network capture for the
+ordinary list hypothesis, and do not repeat a passive root wait. The next
+observer must be armed before one bounded page-owned action or data-layer state
+transition that is expected to invoke the current list helper. It may retain
+only the existing first-candidate grammar projection and must not synthesize a
+provider request.
+
+Evidence: E73, E75
+
+### T40 — Map one ChatGPT history action to the current list helper
+
+Use repository-safe public source and, only when its lifecycle and request cap
+are explicit, one real page-owned pagination/archive/filter transition to
+identify a reproducible list trigger. Preserve the distinction between caller
+source, an authenticated emitted request, scope binding and response evidence.
+
+Trigger: one bounded UI/data transition can be named and observed without
+reading chat content, identifiers or arbitrary network traffic.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2516,6 +2551,9 @@ request grammar or authenticated scope.
 - [decision] D45: keep the negative fetch window transport-specific and require a new hypothesis before any XHR or broader observation
 - [tail] T39: distinguish another page transport/path from worker/server-rendered or hydrated data before adding a new observer
 - [evidence] E74: PR #161 merged the reviewed fetch-only gate cleanly while transport, grammar and scope stayed unresolved
+- [evidence] E75: exact AI Exporter 4.6.3 and public ChatGPT source audits traced the standard list helper to bare global fetch without admitting an authenticated request
+- [decision] D46: reject generic transport capture and require one real page-owned trigger before another list observation
+- [tail] T40: map one bounded pagination/archive/filter transition to the current list helper before changing runtime code
 
 ## Relations
 
@@ -2609,3 +2647,6 @@ request grammar or authenticated scope.
 - S80 — [ADR-090: Observe one ChatGPT conversation-family fetch request shape](../adr/090-chatgpt-request-grammar-observation.md)
 - S81 — local receipt `LISKA-CHATGPT-REQUEST-GRAMMAR-20261202`; visibility: local-only; installed aggregate, three true milestones, terminal page timeout and confirmed cleanup only
 - S82 — [PR #161](https://github.com/la4ox/liska-threadkeeper/pull/161), exact reviewed head `8c88b38`, merged main `ba1e69e`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S83 — [ADR-091: Keep the ChatGPT list hypothesis on global fetch](../adr/091-chatgpt-public-list-transport-source-audit.md)
+- S84 — local receipt `LISKA-AI-EXPORTER-463-SOURCE-AUDIT-20261202`; visibility: local-only; safe code behavior and exact-byte provenance only
+- S85 — local receipt `LISKA-CHATGPT-PUBLIC-LIST-TRANSPORT-AUDIT-20261202`; visibility: repository-safe public code behavior and byte provenance only

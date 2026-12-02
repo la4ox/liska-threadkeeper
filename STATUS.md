@@ -7355,3 +7355,30 @@ proved reviewed-head ancestry; review threads were empty and merge state was
 clean. This accepts the transport-specific negative fetch evidence, not current
 ChatGPT list grammar or account scope. The next slice must establish a narrower
 source-backed transport/path hypothesis before any new observer.
+
+## ChatGPT public list-transport source checkpoint — 2026-12-02
+
+ADR-091 audits exact installed AI Exporter 4.6.3 and the unauthenticated public
+ChatGPT startup code without reading a private page, browser profile, request,
+response, cookie, header value or storage. AI Exporter exports only the selected
+ChatGPT conversation through singular detail code; its injected ChatGPT fetch
+hook caches authorization and selected header values, forwards the original
+call and contains no account-list constructor. Its working single-chat export
+therefore says nothing about sidebar discovery.
+
+One current public ChatGPT module constructs
+`Request.safeGet("/conversations")` with the ordinary list vocabulary and
+defaults `expand=false`, `limit=20`, `offset=0`. The exact transport chain ends
+in a diagnostics wrapper around the bare global `fetch`; the known GET list path
+does not select XHR, worker messaging, beacon or a native bridge. Public root and
+two relevant assets were exact-byte hashed; 30 startup assets stayed within an
+8 MiB per-file and 64 MiB total read-only audit and their bodies were not saved.
+
+This rejects generic transport broadening. Together with ADR-090, the evidence
+says only that the ordinary page-owned list call did not reach the armed wrapper
+during that one inactive root window. Server/hydration/cache behavior, an
+untriggered caller, later fetch replacement and authenticated drift remain
+possible. Next identify one bounded real page-owned history action expected to
+invoke the current helper, then observe only that first candidate; do not
+synthesize the provider request or repeat another passive root wait. Account
+scope, catalog, baseline, update discovery and scheduling remain gated.
