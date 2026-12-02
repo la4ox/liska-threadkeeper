@@ -1,6 +1,6 @@
 # ADR-092: Retain one interactive ChatGPT list-trigger receipt in session storage
 
-- Status: Implemented; installed canary pending
+- Status: Accepted; installed canary observed
 - Date: 2026-12-02
 - Base main: `5904396f6a0b0a01739d33ae0074b450aa5ac1c7`
 - Scope: one separately authorized interactive request-shape observation; no provider request synthesized by Liska, DOM action, response read, scope admission, catalog, baseline or scheduler
@@ -192,3 +192,29 @@ promise-route and deadline/recovery tests now exercise the previously indirect
 fail-closed branches. The five new interactive modules reach 98.25% targeted
 statement coverage (282/287); a fresh exact-head CI/review cycle remains
 required.
+
+## Installed acceptance
+
+PR #163's replacement exact head `0c3fb4f` passed CI, Code Review and Security
+Review without findings and merged into `main` as `373210b`; reviewed-head
+ancestry and an empty review-thread set were verified.
+
+The exact merged production build was installed with source/target parity: 67
+files, 6,288,193 bytes and aggregate SHA-256
+`5d5fcfb1c8d1ae5e31f7d9c963cba88725af60cf9798008f72cd237cf7e3f5a9`.
+One trusted interactive run reached marker birth, pinned MAIN, observer ready
+and `cleanup=closed`, then preserved one `fetch · ordinary-candidate · GET`
+receipt across popup closure/reopen. It retained only the eight allowlisted
+query names, occurrence/value-class projections and three false ambiguity
+flags; it retained no raw values, content, headers, URL or provider identity.
+
+The candidate preceded any manual `Show more` activation. Acceptance therefore
+establishes the installed session-owned lifecycle and one current
+first-candidate request grammar, not click causality, response semantics,
+account scope or list completeness. The separate names-only response-header
+action ended `timed-out`, admitted no scope and cleaned its tab. That result does
+not weaken this acceptance and does not prove candidate headers are absent.
+
+Native worker termination and cross-worker pending-write ordering remain test
+residuals. The next owner-bound slice must observe scope evidence separately;
+this ADR grants no catalog, baseline, update-discovery or scheduler authority.

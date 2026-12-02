@@ -1579,3 +1579,26 @@ unchanged. Direct public-contract, session-record, promise-route and
 deadline/recovery tests now cover the prior indirect branches; the five new
 interactive modules reach 282/287 targeted statements (98.25%). Require a fresh
 exact-head CI/review cycle.
+
+The replacement exact head `0c3fb4f` passed CI, Code Review and Security Review
+without findings and merged as `373210b`; reviewed-head ancestry and zero review
+threads were verified. The exact installed 67-file build from that merge matched
+6,288,193 bytes and aggregate SHA-256
+`5d5fcfb1c8d1ae5e31f7d9c963cba88725af60cf9798008f72cd237cf7e3f5a9`.
+
+One trusted interactive run reached marker birth, pinned MAIN, observer ready
+and confirmed cleanup, then retained one `fetch · ordinary-candidate · GET`.
+Known names were limited to `exclude_conversation_origin`, `expand`,
+`hide_snorlax`, `is_archived`, `is_starred`, `limit`, `offset` and `order`;
+their retained data was only occurrence and coarse value class. Unknown-name,
+duplicate-known-name and ambiguous-encoding flags were false. The candidate
+arrived before a manual `Show more` click, so do not claim click causality or
+current-account completeness.
+
+The separate names-only response-header action still ended `timed-out` with no
+candidate schema and no scope admitted; its tab closed and the run was not
+retried. Preserve that as a distinct negative result. Next, adapt the accepted
+interactive lifecycle to observe header **names** for one current grammar
+candidate without values or content. Only a later separately reviewed local
+fingerprint may bind an account slot. Catalog admission, baseline execution,
+update discovery and the scheduler remain gated until owner scope is proven.
