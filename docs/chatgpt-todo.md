@@ -1711,3 +1711,27 @@ final V8 merge result, so exact-head CI remains required before installation.
 Do not install or run v2 before clean current-head CI, Code Review and Security
 Review. After merge, permit one separately recorded v2 receipt only. Keep scope,
 owner fingerprint, catalog, baseline, update discovery and scheduling gated.
+
+## 2026-12-02 installed wrapper-tolerant v2 acceptance
+
+PR #168's exact reviewed head `717bfd6` passed CI, Code Review and Security
+Review without findings and merged as `7ee932d`; reviewed-head ancestry and zero
+review threads were verified. The exact installed 67-file build matched
+6,324,526 bytes and aggregate SHA-256
+`aa3cada599f6e8645d593eaa859434d1a4a18636f8a2aa91466fbe5a1c387ff3`,
+with the prior aggregate retained as rollback.
+
+The one permitted v2 run succeeded before any manual `Show more` click. Popup
+reopen preserved one sorted names-only receipt; cleanup closed the marker tab.
+Observed response names were `cf-cache-status`, `cf-ray`, `content-encoding`,
+`content-type`, `cross-origin-opener-policy`, `date`, `nel`, `referrer-policy`,
+`report-to`, `server`, `strict-transport-security`, `x-build`,
+`x-content-type-options` and `x-oai-request-id`. None is accepted as account
+scope. No value or content was retained and the run was not repeated.
+
+Do not inspect response values or run v2 again. Before any new code, decide
+whether a request-side, deliberately linkable pseudonym of the exact
+per-attempt `ChatGPT-Account-ID` can serve as a local archive partition while
+remaining explicitly weaker than provider-certified response ownership. Keep
+catalog, baseline, update discovery and scheduling gated until that contract is
+reviewed and evidenced.
