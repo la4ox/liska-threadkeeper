@@ -1,5 +1,25 @@
 /** Standalone fallbacks require no settings, network or remembered source. */
 export const COPY = {
+  catalog_previewTitle: 'Compare with a Claude slot',
+  catalog_previewHelp:
+    'Build a catalog, then choose the local slot that owns this archive root. A matching manifest puts a target on manual hold. An unresolved target is not authorized for capture. Neither state verifies completeness, destination or freshness.',
+  catalog_previewSlot: 'Local Claude slot',
+  catalog_previewChoose: 'Choose a slot…',
+  catalog_previewAttest: 'I confirm that this archive root belongs to the selected slot.',
+  catalog_previewRun: 'Preview baseline',
+  catalog_previewBoundary:
+    'Read-only preview. Nothing is saved; no provider requests or exports are made.',
+  catalog_previewBusy: 'Comparing manifest identities…',
+  catalog_previewStopped: 'Preview unavailable. Check the slot and rebuild the catalog if needed.',
+  catalog_previewNoSlots: 'No existing slots.',
+  catalog_previewInventoryUnavailable: 'Local slot inventory is unavailable.',
+  catalog_preview_targets: 'Observed targets',
+  catalog_preview_holds: 'Manual holds',
+  catalog_preview_unresolved: 'Unresolved',
+  catalog_preview_outside: 'Identities outside the slot inventory',
+  catalog_preview_skipped: 'Invalid or unsupported manifests',
+  catalog_preview_duplicates: 'Repeat captures',
+  catalog_preview_captures: 'Valid manifest occurrences',
   catalog_title: 'Catalog existing snapshots',
   catalog_kicker: 'Liska · Archive tools',
   catalog_linkHelp: 'Read manifest metadata from one selected archive root without changing files',

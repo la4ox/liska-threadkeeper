@@ -88,6 +88,38 @@
         </p>
       </section>
       <section id="catalog-report" class="panel" hidden></section>
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <h2 id="preview-heading" data-i18n="catalog_previewTitle">Compare with a Claude slot</h2>
+        <p class="muted small" data-i18n="catalog_previewHelp">
+          Build a catalog, then choose the local slot that owns this archive root. A matching
+          manifest puts a target on manual hold. An unresolved target is not authorized for capture.
+          Neither state verifies completeness, destination or freshness.
+        </p>
+        <label for="preview-slot" data-i18n="catalog_previewSlot">Local Claude slot</label>
+        <select id="preview-slot" disabled>
+          <option value="" data-i18n="catalog_previewChoose">Choose a slot…</option>
+        </select>
+        <p class="muted small" id="preview-inventory" role="status"></p>
+        <label
+          ><input id="preview-attest" type="checkbox" disabled />
+          <span data-i18n="catalog_previewAttest"
+            >I confirm that this archive root belongs to the selected slot.</span
+          ></label
+        >
+        <button
+          class="secondary"
+          id="preview-run"
+          type="button"
+          disabled
+          data-i18n="catalog_previewRun"
+        >
+          Preview baseline
+        </button>
+        <p id="preview-status" class="status" role="status" aria-live="polite"></p>
+        <p class="muted small" data-i18n="catalog_previewBoundary">
+          Read-only preview. Nothing is saved; no provider requests or exports are made.
+        </p>
+      </section>
       <aside class="boundary privacy" aria-labelledby="privacy-heading">
         <h2 id="privacy-heading" data-i18n="catalog_privacy">
           Private identifiers, not anonymized data

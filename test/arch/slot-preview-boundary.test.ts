@@ -1,0 +1,98 @@
+// @vitest-environment node
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+import { describe, it, expect } from 'vitest';
+
+const root = path.resolve(import.meta.dirname, '../..');
+const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+function runtimeClosure(entry: string) {
+  const visited = new Set<string>(),
+    pending = [entry];
+  while (pending.length) {
+    const file = pending.pop()!;
+    if (visited.has(file)) continue;
+    visited.add(file);
+    const tree = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+    function visit(node: ts.Node) {
+      if (ts.isCallExpression(node))
+        expect(node.expression.getText(tree), file).not.toMatch(
+          /^(?:import|require|eval|Function)$/u
+        );
+      if (
+        (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        node.moduleSpecifier &&
+        !(ts.isImportDeclaration(node) ? node.importClause?.isTypeOnly : node.isTypeOnly)
+      ) {
+        expect(ts.isStringLiteral(node.moduleSpecifier)).toBe(true);
+        const reference = (node.moduleSpecifier as ts.StringLiteral).text;
+        expect(reference.startsWith('.'), file).toBe(true);
+        const base = path.posix.join(path.posix.dirname(file), reference);
+        pending.push(existsSync(path.join(root, base + '.ts')) ? base + '.ts' : base + '/index.ts');
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(tree);
+  }
+  return [...visited].sort();
+}
+describe('slot-bound preview production boundary', () => {
+  it('admits only the storage owner and pure catalog/identity validation, never owner/2 or execution', () => {
+    const modules = (prefix: string, names: string[]) =>
+      names.map(name => 'src/' + prefix + '/' + name + '.ts');
+    expect(runtimeClosure('src/background/slot-preview-route.ts')).toEqual(
+      [
+        'src/background/slot-preview-route.ts',
+        'src/slot-preview/seed.ts',
+        ...modules('lib', ['account-slot-read-contract', 'slot-preview-contract', 'sha256']),
+        ...modules('account-catalog-owner', [
+          'index',
+          'codec',
+          'database',
+          'inventory',
+          'errors',
+          'transaction',
+        ]),
+        ...modules('archive/catalog', [
+          'admission',
+          'contracts',
+          'conversation-key',
+          'encode',
+          'format',
+          'safe-input',
+        ]),
+        ...modules('claude-baseline', [
+          'account-admission-contracts',
+          'account-admission-snapshot',
+          'contracts',
+          'data',
+          'enumeration',
+          'scope',
+        ]),
+      ].sort()
+    );
+    expect(runtimeClosure('src/snapshot-catalog/slot-preview.ts')).toEqual(
+      [
+        'src/snapshot-catalog/slot-preview.ts',
+        'src/snapshot-catalog/text.ts',
+        ...modules('lib', ['account-slot-read-contract', 'slot-preview-contract']),
+      ].sort()
+    );
+    const route = read('src/background/slot-preview-route.ts');
+    expect([...route.matchAll(/\bdb\.(\w+)\(/gu)].map(m => m[1]).sort()).toEqual([
+      'close',
+      'listOwners',
+      'listSlots',
+    ]);
+    expect(route).toContain('db.listOwners(request.slotId)');
+    expect(route).toMatch(/finally\s*\{\s*await db\.close\(\)/u);
+    expect(route + read('src/slot-preview/seed.ts')).not.toMatch(
+      /\b(?:createObjectStore|createPausedClaude|fetch|dispatch|reserve|deleteDatabase|downloads|tabs|alarms|scripting|readwrite|scheduler)\b/u
+    );
+    const worker = read('src/background/service-worker.ts');
+    expect(worker).toContain('if (slotPreview !== undefined) return slotPreview;');
+    expect(worker.indexOf('const slotPreview = routeSlotPreview')).toBeLessThan(
+      worker.indexOf('message = detachTransportGenerations')
+    );
+  });
+});

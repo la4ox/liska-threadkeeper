@@ -1,4 +1,30 @@
 {
+  "catalog_previewTitle": { "message": "Claude スロットと照合" },
+  "catalog_previewHelp": {
+    "message": "カタログの作成後、このアーカイブルートに対応するローカルスロットを選択してください。マニフェストと一致した対象は手動保留となります。未解決の対象の取得は許可されません。いずれも完全性、保存先、最新性を確認するものではありません。"
+  },
+  "catalog_previewSlot": { "message": "ローカル Claude スロット" },
+  "catalog_previewChoose": { "message": "スロットを選択…" },
+  "catalog_previewAttest": {
+    "message": "このアーカイブルートが選択したスロットに属することを確認します。"
+  },
+  "catalog_previewRun": { "message": "ベースラインをプレビュー" },
+  "catalog_previewBoundary": {
+    "message": "読み取り専用のプレビューです。保存、プロバイダーへのリクエスト、エクスポートは行いません。"
+  },
+  "catalog_previewBusy": { "message": "マニフェストの識別情報を照合中…" },
+  "catalog_previewStopped": {
+    "message": "プレビューできません。スロットを確認し、必要に応じてカタログを再作成してください。"
+  },
+  "catalog_previewNoSlots": { "message": "既存のスロットはありません。" },
+  "catalog_previewInventoryUnavailable": { "message": "ローカルのスロット一覧を取得できません。" },
+  "catalog_preview_targets": { "message": "観測された対象" },
+  "catalog_preview_holds": { "message": "手動保留" },
+  "catalog_preview_unresolved": { "message": "未解決" },
+  "catalog_preview_outside": { "message": "スロット一覧に含まれない識別情報" },
+  "catalog_preview_skipped": { "message": "無効または非対応のマニフェスト" },
+  "catalog_preview_duplicates": { "message": "重複取得" },
+  "catalog_preview_captures": { "message": "有効なマニフェストの出現数" },
   "journal_title": {
     "message": "再開管理ジャーナル"
   },
