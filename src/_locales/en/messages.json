@@ -1,4 +1,22 @@
 {
+  "catalog_baselineHelp": {
+    "message": "Save keeps this paused baseline in the extension on this device. It does not change archive files or start a backup."
+  },
+  "catalog_baselineSave": { "message": "Save paused baseline" },
+  "catalog_baselineSaving": { "message": "Saving the paused baseline locally…" },
+  "catalog_baselineCreated": { "message": "Paused baseline saved. No operations were created." },
+  "catalog_baselineAlready": {
+    "message": "This exact paused baseline was already saved. No operations were created."
+  },
+  "catalog_baselineConflict": {
+    "message": "Different evidence is already saved for this baseline. The existing record was not replaced."
+  },
+  "catalog_baselineUnknown": {
+    "message": "Save could not be confirmed. Preview again before checking with another explicit save."
+  },
+  "catalog_baselineStopped": {
+    "message": "The paused baseline could not be saved. Check the slot and preview again."
+  },
   "catalog_previewTitle": { "message": "Compare with a Claude slot" },
   "catalog_previewHelp": {
     "message": "Build a catalog, then choose the local slot that owns this archive root. A matching manifest puts a target on manual hold. An unresolved target is not authorized for capture. Neither state verifies completeness, destination or freshness."

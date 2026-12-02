@@ -9,6 +9,7 @@ import { renderCatalog } from '../../src/snapshot-catalog/render';
 import { COPY, t } from '../../src/snapshot-catalog/text';
 import { previewView } from '../../src/lib/slot-preview-contract';
 import { slotInventory } from '../../src/lib/account-slot-contract';
+import { saveView, readSaveView } from '../../src/lib/slot-save-contract';
 import { catalog, picked, TRUSTED, UNTRUSTED, CANARY, deferred } from './fixtures';
 
 const markup = readFileSync(
@@ -49,6 +50,123 @@ afterEach(() => {
 });
 
 describe('catalog page local authority and lifecycle', () => {
+  it.each([
+    'created',
+    'already-created',
+    'conflict',
+    'unknown',
+    'malformed',
+    'transport',
+    'revoke',
+    'slot',
+    'clear',
+    'rejected',
+    'rebuild',
+    'dispose',
+  ] as const)(
+    'saves only an explicitly previewed epoch, consumes the click and handles %s safely',
+    async mode => {
+      const slotId = 'account-slot/1:' + 'b'.repeat(32),
+        pending = deferred<unknown>();
+      const save = vi.fn(() => pending.promise);
+      const list = async () =>
+        slotInventory('listed', [{ provider: 'claude', slotId, label: 'Personal' }]);
+      const preview = vi.fn(async () =>
+        previewView('previewed', {
+          targets: 12,
+          holds: 12,
+          unresolved: 0,
+          outside: 0,
+          skipped: 0,
+          duplicates: 0,
+          captures: 12,
+        })
+      );
+      const { page } = mount(true, { preview: { list, preview, save } });
+      const select = document.getElementById('preview-slot') as HTMLSelectElement,
+        check = document.getElementById('preview-attest') as HTMLInputElement,
+        btn = button('baseline-save'),
+        receipt = document.getElementById('baseline-receipt')!;
+      expect(btn.disabled).toBe(true);
+      expect(select.value).toBe('');
+      expect(check.checked).toBe(false);
+      page.select(TRUSTED, [picked('r/manifest.json').file]);
+      await page.build(TRUSTED);
+      select.value = slotId;
+      page.preview.select(TRUSTED);
+      check.checked = true;
+      page.preview.attest(TRUSTED);
+      await page.preview.save(TRUSTED);
+      expect(save).not.toHaveBeenCalled();
+      await page.preview.run(TRUSTED);
+      expect(btn.disabled).toBe(false);
+      expect(save).not.toHaveBeenCalled();
+      btn.click();
+      await page.preview.save(UNTRUSTED);
+      expect(save).not.toHaveBeenCalled();
+      const saving = page.preview.save(TRUSTED);
+      await page.preview.save(TRUSTED);
+      await page.preview.run(TRUSTED);
+      expect(save).toHaveBeenCalledExactlyOnceWith(
+        slotId,
+        new TextDecoder().decode(encodeSnapshotCatalog(catalog()))
+      );
+      expect(preview).toHaveBeenCalledOnce();
+      expect(btn.disabled).toBe(true);
+      if (mode === 'revoke') {
+        check.checked = false;
+        page.preview.attest(TRUSTED);
+      }
+      if (mode === 'slot') {
+        select.value = '';
+        page.preview.select(TRUSTED);
+      }
+      if (mode === 'clear') page.clear(TRUSTED);
+      if (mode === 'rejected') page.select(TRUSTED, [picked('bad').file]);
+      if (mode === 'rebuild') await page.build(TRUSTED);
+      if (mode === 'dispose') page.dispose();
+      const counts = { targets: 12, holds: 12, unresolved: 0 };
+      if (mode === 'transport') pending.reject(new Error(CANARY));
+      else if (mode === 'malformed')
+        pending.resolve({ ...saveView('created', counts), seedDigest: CANARY });
+      else if (mode === 'unknown') pending.resolve(saveView('outcome-unknown'));
+      else if (mode === 'conflict') pending.resolve(saveView('conflict'));
+      else pending.resolve(saveView(mode === 'already-created' ? mode : 'created', counts));
+      await saving;
+      if (mode === 'created' || mode === 'already-created') {
+        expect(receipt.textContent).toContain(
+          mode === 'created' ? COPY.catalog_baselineCreated : COPY.catalog_baselineAlready
+        );
+        expect(receipt.textContent).toContain('Manual holds: 12');
+      } else if (mode === 'conflict')
+        expect(receipt.textContent).toBe(COPY.catalog_baselineConflict);
+      else if (['unknown', 'transport', 'malformed'].includes(mode))
+        expect(receipt.textContent).toBe(COPY.catalog_baselineUnknown);
+      else expect(receipt.textContent).toBe('');
+      expect(btn.disabled).toBe(true);
+      expect(document.body.textContent).not.toContain(CANARY);
+      page.dispose();
+      mount(true, { preview: { list, preview, save } });
+      expect((document.getElementById('preview-slot') as HTMLSelectElement).value).toBe('');
+      expect(button('baseline-save').disabled).toBe(true);
+      expect(save).toHaveBeenCalledOnce();
+    }
+  );
+  it('rejects forged receipt counts, extra fields, flags, and unsafe codes', () => {
+    const receipt = saveView('created', { targets: 12, holds: 12, unresolved: 0 });
+    for (const patch of [
+      { code: CANARY },
+      { ownerDigest: CANARY },
+      { holds: 11 },
+      { operations: 1 },
+      { accountComplete: true },
+      { status: 'stopped' },
+      { targets: 31, holds: 31 },
+      { unresolved: -0 },
+      { code: 'conflict', status: 'stopped' },
+    ])
+      expect(readSaveView({ ...receipt, ...patch })).toBeUndefined();
+  });
   it.each(['clear', 'rebuild', 'dispose', 'revoke', 'invalid-selection', 'picker-value-only'])(
     'invalidates a pending comparison on %s',
     async mode => {
@@ -59,6 +177,7 @@ describe('catalog page local authority and lifecycle', () => {
           list: async () =>
             slotInventory('listed', [{ provider: 'claude', slotId, label: 'Personal' }]),
           preview: async () => result.promise,
+          save: vi.fn(),
         },
       });
       page.select(TRUSTED, [picked('r/manifest.json').file]);
@@ -111,7 +230,7 @@ describe('catalog page local authority and lifecycle', () => {
       .mockResolvedValueOnce(view)
       .mockResolvedValueOnce({ ...view, path: CANARY });
     const list = vi.fn(async () => slotInventory('listed', slots));
-    const { page } = mount(true, { preview: { list, preview } });
+    const { page } = mount(true, { preview: { list, preview, save: vi.fn() } });
     const slot = document.getElementById('preview-slot') as HTMLSelectElement,
       consent = document.getElementById('preview-attest') as HTMLInputElement;
     const status = document.getElementById('preview-status')!,
@@ -385,6 +504,7 @@ describe('catalog page local authority and lifecycle', () => {
         list: async () =>
           slotInventory('listed', [{ provider: 'claude', slotId, label: 'Personal' }]),
         preview,
+        save: vi.fn(),
       },
     });
     page.select(TRUSTED, [picked('r/manifest.json').file]);

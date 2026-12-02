@@ -147,11 +147,12 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
   }
   assert(
     combined.includes('previewClaudeSlotBaseline') &&
+      combined.includes('saveClaudeSlotPausedBaseline') &&
       combined.includes('listClaudeSnapshotPreviewSlots'),
     'missing-slot-preview'
   );
   assert(
-    !/liska-claude-slot-target-seed\/1|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
+    !/liska-claude-slot-(?:execution-owner|target-seed)|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
       combined
     ),
     'private-owner-or-dispatch-in-catalog-page'
@@ -161,6 +162,30 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
     /service-worker\.ts-/u.test(loader) && !/snapshotCatalog/u.test(loader),
     'wrong-service-worker-entry'
   );
+  // The private schema, DB creator and seed may occur only in the emitted
+  // worker module, never a shared/WAR, page or content-script chunk.
+  const privateMarkers = [
+    'liska-claude-slot-execution-owner/1',
+    'liska-claude-slot-execution-owner-v1',
+    'liska-claude-slot-target-seed/1',
+  ];
+  const found = new Set();
+  for (const file of fs.readdirSync(dist, { recursive: true, encoding: 'utf8' })) {
+    if (!file.endsWith('.js')) continue;
+    const source = fs.readFileSync(path.join(dist, file), 'utf8');
+    for (const marker of privateMarkers) {
+      if (!source.includes(marker)) continue;
+      const local = file.split(path.sep).join('/');
+      assert(
+        !exposed(local) &&
+          loader.includes(local) &&
+          /^assets\/service-worker\.ts-[^/]+\.js$/u.test(local),
+        'private-slot-owner-outside-worker'
+      );
+      found.add(marker);
+    }
+  }
+  assert(found.size === privateMarkers.length, 'missing-worker-slot-owner');
   return {
     page: relative(page),
     chunks: [...visited].map(relative).sort(),

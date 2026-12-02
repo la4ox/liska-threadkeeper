@@ -120,7 +120,13 @@ describe('multi-account catalog storage boundary', () => {
         ].includes(file)
       ) {
         expect(read(file), file).toMatch(/from '\.\.\/account-catalog-owner';/u);
-      } else if (file === 'src/slot-preview/seed.ts') {
+      } else if (
+        [
+          'src/slot-preview/seed.ts',
+          'src/slot-execution-owner/codec.ts',
+          'src/slot-execution-owner/index.ts',
+        ].includes(file)
+      ) {
         expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
           "from '../account-catalog-owner/codec'",
         ]);

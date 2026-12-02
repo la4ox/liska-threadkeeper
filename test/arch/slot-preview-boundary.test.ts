@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
@@ -44,7 +44,13 @@ describe('slot-bound preview production boundary', () => {
       [
         'src/background/slot-preview-route.ts',
         'src/slot-preview/seed.ts',
-        ...modules('lib', ['account-slot-read-contract', 'slot-preview-contract', 'sha256']),
+        ...modules('lib', [
+          'account-slot-read-contract',
+          'slot-preview-contract',
+          'slot-save-contract',
+          'sha256',
+        ]),
+        ...modules('slot-execution-owner', ['codec', 'errors', 'database', 'transaction', 'index']),
         ...modules('account-catalog-owner', [
           'index',
           'codec',
@@ -75,7 +81,11 @@ describe('slot-bound preview production boundary', () => {
       [
         'src/snapshot-catalog/slot-preview.ts',
         'src/snapshot-catalog/text.ts',
-        ...modules('lib', ['account-slot-read-contract', 'slot-preview-contract']),
+        ...modules('lib', [
+          'account-slot-read-contract',
+          'slot-preview-contract',
+          'slot-save-contract',
+        ]),
       ].sort()
     );
     const route = read('src/background/slot-preview-route.ts');
@@ -93,6 +103,32 @@ describe('slot-bound preview production boundary', () => {
     expect(worker).toContain('if (slotPreview !== undefined) return slotPreview;');
     expect(worker.indexOf('const slotPreview = routeSlotPreview')).toBeLessThan(
       worker.indexOf('message = detachTransportGenerations')
+    );
+  });
+  it('allows only the private route to enter the isolated insert-only domain', () => {
+    const files = readdirSync(path.join(root, 'src'), { recursive: true, encoding: 'utf8' })
+      .map(f => f.replaceAll('\\', '/'))
+      .filter(f => f.endsWith('.ts'));
+    const consumers = files.filter(
+      f =>
+        !f.startsWith('slot-execution-owner/') &&
+        /(?:from |import\()[^\n]*['"][^'"]*slot-execution-owner/u.test(read('src/' + f))
+    );
+    expect(consumers).toEqual(['background/slot-preview-route.ts']);
+    const storage = files
+      .filter(f => f.startsWith('slot-execution-owner/'))
+      .map(f => read('src/' + f))
+      .join('\n');
+    expect(storage.match(/\.add\(/gu)).toHaveLength(1);
+    expect(storage.match(/\.delete\(/gu)).toHaveLength(1);
+    expect(storage).toContain('this.pending.delete(session.outcome)');
+    expect(storage).not.toMatch(
+      /\.(?:put|update|clear|deleteDatabase|deleteObjectStore|createIndex|fetch|sendMessage|dispatch|reserve)\s*\(/u
+    );
+    const route = read('src/background/slot-preview-route.ts');
+    expect(route.match(/savePausedBaseline\(/gu)).toHaveLength(1);
+    expect(route).toMatch(
+      /if \(request\.action === SAVE_PAUSED_SLOT\) \{\s*const \{\s*kind,\s*view\s*\} = await savePausedBaseline\(/u
     );
   });
 });

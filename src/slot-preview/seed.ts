@@ -112,6 +112,30 @@ async function placeTargets(owner: AccountCatalogOwner, catalog: CatalogAdmissio
   }
   return { targets: Object.freeze(targets), holds };
 }
+/** Shared fixed-field encoding; membership is admitted only by deriveSlotPreview. */
+export async function sealSlotSeed(
+  owner: ReturnType<typeof decodeOwner>,
+  catalogDigest: string,
+  targets: Awaited<ReturnType<typeof placeTargets>>['targets'],
+  hash: Hash
+) {
+  const { provider, slotId, scopeKey, collectionId, admission } = owner.value;
+  const body = Object.freeze({
+    schema: 'liska-claude-slot-target-seed/1' as const,
+    owner: Object.freeze({ provider, slotId, scopeKey, collectionId }),
+    ownerDigest: await hash(owner.bytes),
+    inventory: admission.catalog,
+    attestation: SAME_SLOT,
+    catalogDigest,
+    targets,
+    accountComplete: false as const,
+    executionAuthorized: false as const,
+  });
+  return Object.freeze({
+    ...body,
+    seedDigest: await hash(encoder.encode(JSON.stringify(body))),
+  });
+}
 export async function deriveSlotPreview(
   persisted: AccountCatalogOwner,
   slotId: string,
@@ -124,25 +148,11 @@ export async function deriveSlotPreview(
   const hash = checkedHash(hashPort);
   const catalog = await admittedCatalog(catalogText, hash);
   const { targets, holds } = await placeTargets(owner.value, catalog, hash);
-  const { provider, scopeKey, collectionId, admission } = owner.value;
-  const body = Object.freeze({
-    schema: 'liska-claude-slot-target-seed/1' as const,
-    owner: Object.freeze({ provider, slotId, scopeKey, collectionId }),
-    ownerDigest: await hash(owner.bytes),
-    inventory: admission.catalog,
-    attestation,
-    catalogDigest: catalog.catalogSha256,
-    targets,
-    accountComplete: false as const,
-    executionAuthorized: false as const,
-  });
-  const seed = Object.freeze({
-    ...body,
-    seedDigest: await hash(encoder.encode(JSON.stringify(body))),
-  });
+  const seed = await sealSlotSeed(owner, catalog.catalogSha256, targets, hash);
   const { skipped, duplicates, captures } = catalog.counts;
   return {
     seed,
+    sourceOwner: owner.value,
     view: previewView('previewed', {
       targets: targets.length,
       holds,
