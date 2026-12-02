@@ -2382,6 +2382,93 @@ source, an authenticated emitted request, scope binding and response evidence.
 Trigger: one bounded UI/data transition can be named and observed without
 reading chat content, identifiers or arbitrary network traffic.
 
+### E76 — PR #162 accepts the source-backed transport boundary
+
+Exact reviewed head `b46a89e` passed CI, Code Review and Security Review without
+findings and merged into `main` as `5904396`. A fresh fetch proved reviewed-head
+ancestry and the current-head review-thread set was empty. The merge accepts the
+global-fetch trace and rejected transport broadening, not an authenticated
+request, request grammar or scope.
+
+### E77 — Public source maps one conditional ordinary history trigger
+
+Same-generation public modules distinguish loader-supplied offset-zero history
+from the client list helper. The ordinary chain is `Show more → onLoadMore →
+fetchNextConversationPage → QmkR.a7 → fHS7.c → safeGet("/conversations")`.
+It retains separate Chats/Tasks infinite queries, requests offset/limit pages
+only when `hasNextPage`, and can loop through up to five helper pages while
+looking for enough new rows. A click may instead reveal already loaded rows.
+
+This establishes a conditional page-owned trigger, not a universal one-click
+request, total network cap, authenticated feature flag or account scope.
+
+### E78 — The passive popup cannot retain a manual-trigger result
+
+One installed pass started ADR-090's action and selected its owned temporary tab
+to reach the visible history control. Selection closes the popup-only result
+channel, while the passive worker independently treats an active owned tab as a
+terminal navigation mismatch. The worker removed the temporary tab; no
+candidate receipt was retained and the pass was not repeated. No live chat
+title, identifier, content or request value enters repository evidence.
+
+### D47 — Add a separate session-owned interactive action
+
+Keep ADR-090 passive behavior unchanged. The interactive action must reserve a
+strict session run before creation, prove marker birth/document/readiness while
+inactive, then activate only the owned tab for one manual `Show more` action.
+Liska performs no page action or provider dispatch. Safe evidence survives popup
+closure only for the extension session; final observed evidence requires
+confirmed owned cleanup. Interrupted ownership blocks retry and guessed cleanup.
+
+Evidence: E73, E75, E77, E78
+
+### T41 — Accept the interactive run and then observe one first candidate
+
+Implement and synthetically verify session reservation, shared single-flight,
+activation-after-ready, first-candidate staging, popup reopen, cleanup and
+restart reconciliation without another authenticated run. After exact-head
+review and installed build acceptance, one separately recorded manual canary may
+retain the first current request grammar; it cannot admit scope or traversal.
+
+Trigger: reviewed code and mock Chrome/DOM lifecycle evidence preserve the
+passive boundary and expose no guessed cleanup or stale success.
+
+### E79 — Interactive session ownership is implemented and review-repaired
+
+Separate versioned contract, session, cleanup, orchestration, route and popup
+modules now reserve before creation, activate only after pinned readiness, stage
+before cleanup and expose observed evidence only after confirmed closure.
+Popup reopen reads without starting; passive behavior stays unchanged.
+
+Independent review found and closed three defects: definitive create
+throws/rejections no longer leave a permanent `creating` gap; the pinned
+document read is the last awaited validation before activation; and committed
+same-root replacement/pending navigation can no longer be closed or activated
+from stale tab-level evidence. The focused 16-file matrix passes 348/348;
+build/type/lint/format/diff gates pass. One exact
+type-only messaging source pin stopped the otherwise-green full run, then its
+verified correction passed the isolated zero-permission harness 18/18.
+
+Physical worker termination and cross-worker pending-write ordering remain
+validation residuals. No authenticated canary has run on this implementation.
+
+PR #163's first CI run completed the tests but stopped at global statement
+coverage `94.95%` below the unchanged `95%` gate. Direct
+contract/session/route/deadline/recovery tests now raise the five interactive
+modules to 282/287 targeted statements (98.25%); production and the threshold
+remain unchanged. Fresh exact-head gates are pending.
+
+### E80 — The first PR #163 head exposes indirect lifecycle coverage
+
+Exact head `083fb09` passed Code Review and Security Review without findings,
+and CI completed the test body before reporting global statements `94.95%`
+below the existing `95%` threshold. Production and the threshold remained
+unchanged. Direct public-contract, session-record, promise-route,
+deadline/source/recovery tests now exercise the fail-closed branches rather than
+relying on background/popup side effects; the focused matrix is 348/348 and the
+five new modules are 282/287 targeted statements. A new exact-head cycle is
+required.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2554,6 +2641,13 @@ reading chat content, identifiers or arbitrary network traffic.
 - [evidence] E75: exact AI Exporter 4.6.3 and public ChatGPT source audits traced the standard list helper to bare global fetch without admitting an authenticated request
 - [decision] D46: reject generic transport capture and require one real page-owned trigger before another list observation
 - [tail] T40: map one bounded pagination/archive/filter transition to the current list helper before changing runtime code
+- [evidence] E76: PR #162 merged the reviewed global-fetch source boundary cleanly while authenticated grammar and scope stayed unresolved
+- [evidence] E77: public source maps conditional ordinary Show more pagination to the existing list helper but gives no universal request cap
+- [evidence] E78: activating the passive temporary tab closes its popup channel and violates its inactive-tab invariant, so no manual-trigger receipt survived #local-only
+- [decision] D47: keep passive behavior unchanged and add one session-owned interactive action with activation only after verified readiness
+- [tail] T41: review and synthetically accept the interactive lifecycle before one separate installed manual canary
+- [evidence] E79: strict interactive session ownership is implemented; review repaired create-reject liveness, minimized the pre-activation document race and made same-root replacement cleanup fail closed #code
+- [evidence] E80: PR #163's first head passed both reviews but CI exposed a 94.95% statement gate; direct safety tests now cover the previously indirect lifecycle branches #code
 
 ## Relations
 
@@ -2650,3 +2744,9 @@ reading chat content, identifiers or arbitrary network traffic.
 - S83 — [ADR-091: Keep the ChatGPT list hypothesis on global fetch](../adr/091-chatgpt-public-list-transport-source-audit.md)
 - S84 — local receipt `LISKA-AI-EXPORTER-463-SOURCE-AUDIT-20261202`; visibility: local-only; safe code behavior and exact-byte provenance only
 - S85 — local receipt `LISKA-CHATGPT-PUBLIC-LIST-TRANSPORT-AUDIT-20261202`; visibility: repository-safe public code behavior and byte provenance only
+- S86 — [PR #162](https://github.com/la4ox/liska-threadkeeper/pull/162), exact reviewed head `b46a89e`, merged main `5904396`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S87 — [ADR-092: Retain one interactive ChatGPT list-trigger receipt in session storage](../adr/092-interactive-chatgpt-list-trigger-session-receipt.md)
+- S88 — local receipt `LISKA-CHATGPT-PUBLIC-LIST-TRIGGER-AUDIT-20261202`; visibility: repository-safe public code behavior, module anchors and byte provenance only
+- S89 — local receipt `LISKA-CHATGPT-PASSIVE-MANUAL-TRIGGER-MISMATCH-20261202`; visibility: local-only; explicit action, popup-loss boundary and confirmed temporary-tab absence only
+- S90 — local receipt `LISKA-CHATGPT-INTERACTIVE-GRAMMAR-IMPLEMENTATION-20261202`; visibility: local-only; safe test/build counts, lifecycle decisions and review repairs only
+- S91 — [PR #163](https://github.com/la4ox/liska-threadkeeper/pull/163), first reviewed head `083fb09`; Code/Security Review clean, first CI test body complete but statement gate `94.95% < 95%`

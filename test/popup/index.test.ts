@@ -17,6 +17,10 @@ vi.mock('../../src/lib/messaging', () => ({
   sendMessage: vi.fn(),
 }));
 
+vi.mock('../../src/popup/chatgpt-interactive-grammar-tool', () => ({
+  setupChatGptInteractiveGrammarTool: vi.fn(),
+}));
+
 import { getSettingsOrThrow } from '../../src/lib/storage';
 import { sendMessage } from '../../src/lib/messaging';
 import { snapshotClaudeListProbeResult } from '../../src/lib/claude-list-probe-contract';
@@ -126,6 +130,9 @@ function buildPopupDom(): void {
     <div id="chatGptScopeSchemaEvidence" hidden></div>
     <button id="probeChatGptRequestGrammarBtn" type="button"></button>
     <div id="chatGptRequestGrammarEvidence" hidden></div>
+    <button id="startChatGptInteractiveGrammarBtn" type="button"></button>
+    <button id="readChatGptInteractiveGrammarBtn" type="button"></button>
+    <div id="chatGptInteractiveGrammarEvidence" hidden></div>
     <section id="obsidianSettings">
       <div class="api-key-wrapper">
         <input type="password" id="apiKey" />

@@ -12,7 +12,10 @@ export function acceptChatGptRequestGrammarClick(event: Event, run: () => void):
   if (event.isTrusted) run();
 }
 
-function summary(evidence: ChatGptRequestGrammarResult): string {
+export function summarizeChatGptGrammar(
+  evidence: ChatGptRequestGrammarResult,
+  observedMessage = 'chatGptRequestGrammarObserved'
+): string {
   const details = [
     `birthVerified=${evidence.birthVerified}`,
     `mainReaderReached=${evidence.mainReaderReached}`,
@@ -28,7 +31,7 @@ function summary(evidence: ChatGptRequestGrammarResult): string {
   }
   const { candidate } = evidence;
   return [
-    getMessage('chatGptRequestGrammarObserved'),
+    getMessage(observedMessage),
     `${evidence.transport} · ${candidate.route} · ${candidate.method}`,
     ...candidate.knownQuery.map(
       row => `${row.name}: ${row.occurrences} (${row.valueClasses.join(', ')})`
@@ -61,11 +64,11 @@ export function setupChatGptRequestGrammarTool(
       const raw: unknown = target
         ? await sendMessage({ action: 'probeChatGptRequestGrammar', target })
         : stopChatGptRequestGrammar('source-required');
-      output.textContent = summary(
+      output.textContent = summarizeChatGptGrammar(
         snapshotChatGptRequestGrammarResult(raw) ?? stopChatGptRequestGrammar('result-invalid')
       );
     } catch {
-      output.textContent = summary(stopChatGptRequestGrammar('result-invalid'));
+      output.textContent = summarizeChatGptGrammar(stopChatGptRequestGrammar('result-invalid'));
     } finally {
       running = false;
       button.disabled = false;

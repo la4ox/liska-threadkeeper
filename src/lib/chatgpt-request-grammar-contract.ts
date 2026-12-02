@@ -5,6 +5,11 @@ import {
 
 export const CHATGPT_REQUEST_GRAMMAR = 'liska-chatgpt-request-grammar/1';
 export const CHATGPT_REQUEST_GRAMMAR_WIRE = 'liska-chatgpt-request-grammar-wire/1:';
+export const CHATGPT_GRAMMAR_ROOT = 'https://chatgpt.com/';
+export const CHATGPT_GRAMMAR_MARKER = '#liska-chatgpt-request-grammar=';
+export const CHATGPT_GRAMMAR_WORKER_MS = 25_000;
+export const GRAMMAR_NONCE = /^[a-z0-9-]{16,128}(?![\s\S])/;
+export const GRAMMAR_DOCUMENT = /^[A-Za-z0-9_-]{8,128}(?![\s\S])/;
 export const CHATGPT_REQUEST_GRAMMAR_KEYS = [
   'conversation_origin',
   'exclude_conversation_origin',
@@ -146,7 +151,7 @@ function ownData(value: object, key: PropertyKey): unknown {
   return descriptor.value;
 }
 
-function fields(value: unknown, names: readonly string[]): unknown[] {
+export function requestGrammarFields(value: unknown, names: readonly string[]): unknown[] {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw INVALID;
   const prototype = Object.getPrototypeOf(value);
   if (prototype !== null && prototype !== Object.prototype) throw INVALID;
@@ -221,7 +226,7 @@ function candidateShape(
 }
 
 function detachCandidate(value: unknown): ChatGptRequestCandidateShape {
-  const [route, method, known, unknownName, duplicate, ambiguity] = fields(value, [
+  const [route, method, known, unknownName, duplicate, ambiguity] = requestGrammarFields(value, [
     'route',
     'method',
     'knownQuery',
@@ -230,7 +235,11 @@ function detachCandidate(value: unknown): ChatGptRequestCandidateShape {
     'ambiguousRawEncoding',
   ]);
   const knownQuery = array(known, CHATGPT_REQUEST_GRAMMAR_KEYS.length, row => {
-    const [name, occurrences, classes] = fields(row, ['name', 'occurrences', 'valueClasses']);
+    const [name, occurrences, classes] = requestGrammarFields(row, [
+      'name',
+      'occurrences',
+      'valueClasses',
+    ]);
     return knownShape(name, occurrences, classes);
   });
   const candidate = candidateShape(route, method, knownQuery, unknownName, ambiguity);
@@ -367,7 +376,7 @@ export function snapshotChatGptRequestGrammarResult(
     const status = ownData(raw, 'status');
     if (status !== 'observed' && status !== 'stopped') return undefined;
     const [schema, binding, count, transport, birth, main, ready, cleanup, actualStatus, payload] =
-      fields(raw, [
+      requestGrammarFields(raw, [
         'schema',
         'scopeBinding',
         'probeDispatchCount',
@@ -406,12 +415,15 @@ export function snapshotChatGptRequestGrammarResult(
 
 /** Accept the action's exact original own-data envelope, before generic route detachment. */
 export function snapshotChatGptRequestGrammarAction(
-  raw: unknown
+  raw: unknown,
+  expectedAction:
+    | 'probeChatGptRequestGrammar'
+    | 'startChatGptInteractiveGrammar' = 'probeChatGptRequestGrammar'
 ): ChatGptRequestGrammarTarget | undefined {
   try {
-    const [action, target] = fields(raw, ['action', 'target']);
-    if (action !== 'probeChatGptRequestGrammar') return undefined;
-    const [id, windowId, url] = fields(target, ['tabId', 'windowId', 'url']);
+    const [action, target] = requestGrammarFields(raw, ['action', 'target']);
+    if (action !== expectedAction) return undefined;
+    const [id, windowId, url] = requestGrammarFields(target, ['tabId', 'windowId', 'url']);
     if (typeof id !== 'number' || typeof windowId !== 'number' || typeof url !== 'string')
       return undefined;
     return selectedChatGptRequestGrammarTarget([{ id, windowId, url, active: true }]);

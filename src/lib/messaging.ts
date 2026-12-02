@@ -8,6 +8,7 @@ import { takePreparedRuntimeMessage } from './export-operation-scope';
 import type { ChatGptOpaqueProbeResponse } from './chatgpt-opaque-probe-contract';
 import type { ChatGptScopeSchemaResult } from './chatgpt-scope-schema-contract';
 import type { ChatGptRequestGrammarResult } from './chatgpt-request-grammar-contract';
+import type { InteractiveGrammarView } from './chatgpt-interactive-grammar-contract';
 import type { ChatGptOpaqueReplayResponse } from './chatgpt-opaque-replay-contract';
 import type { ChatGptOpaqueResolverResponse } from './chatgpt-opaque-resolver-contract';
 import type { ChatGptActiveResolverResponse } from './chatgpt-active-resolver-contract';
@@ -38,6 +39,8 @@ interface MessageResponseMap {
   probeDotsSchema: DotsSchemaProbeResponse;
   probeChatGptScopeSchema: ChatGptScopeSchemaResult;
   probeChatGptRequestGrammar: ChatGptRequestGrammarResult;
+  startChatGptInteractiveGrammar: InteractiveGrammarView;
+  readChatGptInteractiveGrammar: InteractiveGrammarView;
   listAccountCatalogSlots: import('./account-slot-contract').SlotInventory;
   adoptLegacyClaudeCatalog: import('./account-slot-contract').AdoptionReceipt;
   collectClaudeAccountCatalog: import('./claude-account-collector-contract').CollectorSummary;

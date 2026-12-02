@@ -7,6 +7,7 @@ import {
   isChatGptRequestGrammarPopup,
   probeChatGptRequestGrammar,
 } from './chatgpt-request-grammar-probe';
+import { interactiveGrammarLeaseClear } from './chatgpt-interactive-grammar';
 
 /** Closed route on the original popup envelope, before general transport handling. */
 export function routeChatGptRequestGrammar(
@@ -24,7 +25,10 @@ export function routeChatGptRequestGrammar(
     sendResponse(stopChatGptRequestGrammar('invalid-message'));
     return false;
   }
-  void probeChatGptRequestGrammar(target, { permitted })
+  void probeChatGptRequestGrammar(target, {
+    permitted,
+    interactiveLeaseClear: interactiveGrammarLeaseClear,
+  })
     .then(
       result =>
         sendResponse(
