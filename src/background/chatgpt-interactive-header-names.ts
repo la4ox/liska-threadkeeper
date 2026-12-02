@@ -325,6 +325,14 @@ function executeDetached(
     });
 }
 
+async function foreignLeasesClear(store: HeaderNamesSession): Promise<boolean> {
+  const [grammar, legacyHeaders] = await Promise.all([
+    interactiveGrammarLeaseClear(),
+    store.legacyLeaseClear(),
+  ]);
+  return grammar && legacyHeaders;
+}
+
 export async function startInteractiveHeaderNames(
   source: ChatGptRequestGrammarTarget,
   permitted: () => Promise<boolean>
@@ -339,7 +347,7 @@ export async function startInteractiveHeaderNames(
     const previous = await store.read();
     if (previous && previous.phase !== 'final')
       return view(await reconcile(store, previous), false);
-    if (!(await bounded(interactiveGrammarLeaseClear(), deadlineAt - Date.now())))
+    if (!(await bounded(foreignLeasesClear(store), deadlineAt - Date.now())))
       return headerNamesView({ state: 'error', code: 'operation-in-progress' });
     const run: HeaderNamesRun = {
       api: browserApi(),

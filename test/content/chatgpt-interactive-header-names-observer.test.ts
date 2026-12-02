@@ -108,9 +108,25 @@ function stopped(code: string) {
   return { kind: 'terminal', terminal: { status: 'stopped', code } };
 }
 
+function forwardThroughPageWrappers(probe: ReturnType<typeof sandbox>, count: number) {
+  for (let index = 0; index < count; index += 1) {
+    const inner = probe.page.fetch;
+    probe.page.fetch = vi.fn(function (this: unknown, ...args: unknown[]) {
+      return Reflect.apply(inner, this, args);
+    });
+  }
+  return probe.page.fetch;
+}
+
 describe('marked ChatGPT response names observer', () => {
   it('is synchronous and inert outside its exact top-frame marker', () => {
-    for (const location of [root, marker + 'A', marker + '&extra', marker.replace('/#', '/c/x#')]) {
+    for (const location of [
+      root,
+      root + '#liska-chatgpt-interactive-header-names=' + nonce,
+      marker + 'A',
+      marker + '&extra',
+      marker.replace('/#', '/c/x#'),
+    ]) {
       const probe = sandbox(undefined, location);
       expect(probe.arm()).toEqual({ kind: 'inert' });
       expect(probe.page.setTimeout).not.toHaveBeenCalled();
@@ -286,6 +302,7 @@ describe('marked ChatGPT response names observer', () => {
     const fetch = vi.fn((input: unknown) => (input instanceof Request ? first.promise : later));
     const probe = sandbox(fetch);
     probe.arm();
+    forwardThroughPageWrappers(probe, 2);
     probe.invoke([unrelated]);
     probe.invoke(['https://unrelated.invalid/backend-api/conversations?' + query]);
     probe.invoke([target.replace(route, '/backend-api/gizmos/PRIVATE_ID/conversations')]);
@@ -300,6 +317,53 @@ describe('marked ChatGPT response names observer', () => {
     expect(probe.wire()).toContain('x-ready');
     expect(probe.wire()).not.toContain('x-later');
     expect(fetch).toHaveBeenCalledTimes(6);
+  });
+
+  it.each([1, 3])(
+    'observes through %i forwarding page wrappers without restoring over them',
+    async count => {
+      const pending = deferred<ResponseFixture>();
+      const original = vi.fn(() => pending.promise);
+      const probe = sandbox(original);
+      expect(probe.arm()).toEqual({ kind: 'ready' });
+      const outer = forwardThroughPageWrappers(probe, count);
+      const descriptor = Object.getOwnPropertyDescriptor(probe.page, 'fetch');
+      expect(probe.result()).toEqual({ kind: 'ready' });
+      expect(probe.invoke([target])).toBe(pending.promise);
+      expect(probe.result()).toEqual({ kind: 'pending' });
+      pending.resolve(new ResponseFixture());
+      await pending.promise;
+      expect(probe.result()).toEqual({
+        kind: 'terminal',
+        terminal: { status: 'observed', headerNames: ['a-token', 'content-type', 'x-ready'] },
+      });
+      expect(outer).toHaveBeenCalledExactlyOnceWith(target);
+      expect(original).toHaveBeenCalledExactlyOnceWith(target);
+      expect(probe.page.fetch).toBe(outer);
+      expect(Object.getOwnPropertyDescriptor(probe.page, 'fetch')).toEqual(descriptor);
+    }
+  );
+
+  it('keeps a bypassed observer ready until the original deadline, without reading names or touching the replacement', async () => {
+    const promise = Promise.resolve(new ResponseFixture());
+    const original = vi.fn(() => promise);
+    const probe = sandbox(original);
+    probe.arm();
+    const replacement = vi.fn(() => promise);
+    probe.page.fetch = replacement;
+    const descriptor = Object.getOwnPropertyDescriptor(probe.page, 'fetch');
+    expect(probe.result()).toEqual({ kind: 'ready' });
+    expect(probe.invoke([target])).toBe(promise);
+    await promise;
+    probe.setNow(19_999);
+    expect(probe.result()).toEqual({ kind: 'ready' });
+    probe.expire();
+    expect(probe.result()).toEqual(stopped('page-timeout'));
+    expect(probe.wire()).not.toContain('observed:');
+    expect(probe.page.setTimeout).toHaveBeenCalledExactlyOnceWith(expect.any(Function), 20_000);
+    expect(probe.page.fetch).toBe(replacement);
+    expect(Object.getOwnPropertyDescriptor(probe.page, 'fetch')).toEqual(descriptor);
+    expect(original).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -391,44 +455,118 @@ describe('marked ChatGPT response names observer', () => {
     }
   );
 
-  it('preserves the original async rejection and synchronous throw, without leaking reasons', async () => {
+  it('preserves the original async rejection and synchronous throw through forwarding wrappers', async () => {
     const error = new Error('PRIVATE_ERROR');
     const pending = deferred<ResponseFixture>();
-    const asyncProbe = sandbox(vi.fn(() => pending.promise));
+    const receiver = { receiver: true };
+    const input = new Request(exact);
+    const init = { method: 'get' };
+    const args = [input, init, 'PRIVATE_EXTRA_ARGUMENT'];
+    const asyncFetch = vi.fn<(...args: unknown[]) => unknown>(() => pending.promise);
+    const asyncProbe = sandbox(asyncFetch);
     asyncProbe.arm();
-    expect(asyncProbe.invoke([target])).toBe(pending.promise);
+    const asyncOuter = forwardThroughPageWrappers(asyncProbe, 2);
+    expect(asyncProbe.invoke(args, receiver)).toBe(pending.promise);
+    expect(asyncProbe.result()).toEqual({ kind: 'pending' });
     pending.reject(error);
     await expect(pending.promise).rejects.toBe(error);
     expect(asyncProbe.result()).toEqual(stopped('fetch-rejected'));
-    const syncProbe = sandbox(
-      vi.fn(() => {
-        throw error;
-      })
-    );
+    expect(asyncProbe.page.fetch).toBe(asyncOuter);
+    const syncFetch = vi.fn<(...args: unknown[]) => unknown>(() => {
+      throw error;
+    });
+    const syncProbe = sandbox(syncFetch);
     syncProbe.arm();
-    expect(() => syncProbe.invoke([target])).toThrow(error);
+    const syncOuter = forwardThroughPageWrappers(syncProbe, 2);
+    let caught: unknown;
+    try {
+      syncProbe.invoke(args, receiver);
+    } catch (reason) {
+      caught = reason;
+    }
+    expect(caught).toBe(error);
     expect(syncProbe.result()).toEqual(stopped('fetch-rejected'));
+    expect(syncProbe.page.fetch).toBe(syncOuter);
+    for (const fetch of [asyncFetch, syncFetch]) {
+      expect(fetch).toHaveBeenCalledExactlyOnceWith(...args);
+      expect(fetch.mock.contexts[0]).toBe(receiver);
+      expect(fetch.mock.calls[0][0]).toBe(input);
+      expect(fetch.mock.calls[0][1]).toBe(init);
+    }
+    for (const probe of [asyncProbe, syncProbe]) expect(probe.wire()).not.toContain('PRIVATE');
   });
 
-  it('rejects deadline, route or fetch replacement even when the claimed promise later resolves', async () => {
-    for (const when of ['timer', 'late-callback', 'route', 'fetch']) {
+  it('honors route and deadline when the claimed promise later resolves', async () => {
+    for (const when of ['timer', 'late-callback', 'route']) {
       const pending = deferred<ResponseFixture>();
       const original = vi.fn(() => pending.promise);
       const probe = sandbox(original);
       probe.arm();
       probe.invoke([target]);
-      const replacement = vi.fn();
       if (when === 'timer') probe.expire();
       if (when === 'late-callback') probe.setNow(20_001);
       if (when === 'route') probe.page.location.href = root + 'c/PRIVATE';
-      if (when === 'fetch') probe.page.fetch = replacement;
       pending.resolve(new ResponseFixture());
       await pending.promise;
-      const expected = when === 'fetch' ? stopped('hook-unavailable') : stopped('page-timeout');
-      expect(probe.result()).toEqual(when === 'route' ? { kind: 'route-mismatch' } : expected);
-      expect(probe.page.fetch).toBe(when === 'fetch' ? replacement : original);
+      expect(probe.result()).toEqual(
+        when === 'route' ? { kind: 'route-mismatch' } : stopped('page-timeout')
+      );
+      expect(probe.page.fetch).toBe(original);
       expect(probe.wire()).not.toContain('PRIVATE');
       expect(probe.wire().startsWith(HEADER_NAMES_WIRE)).toBe(true);
     }
   });
+
+  it('completes an admitted pending response even after fetch is replaced without forwarding', async () => {
+    const pending = deferred<ResponseFixture>();
+    const original = vi.fn(() => pending.promise);
+    const probe = sandbox(original);
+    probe.arm();
+    expect(probe.invoke([target])).toBe(pending.promise);
+    const replacement = vi.fn();
+    probe.page.fetch = replacement;
+    expect(probe.result()).toEqual({ kind: 'pending' });
+    pending.resolve(new ResponseFixture());
+    await pending.promise;
+    expect(probe.result()).toEqual({
+      kind: 'terminal',
+      terminal: { status: 'observed', headerNames: ['a-token', 'content-type', 'x-ready'] },
+    });
+    expect(probe.page.fetch).toBe(replacement);
+    expect(replacement).not.toHaveBeenCalled();
+    expect(original).toHaveBeenCalledExactlyOnceWith(target);
+  });
+
+  it.each(['observed', 'error', 'timeout'])(
+    'retained Liska wrapper only forwards after %s',
+    async end => {
+      const response = Promise.resolve(new ResponseFixture());
+      const original = vi.fn<(...args: unknown[]) => unknown>(() => response);
+      const probe = sandbox(original);
+      probe.arm();
+      const retained = probe.page.fetch;
+      const outer = forwardThroughPageWrappers(probe, 1);
+      if (end === 'timeout') probe.expire();
+      else if (end === 'error') probe.invoke([route]);
+      else probe.invoke([target]);
+      await response;
+      expect(probe.result()).toMatchObject(
+        end === 'observed'
+          ? { kind: 'terminal', terminal: { status: 'observed' } }
+          : stopped(end === 'error' ? 'grammar-invalid' : 'page-timeout')
+      );
+      const settledWire = probe.wire();
+      original.mockClear();
+      const inspect = vi.fn(() => undefined);
+      const init = new Proxy({}, { getOwnPropertyDescriptor: inspect });
+      const receiver = {};
+      expect(Reflect.apply(retained, receiver, [target, init])).toBe(response);
+      await response;
+      expect(original).toHaveBeenCalledExactlyOnceWith(target, init);
+      expect(original.mock.contexts[0]).toBe(receiver);
+      expect(inspect).not.toHaveBeenCalled();
+      expect(probe.page.fetch).toBe(outer);
+      expect(probe.wire()).toBe(settledWire);
+    }
+  );
 });

@@ -44,6 +44,9 @@ const outcome = headerNamesOutcome(success, 'closed', terminal);
 const phase = 'final';
 const record = { ...identity, phase, finishedAt: 1_000, outcome };
 const final = headerNamesView({ state: 'final', record });
+const legacySchema = 'liska-chatgpt-interactive-header-names/1';
+const legacyKey = 'chatGptInteractiveHeaderNamesV1';
+const legacyRecord = { ...record, schema: legacySchema };
 const grammarFinal = {
   state: 'final',
   record: {
@@ -261,6 +264,8 @@ describe('header names contract, wire and fixed projections', () => {
       wire('stopped:PRIVATE'),
       wire('observed:' + 'a'.repeat(9_000)),
       'liska-chatgpt-request-grammar-wire/1:' + nonce + ':ready',
+      'liska-chatgpt-interactive-header-names-wire/1:' + nonce + ':ready',
+      'liska-chatgpt-interactive-header-names-wire/1:missing',
     ])
       expect(parseHeaderNamesWire(bad, nonce)).toEqual({ kind: 'invalid' });
     const largest = Array.from({ length: 64 }, (_, index) => 100 + index + 'x'.repeat(125));
@@ -281,6 +286,40 @@ describe('header names lease codec and stale generation guard', () => {
     owner,
     evidence: { terminal, milestones: success },
   };
+
+  it('rejects the legacy schema as a current view, lease or final wrapper', async () => {
+    expect(snapshotHeaderNamesView({ ...final, schema: legacySchema })).toEqual(
+      HEADER_NAMES_SESSION_UNAVAILABLE
+    );
+    expect(snapshotHeaderNamesView({ ...final, record: legacyRecord })).toEqual(
+      HEADER_NAMES_SESSION_UNAVAILABLE
+    );
+    expect(() =>
+      snapshotHeaderNamesSessionRecord({ ...validStage, schema: legacySchema })
+    ).toThrow();
+    const get = vi.fn(async () => ({ [HEADER_NAMES_SESSION_KEY]: legacyRecord }));
+    const set = vi.fn(async () => {});
+    const store = new HeaderNamesSession({ get, set });
+    await expect(store.read()).rejects.toThrow('Invalid header names identity');
+    expect(set).not.toHaveBeenCalled();
+  });
+
+  it('fails closed on inaccessible or non-exact legacy storage and never invokes an accessor', async () => {
+    const outcomeGetter = vi.fn(() => outcome);
+    const accessor = Object.defineProperty({ ...legacyRecord }, 'outcome', { get: outcomeGetter });
+    const get = vi
+      .fn<(_key: string) => Promise<Record<string, unknown>>>()
+      .mockRejectedValueOnce(new Error('PRIVATE_SESSION_UNAVAILABLE'))
+      .mockResolvedValueOnce(Object.create({ [legacyKey]: legacyRecord }))
+      .mockResolvedValueOnce({ [legacyKey]: legacyRecord, extra: true })
+      .mockResolvedValueOnce({ [legacyKey]: accessor });
+    const set = vi.fn(async () => {});
+    const store = new HeaderNamesSession({ get, set });
+    for (let index = 0; index < 4; index += 1)
+      await expect(store.legacyLeaseClear()).resolves.toBe(false);
+    expect(outcomeGetter).not.toHaveBeenCalled();
+    expect(set).not.toHaveBeenCalled();
+  });
 
   it('accepts only consistent checkpoint ownership and rejects malformed stages, cross-action identities and extras', () => {
     expect(snapshotHeaderNamesSessionRecord(validStage)).toEqual(validStage);

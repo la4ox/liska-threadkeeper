@@ -15,8 +15,8 @@
     ],
     [
       '__liskaChatGptInteractiveHeaderNamesBirth',
-      'liska-chatgpt-interactive-header-names-birth/1:',
-      /^https:\/\/chatgpt\.com\/#liska-chatgpt-interactive-header-names=([a-z0-9-]{16,128})(?![\s\S])/,
+      'liska-chatgpt-interactive-header-names-birth/2:',
+      /^https:\/\/chatgpt\.com\/#liska-chatgpt-interactive-header-names-v2=([a-z0-9-]{16,128})(?![\s\S])/,
     ],
   ]) {
     if (typeof key !== 'string' || typeof prefix !== 'string' || !(marker instanceof RegExp))

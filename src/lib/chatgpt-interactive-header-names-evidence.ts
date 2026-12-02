@@ -1,8 +1,8 @@
 import { requestGrammarFields } from './chatgpt-request-grammar-contract';
 
-export const HEADER_NAMES_SCHEMA = 'liska-chatgpt-interactive-header-names/1';
-export const HEADER_NAMES_MARKER = '#liska-chatgpt-interactive-header-names=';
-export const HEADER_NAMES_WIRE = 'liska-chatgpt-interactive-header-names-wire/1:';
+export const HEADER_NAMES_SCHEMA = 'liska-chatgpt-interactive-header-names/2';
+export const HEADER_NAMES_MARKER = '#liska-chatgpt-interactive-header-names-v2=';
+export const HEADER_NAMES_WIRE = 'liska-chatgpt-interactive-header-names-wire/2:';
 export const HEADER_NAMES_PAGE_MS = 20_000;
 export const HEADER_NAMES_WORKER_MS = 25_000;
 export const HEADER_NAMES_WIRE_LIMIT = 8_512;

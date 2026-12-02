@@ -7627,3 +7627,41 @@ auth/header values or create a stable account fingerprint. An offline synthetic
 contract may distinguish client-context agreement from provider owner proof,
 but the former cannot satisfy the latter. Catalog, baseline, update discovery
 and scheduling remain gated.
+
+PR #167's exact reviewed head `3e05229` passed CI in 9m46s, Code Review and
+Security Review without findings and merged into `main` as `fbaef66`. A fresh
+fetch proved the reviewed head is an ancestor of that merge; review threads were
+empty and merge state was clean. This accepts the public wrapper/scope
+provenance and the liveness-only v2 direction, not a new installed receipt or
+owner scope.
+
+## ChatGPT wrapper-tolerant header-names v2 implementation — 2026-12-02
+
+[ADR-095](docs/adr/095-wrapper-tolerant-chatgpt-header-names-v2.md) implements
+only the false-liveness correction. Exact marker-born installation is unchanged.
+After installation, a different top-level `fetch` no longer stops the run;
+invocation of Liska's captured wrapper is reachability evidence, while no
+invocation ends at the existing deadline. Cleanup still restores only when
+Liska remains top-level and never traverses, unwraps or mutates outer wrappers.
+
+The runtime protocol is separately versioned: schema `/2`, wire `/2`, marker
+`header-names-v2`, birth `/2` and session key V2. Action names, popup UI, kind,
+outcome shape, slots, permissions and manifest stay unchanged. V1 is not
+co-shipped as a runnable action. Its storage key is read only for admission:
+absent or a strictly validated final V1 receipt permits v2/passive/interactive
+grammar starts; active, malformed or unknown V1 state blocks. No V1 record is
+displayed, migrated, reconciled or deleted.
+
+Independent review found no material defect. The exact related matrix passes 28
+files / 778 tests, including ADR-089/090/092 regressions. Six v2 suites pass
+185/185 with 95.36% statements, 91.52% branches, 99.27% functions and 98.09%
+lines at unchanged thresholds. TypeScript, production build, service-worker
+runtime (16 files / 621,623 bytes), full lint with zero errors / 54 unrelated
+warnings, full Prettier and diff checks pass.
+
+An optional full local coverage run emitted all 408 shards but was still in the
+V8 merge phase at handoff; no global local result is claimed. Exact-head CI is
+the authoritative full-suite/global-coverage gate. No v2 extension install or
+provider action has occurred. Scope remains unresolved; native worker
+termination, cross-worker pending-write ordering and the documented
+`unhandledrejection` caveat remain explicit residuals.
