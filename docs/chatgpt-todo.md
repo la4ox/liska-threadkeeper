@@ -1528,3 +1528,47 @@ arm before that action and retain only the existing first-candidate grammar
 projection. No direct provider dispatch, rendered-history scrape, body read,
 scope admission, catalog, baseline, update discovery or scheduler work follows
 from source alone.
+
+PR #162's exact reviewed head `b46a89e` passed CI, Code Review and Security
+Review without findings and merged as `5904396`; reviewed-head ancestry was
+verified. Preserve ADR-091 as the accepted transport boundary.
+
+## 2026-12-02 interactive page-owned list trigger
+
+[ADR-092](adr/092-interactive-chatgpt-list-trigger-session-receipt.md) traces
+ordinary history pagination from the visible `Show more` data transition to
+`Request.safeGet("/conversations")`. Offset-zero loader data explains why a
+fresh root can make no client list call. A click may reveal cached rows first;
+when a backend page is required, the audited page-owned code may fetch multiple
+pages while looking for enough new rows. Do not describe one gesture as a
+single-request cap.
+
+The existing passive observer cannot host that manual action: selecting its
+temporary tab both closes the popup-only result channel and violates the
+passive inactive-tab invariant. One installed attempt cleaned the tab but
+retained no candidate receipt, so it was not repeated.
+
+Implement a separate trusted interactive action with a strict
+`chrome.storage.session` run record. Reserve before tab creation; prove birth,
+pinning and readiness before activating only the owned tab; invite one manual
+`Show more`; retain at most the existing first-candidate projection; clean the
+owned tab; and expose final evidence only after confirmed cleanup. Reopening the
+popup reads without starting or retrying. Liska must not scroll, click the page,
+inspect rendered history or synthesize the list request. Keep passive behavior,
+scope admission, catalog, baseline, update discovery and scheduling unchanged.
+
+Implemented: separate strict session/cleanup/orchestration/route/UI modules,
+activation only after pinned readiness, session-only popup-reopen evidence and
+shared live single flight. Definitive create throws/rejections finalize
+not-created instead of blocking the session; never-settled or unusable creation
+still remains honestly uncertain. The final pinned-document read now immediately
+precedes activation.
+
+Focused checks pass 300/300 with production build, TypeScript, lint/platform,
+Prettier and diff gates. The full local run passed 398 files / 13,246 tests and
+exposed one exact source pin for the intentionally extended type-only messaging
+map; the corrected pin then passed its isolated browser harness 18/18. Keep
+exact-head CI as the clean full-suite gate. A synthetic stored-phase restart is
+not a physically terminated worker, and cross-worker pending-write ordering is
+not yet reproduced. Do not run the authenticated canary before review/merge and
+an installed exact build.

@@ -7382,3 +7382,56 @@ possible. Next identify one bounded real page-owned history action expected to
 invoke the current helper, then observe only that first candidate; do not
 synthesize the provider request or repeat another passive root wait. Account
 scope, catalog, baseline, update discovery and scheduling remain gated.
+
+PR #162's exact reviewed head `b46a89e` passed CI, Code Review and Security
+Review without findings and merged into `main` as `5904396`. A fresh fetch
+proved reviewed-head ancestry; review threads were empty and merge state was
+clean. This accepts the source-backed global-fetch conclusion and rejected
+transport broadening, not an authenticated emitted request or account scope.
+
+## ChatGPT page-owned list trigger and durable receipt boundary — 2026-12-02
+
+[ADR-092](docs/adr/092-interactive-chatgpt-list-trigger-session-receipt.md)
+maps the same-generation public history code beyond the transport seam. Initial
+`sidebarHistory` can satisfy offset zero without a client request. The ordinary
+next-page chain is `Show more → onLoadMore → fetchNextConversationPage →
+QmkR.a7 → fHS7.c → Request.safeGet("/conversations")`, using the current
+non-archived Chats/Tasks query grammar and a positive offset when another page
+exists. A click can first reveal cached rows; the audited page-owned branch may
+loop through as many as five list-helper pages to obtain enough visible rows, so
+UI intent is not a hard provider-request cap.
+
+One installed UI pass exposed a separate lifecycle mismatch. ADR-090's action
+opened and later removed its owned temporary tab, but selecting that tab closes
+the browser popup and the passive worker treats activation as a terminal
+navigation mismatch. No candidate receipt survived and the pass was not
+repeated. No chat title, identifier, rendered content or request value from the
+live page is retained as repository evidence.
+
+The selected correction is a separate interactive action, not a mutation of the
+accepted passive observer. It reserves a strict run in `chrome.storage.session`
+before creating anything, proves marker birth and pinned readiness while
+inactive, then activates only its owned tab for one manual `Show more` action.
+Liska does not click, scroll, scrape or dispatch provider requests. The worker
+stages bounded evidence, cleans only the owned tab, and commits a final receipt
+that survives popup closure for the current extension session. Interrupted
+ownership remains blocked and honest; no retry, repin, guessed cleanup, scope,
+catalog, baseline or scheduler follows.
+
+The implementation now has separate strict contract, session, cleanup,
+orchestration, route and popup modules. Existing passive behavior is unchanged;
+the interactive action activates only after verified readiness and stores no
+source URL, account identity, headers, raw request values, response content or
+chat identifiers. Independent review found and closed definitive create-reject
+blocking, an avoidable pre-activation document-check gap, and same-root document
+replacement/pending-navigation cleanup that was too trusting of tab ID alone.
+
+The focused 12-file matrix passes 300/300. Production build, TypeScript,
+platform lint, Prettier and diff checks pass; repository lint has zero errors
+and 54 pre-existing warnings. The full suite reached 398 passing files / 13,246
+passing tests and stopped only on the baseline-owner harness's exact LF pin for
+the intentionally extended type-only messaging map. Updating only that verified
+pin made the exact harness pass 18/18. Exact-head CI remains required. Worker
+restart is represented by seeded session phases rather than a physically killed
+worker, and cross-worker pending-write ordering remains an explicit validation
+residual. No authenticated canary was run after implementation.

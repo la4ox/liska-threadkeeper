@@ -1200,6 +1200,38 @@
   "chatGptRequestGrammarPageTimeout": {
     "message": "観測の準備はできましたが、観測時間内にこのページで条件に合う fetch は確認できませんでした。スコープは確定していません。"
   },
+  "chatGptInteractiveGrammarAction": {
+    "message": "「もっと見る」で ChatGPT のリクエスト形式を調べる"
+  },
+  "chatGptInteractiveGrammarHelp": {
+    "message": "ChatGPT のタブから開始します。観測の準備ができると Liska が一時的な ChatGPT タブを自動で選択するので、自分でタブを切り替えないでください。「もっと見る」があれば 1 回だけクリックしてください。Liska はプロバイダーにリクエストを送らず、タブを自動で閉じます。条件に合った最初のリクエスト形式のみ、最新の実行についてこの拡張機能のセッション中だけ保持します。"
+  },
+  "chatGptInteractiveGrammarRefresh": {
+    "message": "対話型の診断結果を更新"
+  },
+  "chatGptInteractiveGrammarPreparing": {
+    "message": "一時的な ChatGPT タブを準備中です。Liska がそのタブを選択するまで、自分で切り替えないでください。選択されたら「もっと見る」があれば 1 回クリックしてください。結果は、このポップアップを開き直すか、ここで更新すると確認できます。"
+  },
+  "chatGptInteractiveGrammarReady": {
+    "message": "観測の準備ができました。一時タブに「もっと見る」があれば、自分で 1 回クリックしてください。"
+  },
+  "chatGptInteractiveGrammarFinishing": {
+    "message": "観測は終了またはタイムアウトしました。一時タブが閉じたことを確認中です。更新して確認してください。"
+  },
+  "chatGptInteractiveGrammarObserved": {
+    "message": "今回の実行で最初に条件を満たした fetch 候補です。「もっと見る」が原因かどうか、一覧とスコープは未確認です。"
+  },
+  "chatGptInteractiveGrammarInterrupted": {
+    "message": "対話型の実行が中断されました。利用できる候補はありません（クリーンアップ=$CLEANUP$）。",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveGrammarUncertain": {
+    "message": "一時タブが閉じたことを確認できませんでした。候補は利用できず、新しい実行も開始できません。一時タブを特定できる場合は閉じてから更新してください。確認できない場合は、拡張機能のセッションが終了すると再実行できるようになります。"
+  },
+  "chatGptInteractiveGrammarError": {
+    "message": "対話型の診断結果を利用できません：$REASON$。",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "会話内容を書き出さず、選択中の Claude チャットでアクティブ／アーカイブ済みリストの限定メタデータを確認します"
   },

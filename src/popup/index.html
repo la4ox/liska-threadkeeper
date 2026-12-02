@@ -289,6 +289,46 @@
             aria-live="polite"
             hidden
           ></div>
+          <button
+            id="startChatGptInteractiveGrammarBtn"
+            class="tool-action"
+            type="button"
+            aria-describedby="chatGptInteractiveGrammarHelp chatGptInteractiveGrammarEvidence"
+            disabled
+          >
+            <span class="toggle-icon" aria-hidden="true">🔎</span>
+            <span class="toggle-label">
+              <span data-i18n="chatGptInteractiveGrammarAction"
+                >Inspect ChatGPT request shape with Show more</span
+              >
+              <span
+                id="chatGptInteractiveGrammarHelp"
+                class="toggle-sublabel"
+                data-i18n="chatGptInteractiveGrammarHelp"
+              >
+                Start from ChatGPT. Wait for Liska to select one temporary ChatGPT tab; do not
+                switch to it yourself. Click Show more once if available. The extension closes the
+                tab automatically and keeps only safe evidence from the latest run for this
+                extension session.
+              </span>
+            </span>
+          </button>
+          <button
+            id="readChatGptInteractiveGrammarBtn"
+            class="tool-action"
+            type="button"
+            data-i18n="chatGptInteractiveGrammarRefresh"
+            disabled
+          >
+            Refresh interactive evidence
+          </button>
+          <div
+            id="chatGptInteractiveGrammarEvidence"
+            class="claude-list-evidence"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
           <a
             class="tool-action"
             href="../snapshot-analysis/snapshot-analysis.html"

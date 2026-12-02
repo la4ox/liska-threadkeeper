@@ -1319,6 +1319,38 @@
   "chatGptRequestGrammarPageTimeout": {
     "message": "Observer ready, but no qualifying fetch was seen in this document during the observation window. No scope admitted."
   },
+  "chatGptInteractiveGrammarAction": {
+    "message": "Inspect ChatGPT request shape with Show more"
+  },
+  "chatGptInteractiveGrammarHelp": {
+    "message": "Start from ChatGPT. Liska selects one temporary ChatGPT tab when the observer is ready—do not switch to it yourself. If Show more is available, click it once. Liska sends no provider requests and automatically closes the tab. It retains at most the first qualifying request shape from the latest run, only for this browser extension session."
+  },
+  "chatGptInteractiveGrammarRefresh": {
+    "message": "Refresh interactive evidence"
+  },
+  "chatGptInteractiveGrammarPreparing": {
+    "message": "Preparing the temporary ChatGPT tab. Wait for Liska to select it; do not switch tabs yourself. Then click Show more once if available. Reopen this popup or refresh here to see the receipt."
+  },
+  "chatGptInteractiveGrammarReady": {
+    "message": "Observer ready. If Show more is available in the temporary tab, click it once yourself."
+  },
+  "chatGptInteractiveGrammarFinishing": {
+    "message": "Observation finished or timed out; waiting to confirm the temporary tab is closed. Refresh to check."
+  },
+  "chatGptInteractiveGrammarObserved": {
+    "message": "First qualifying fetch candidate in this run. A Show more click is not established as its cause; the list and scope are unconfirmed."
+  },
+  "chatGptInteractiveGrammarInterrupted": {
+    "message": "The interactive run was interrupted. No candidate is available (cleanup=$CLEANUP$).",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveGrammarUncertain": {
+    "message": "Could not confirm the temporary tab closed. No candidate is available and new runs are blocked. If you can identify the temporary tab, close it and refresh. If it still cannot be confirmed, the block clears when this extension session ends."
+  },
+  "chatGptInteractiveGrammarError": {
+    "message": "Interactive evidence unavailable: $REASON$.",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "Inspect bounded active and archived list metadata in the selected Claude chat without exporting content"
   },
