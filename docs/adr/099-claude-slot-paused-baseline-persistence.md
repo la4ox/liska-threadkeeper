@@ -1,6 +1,6 @@
 # ADR-099: Save one paused Claude slot baseline locally
 
-Status: implemented locally; exact-head review and installed persistence acceptance pending. ADR-098 accepted only the read-only preview.
+Status: accepted after exact-head review and installed create/reload/reconcile acceptance on 2026-12-02. ADR-098 accepted only the read-only preview.
 
 ## Decision
 
@@ -23,3 +23,11 @@ Only the fixed `liska-claude-slot-paused-receipt/1` leaves the worker: created, 
 The older account-catalog-owner/1, snapshot plan/1 and provider owner/2 schemas, records and owners are unchanged. No coordinator, scheduler, reservation, provider traffic, export, archive writes or execution. A rollback to the prior build simply ignores the separate DB. Clearing extension storage or uninstalling is not a rollback strategy.
 
 Local tests exercise twelve holds and zero operations with synthetic data, canonical re-derivation, strict concurrent insert/reconcile/conflict, faulted transactions, read-only preview, exact sender and stale UI responses. Installed acceptance is separate: explicitly select/attest/preview, save 12 holds with zero operations, reload the worker/extension, reselect/attest/preview and repeat Save for an exact already-created receipt. Verify absence of provider/export activity. This is evidence for local persistence only, never a completed or verified backup.
+
+## Installed acceptance
+
+PR #174 exact head `ef77308` passed CI, Code Review and Security Review without findings and merged as `9d5f987`; reviewed-head ancestry was verified. The reviewed 70-file tree was installed with SHA-256 `2905e710d79b01e0cde525ed4317df9c3ba338f572f434de199f38d68a8e15f5`, preserving all 30 observed Drive upload hardlinks in a separate rollback, and Comet reloaded the unpacked extension.
+
+The first explicit Build / slot / attestation / Preview / Save sequence returned `created`: 12 targets, 12 manual holds, 0 unresolved and 0 operations. After a real extension Reload, a fresh explicit archive selection and the same sequence returned `already-created` with the same counts and still zero operations. No provider request, export dispatch, archive mutation, decision, reservation, retry or scheduler action followed.
+
+This accepts native IndexedDB persistence and canonical reconciliation across an extension restart. It does not prove account completeness, snapshot completeness, marker freshness or any execution path. The immutable holds are now a durable comparison baseline for a separately reviewed provider-specific update observation.
