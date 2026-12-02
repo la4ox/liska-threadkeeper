@@ -2691,6 +2691,42 @@ retry automatically or expose raw/digest values in UI/logs.
 Trigger: the reviewed live adapter preserves first-candidate/retry semantics,
 strict carrier provenance and the weaker request-scope guarantee.
 
+### E92 — The offline request-scope contract passed the repository gate
+
+PR #170 merged the exact ADR-096 carrier, value and hash contract after
+current-head CI, Code Review and Security Review completed without findings.
+The accepted boundary remains offline and unwired: it grants no live observer,
+provider request, owner binding or catalog authority.
+
+### E93 — One synchronous projection kernel preserves the accepted contract
+
+The carrier selection and validation path is now a synchronous offline kernel
+with explicitly supplied reflection operations. The existing async contract
+still owns the unchanged preimage and SHA-256 output. Focused checks pass 67/67
+with 100% coverage, and an independent differential run found no difference
+across 1,344 ordinary synthetic cases. Production-build scans find no importer
+or request-scope domain, so the kernel is not a live extension capability.
+
+### D53 — Require explicit acceptance before a live request-scope adapter
+
+Keep ADR-097 Proposed. The offline kernel may be reviewed and merged without
+granting marker, wire, session, UI, browser or provider authority. A future live
+adapter must state the ordinary-data and trusted-at-document-birth assumption
+and may claim only a same-invocation client-side relation, never native-wire
+bytes, account identity, provider owner or completeness.
+
+Evidence: E92, E93
+
+### T47 — Choose the live provenance boundary
+
+Choose explicitly between ADR-097's weaker same-invocation client-side
+provenance and strict manual owner slots. Only the first choice reopens T46 for
+implementation; the second leaves ChatGPT owner selection manual rather than
+pretending that client-side evidence proves more than it does.
+
+Trigger: the user accepts the weaker boundary or requires the strict manual
+alternative.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2891,6 +2927,10 @@ strict carrier provenance and the weaker request-scope guarantee.
 - [decision] D52: use a deliberately linkable request-scope pseudonym for local partitioning without claiming account identity or response owner
 - [evidence] E91: the offline strict carrier/value/hash contract passes 55/55 at 100% coverage and remains unwired #code
 - [tail] T46: accept one evidence-only same-invocation request-scope receipt before any catalog integration
+- [evidence] E92: PR #170 cleanly merged the offline request-scope carrier/value/hash contract while live provenance and catalog authority stayed absent #code
+- [decision] D53: extract and verify one synchronous offline projection kernel, but do not build or run a live adapter until the weaker ordinary-data and trusted-at-document-birth boundary is explicitly accepted
+- [evidence] E93: the unwired projection kernel passes 67/67 at 100% coverage, matches the merged implementation across 1,344 ordinary synthetic cases and is absent from the production build #code
+- [tail] T47: explicitly choose between the weaker same-invocation client-side provenance of ADR-097 and strict manual owner slots before implementing T46
 
 ## Relations
 
@@ -3012,3 +3052,6 @@ strict carrier provenance and the weaker request-scope guarantee.
 - S108 — [PR #169](https://github.com/la4ox/liska-threadkeeper/pull/169), exact reviewed head `b8fb396`, merged main `f53c6f6`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S109 — [ADR-096: Define an offline ChatGPT request-scope pseudonym contract](../adr/096-chatgpt-request-scope-pseudonym-contract.md)
 - S110 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-CONTRACT-20261202`; visibility: local-only; safe contract/test counts and zero live authority only
+- S111 — [PR #170](https://github.com/la4ox/liska-threadkeeper/pull/170), exact reviewed head `86989fd`, merged main `bfa24c7`; CI/Code/Security Review clean, zero live authority
+- S112 — [ADR-097: Propose a ChatGPT request-scope live evidence action](../adr/097-chatgpt-request-scope-live-evidence.md)
+- S113 — [offline projection kernel](../../src/lib/chatgpt-request-scope-projection.ts) and [focused tests](../../test/lib/chatgpt-request-scope-projection.test.ts); 67/67 at 100% coverage, 1,344-case differential parity, absent from production `dist`

@@ -7759,3 +7759,36 @@ action occurred. The next separate gate is one reviewed evidence-only
 same-invocation observer to learn whether the real first candidate uses a
 supported carrier/value; prior diagnostic receipts cannot authorize later
 catalog data.
+
+PR #170's exact reviewed head `86989fd` passed CI, Code Review and Security
+Review without findings and merged into `main` as `bfa24c7`. A fresh GitHub
+read confirms the exact head and merge commit. This accepts only the offline
+ADR-096 carrier/value/hash contract; it does not authorize a live observer or
+catalog binding.
+
+## ChatGPT request-scope live-evidence design checkpoint — 2026-12-02
+
+[ADR-097](docs/adr/097-chatgpt-request-scope-live-evidence.md) records a
+proposed same-invocation evidence action, not an implementation or live-run
+authorization. Its strongest future claim would be that one Liska-observed
+fetch invocation supplied a supported own-data `init.headers` carrier, the
+ADR-096 pseudonym was derived in MAIN, and the exact original promise passed
+the existing URL, redirect, status and bounded `Content-Type`-to-boolean JSON
+gates. It would still not prove native wire bytes, account/workspace identity,
+principal, response owner or list completeness.
+
+The only implemented prerequisite is a synchronous offline projection kernel.
+It receives explicit reflection operations, preserves the accepted ADR-096
+carrier/value/stop semantics and remains unreachable from the production
+extension build. The focused projection/contract/SHA suites pass 67/67 with
+100% statements, branches, functions and lines; an independent differential
+check matched the merged implementation across 1,344 ordinary synthetic cases.
+TypeScript, lint, formatting, build and diff checks pass, and the request-scope
+domain/kernel is absent from `dist`.
+
+No marker, birth witness, wire, session key, popup action, worker route,
+browser/provider read or installed run was added. T46 remains open. Before any
+live adapter or run, the user must explicitly accept the weaker ordinary-data,
+trusted-at-document-birth provenance boundary; if strict native-wire or
+provider-certified owner proof is required, this path stops and owner slots
+remain explicit/manual instead.
