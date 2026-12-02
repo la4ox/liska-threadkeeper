@@ -7665,3 +7665,46 @@ the authoritative full-suite/global-coverage gate. No v2 extension install or
 provider action has occurred. Scope remains unresolved; native worker
 termination, cross-worker pending-write ordering and the documented
 `unhandledrejection` caveat remain explicit residuals.
+
+PR #168's exact reviewed head `717bfd6` passed CI in 8m18s, Code Review and
+Security Review without findings and merged into `main` as `7ee932d`. A fresh
+fetch proved the reviewed head is an ancestor of that merge; review threads were
+empty and merge state was clean. This accepts the wrapper-tolerant v2 lifecycle,
+not owner scope or an installed result.
+
+## ChatGPT wrapper-tolerant header-names v2 installed acceptance — 2026-12-02
+
+An exact production build from merged `main` `7ee932d` was installed with 67
+files / 6,324,526 bytes and aggregate SHA-256
+`aa3cada599f6e8645d593eaa859434d1a4a18636f8a2aa91466fbe5a1c387ff3`.
+The prior installed aggregate
+`2ead7ee83912ff3eaf24cccf224c00be0ae28555d3be8d9f5fcd30092f639cf9`
+remains as rollback
+`liska-rollback-manual-20261202T100251798Z-7f6f6c20404249a28d9c0a4875f4f920`.
+Existing Google Drive upload hardlinks were preserved; no cache or extension
+file was deleted. Only Liska was reloaded.
+
+One separately authorized v2 run reached the first candidate before any manual
+`Show more` activation and retained a final names-only receipt after popup
+reopen. Cleanup was confirmed closed and the marker tab was absent. The exact
+sorted response-header names were:
+
+`cf-cache-status`, `cf-ray`, `content-encoding`, `content-type`,
+`cross-origin-opener-policy`, `date`, `nel`, `referrer-policy`, `report-to`,
+`server`, `strict-transport-security`, `x-build`, `x-content-type-options`,
+`x-oai-request-id`.
+
+No header values, body, raw URL, account/chat identifier or content was retained;
+scope remains unresolved and `Show more` is not established as the cause. The
+run was not repeated. This closes the false `hook-unavailable` liveness defect
+and accepts the installed v2 receipt/cleanup boundary. None of the observed
+response names is a scope-name candidate, so do not inspect response values or
+run v2 again.
+
+The next design question moves to the request side and must be settled before
+code: whether a deliberately linkable local pseudonym derived from the exact
+per-attempt `ChatGPT-Account-ID` request header can partition archives without
+being misrepresented as provider-certified response ownership. Public source
+already shows transport-level account attachment/retry semantics, but the live
+request header name/value has not been observed under a new contract. Catalog,
+baseline, update discovery and scheduling remain gated.

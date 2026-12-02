@@ -1,6 +1,6 @@
 # ADR-095: Treat wrapper invocation as ChatGPT header-name observer reachability
 
-- Status: Implemented; installed v2 receipt pending
+- Status: Accepted; installed v2 receipt observed
 - Date: 2026-12-02
 - Base main: `fbaef6682ca8edc57d0262abf52ae3ec6849a01c`
 - Scope: one separately reviewed v2 interactive header-name run; scope remains unresolved, with no catalog, baseline, update-discovery or scheduler authority
@@ -167,3 +167,28 @@ An optional full local coverage run emitted all 408 shards but remained in V8
 merge at handoff; no global local result is claimed. Exact-head CI is the
 authoritative full-suite/global-coverage gate. No v2 extension installation or
 provider action followed implementation.
+
+## Installed outcome
+
+PR #168's exact reviewed head `717bfd6` passed CI, Code Review and Security
+Review without findings and merged into `main` as `7ee932d`; reviewed-head
+ancestry and an empty review-thread set were verified.
+
+The exact merged build was installed with source/target parity: 67 files,
+6,324,526 bytes and aggregate SHA-256
+`aa3cada599f6e8645d593eaa859434d1a4a18636f8a2aa91466fbe5a1c387ff3`.
+One v2 run produced a durable observed receipt before any manual `Show more`
+activation. Popup reopen exposed 14 sorted response-header names, confirmed
+cleanup and unresolved scope; the marker tab was absent. No values or content
+were retained and the run was not repeated.
+
+The observed names were `cf-cache-status`, `cf-ray`, `content-encoding`,
+`content-type`, `cross-origin-opener-policy`, `date`, `nel`, `referrer-policy`,
+`report-to`, `server`, `strict-transport-security`, `x-build`,
+`x-content-type-options` and `x-oai-request-id`. They establish no account or
+workspace scope. This accepts v2 reachability, first-candidate response-name
+projection and owned cleanup, while leaving response ownership unresolved.
+
+No further response-value observation follows. Any request-side account
+pseudonym or archive-partition contract is a separate decision and must state
+that client request scope is weaker than provider-certified response ownership.

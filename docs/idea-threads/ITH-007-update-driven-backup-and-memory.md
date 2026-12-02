@@ -2618,6 +2618,39 @@ Independent review found no material defect. The related matrix passes 28 files
 build/type/runtime/lint/format/diff gates pass. Exact-head CI remains the global
 gate and no installed v2 receipt exists.
 
+### E89 — Installed v2 observes names through the outer-wrapper chain
+
+PR #168's reviewed head `717bfd6` passed CI, Code Review and Security Review and
+merged as `7ee932d`; ancestry and zero review threads were verified. The exact
+67-file installed build matched aggregate SHA-256
+`aa3cada599f6e8645d593eaa859434d1a4a18636f8a2aa91466fbe5a1c387ff3`.
+
+One v2 run observed the first candidate before any manual `Show more` action,
+retained 14 sorted response-header names across popup reopen and confirmed owned
+cleanup. None of the names carries account/workspace scope. No values or content
+were retained, scope remains unresolved and the run was not repeated.
+
+### D51 — Close response-name observation without reading values
+
+Accept E89 as the installed wrapper-tolerant boundary. Do not inspect response
+values or run v2 again. Treat the absence of a scope-name candidate as a reason
+to move to an explicit request-side partition contract, not as header absence or
+permission to broaden capture.
+
+Evidence: E86, E88, E89
+
+### T45 — Decide request-scope pseudonym versus response-owner proof
+
+Evaluate whether the exact per-attempt `ChatGPT-Account-ID` request header can
+produce a deliberately linkable local pseudonym for archive partitioning. The
+contract must keep request/client scope distinct from provider-certified
+response ownership, define retry/account-switch behavior and authorize no raw
+value persistence.
+
+Trigger: an architecture decision proves a bounded same-attempt request-scope
+relation that is sufficient for local partitioning without claiming response
+ownership.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2811,6 +2844,9 @@ gate and no installed v2 receipt exists.
 - [tail] T44: review the implemented wrapper-tolerant v2 before one separately versioned installed receipt
 - [evidence] E87: PR #167 cleanly merged the public fetch/scope provenance while owner scope stayed unresolved #code
 - [evidence] E88: v2 removes only false top-level fetch liveness, versions its protocol and adds strict read-only V1 admission #code
+- [evidence] E89: the one installed v2 run retained 14 response names with confirmed cleanup, proving wrapper-chain reachability but no scope #local-only
+- [decision] D51: close response-name observation without values or retry and move to a request-side partition contract
+- [tail] T45: decide whether a request-account pseudonym can partition local archives without claiming response ownership
 
 ## Relations
 
@@ -2926,3 +2962,6 @@ gate and no installed v2 receipt exists.
 - S102 — [PR #167](https://github.com/la4ox/liska-threadkeeper/pull/167), exact reviewed head `3e05229`, merged main `fbaef66`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S103 — [ADR-095: Treat wrapper invocation as ChatGPT header-name observer reachability](../adr/095-wrapper-tolerant-chatgpt-header-names-v2.md)
 - S104 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-IMPLEMENTATION-20261202`; visibility: local-only; version pins, wrapper/lease behavior and safe test/build counts only
+- S105 — [PR #168](https://github.com/la4ox/liska-threadkeeper/pull/168), exact reviewed head `717bfd6`, merged main `7ee932d`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S106 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-INSTALL-20261202`; visibility: local-only; installed/rollback inventory aggregates and preserved Drive-upload-link fact only
+- S107 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-CANARY-20261202`; visibility: local-only; sorted response-name set, unresolved scope and confirmed cleanup only
