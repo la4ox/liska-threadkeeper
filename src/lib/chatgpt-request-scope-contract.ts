@@ -1,16 +1,27 @@
 import { sha256Hex } from './sha256';
+import {
+  CHATGPT_REQUEST_SCOPE_HEADER,
+  projectOfflineRequestScope,
+  type ScopeCarrier as Carrier,
+  type ScopeProjectionOps,
+} from './chatgpt-request-scope-projection';
+
+export { CHATGPT_REQUEST_SCOPE_HEADER };
 
 export const CHATGPT_REQUEST_SCOPE_SCHEMA = 'liska-chatgpt-request-scope/1';
-export const CHATGPT_REQUEST_SCOPE_HEADER = 'chatgpt-account-id';
 export const CHATGPT_REQUEST_SCOPE_KEY_PREFIX = `${CHATGPT_REQUEST_SCOPE_SCHEMA}:sha256:`;
 
 const ORIGIN = 'https://chatgpt.com';
-const MAX_PAIRS = 32;
-const MAX_NAME_LENGTH = 128;
-const MAX_VALUE_LENGTH = 256;
 const INVALID = Symbol('invalid request scope data');
-const HEADER_NAME_INVALID_CHAR = /[^!#$%&'*+.^_`|~0-9A-Za-z-]/;
-const HEADER_VALUE_INVALID_CHAR = /[^!-~]|,/;
+const OFFLINE_OPS: ScopeProjectionOps = {
+  own: Object.getOwnPropertyDescriptor,
+  keys: Reflect.ownKeys,
+  prototype: Object.getPrototypeOf,
+  isArray: Array.isArray,
+  objectPrototype: Object.prototype,
+  arrayPrototype: Array.prototype,
+  iterator: Symbol.iterator,
+};
 
 const BASE = {
   schema: CHATGPT_REQUEST_SCOPE_SCHEMA,
@@ -21,14 +32,7 @@ const BASE = {
   crossRunLinkable: true,
 } as const;
 
-const CARRIERS = {
-  init: { record: 'init-record', tuples: 'init-tuples' },
-  request: { record: 'request-record', tuples: 'request-tuples' },
-} as const;
-type CarrierShape = 'record' | 'tuples';
-type Source = keyof typeof CARRIERS;
-type Carrier = (typeof CARRIERS)[Source][CarrierShape];
-const CARRIER_NAMES = [...Object.values(CARRIERS.init), ...Object.values(CARRIERS.request)];
+const CARRIER_NAMES = ['init-record', 'init-tuples', 'request-record', 'request-tuples'] as const;
 const NO_CARRIER_STOPS = ['invalid-init', 'carrier-unavailable', 'unsupported-carrier'] as const;
 const CARRIER_STOPS = [
   'invalid-carrier',
@@ -79,95 +83,6 @@ function enumerableData(raw: object, key: PropertyKey): PropertyDescriptor {
   return descriptor;
 }
 
-function initHeaders(init: unknown): unknown {
-  if (init === undefined) return undefined;
-  if (!isPlainRecord(init)) throw INVALID;
-  const own = Object.getOwnPropertyDescriptor(init, 'headers');
-  if (own) {
-    if (!isData(own)) throw INVALID;
-    return own.value;
-  }
-  if (
-    Object.getPrototypeOf(init) === Object.prototype &&
-    Object.getOwnPropertyDescriptor(Object.prototype, 'headers')
-  )
-    throw INVALID;
-  return undefined;
-}
-
-function carrierShape(raw: unknown): CarrierShape | undefined {
-  if (Array.isArray(raw))
-    return Object.getPrototypeOf(raw) === Array.prototype ? 'tuples' : undefined;
-  if (!isPlainRecord(raw)) return undefined;
-  // A record with an inherited iterator would be handled as a sequence by Fetch.
-  if (
-    Object.getPrototypeOf(raw) === Object.prototype &&
-    Object.getOwnPropertyDescriptor(Object.prototype, Symbol.iterator)
-  )
-    return undefined;
-  return 'record';
-}
-
-function matchesHeader(name: unknown): boolean {
-  if (
-    typeof name !== 'string' ||
-    name.length < 1 ||
-    name.length > MAX_NAME_LENGTH ||
-    HEADER_NAME_INVALID_CHAR.test(name)
-  )
-    throw INVALID;
-  return name.toLowerCase() === CHATGPT_REQUEST_SCOPE_HEADER;
-}
-
-function denseCells(raw: object, max: number): PropertyDescriptor[] {
-  const length: unknown = Object.getOwnPropertyDescriptor(raw, 'length')?.value;
-  if (
-    typeof length !== 'number' ||
-    !Number.isInteger(length) ||
-    length < 0 ||
-    length > max ||
-    Reflect.ownKeys(raw).length !== length + 1
-  )
-    throw INVALID;
-  const cells: PropertyDescriptor[] = [];
-  for (let index = 0; index < length; index += 1) cells.push(enumerableData(raw, index));
-  return cells;
-}
-
-function recordMatches(raw: object): PropertyDescriptor[] {
-  const names = Reflect.ownKeys(raw);
-  if (names.length > MAX_PAIRS) throw INVALID;
-  const matches: PropertyDescriptor[] = [];
-  for (const name of names) {
-    const matchesName = matchesHeader(name);
-    const value = enumerableData(raw, name);
-    if (matchesName) matches.push(value);
-  }
-  return matches;
-}
-
-function tupleMatches(raw: object): PropertyDescriptor[] {
-  const matches: PropertyDescriptor[] = [];
-  for (const cell of denseCells(raw, MAX_PAIRS)) {
-    const tuple: unknown = cell.value;
-    if (!Array.isArray(tuple) || Object.getPrototypeOf(tuple) !== Array.prototype) throw INVALID;
-    const [name, value] = denseCells(tuple, 2);
-    if (!name || !value) throw INVALID;
-    if (matchesHeader(name.value)) matches.push(value);
-  }
-  return matches;
-}
-
-/** Project admission envelope, not a provider or general Fetch value specification. */
-function admittedValue(value: unknown): value is string {
-  return (
-    typeof value === 'string' &&
-    value.length >= 1 &&
-    value.length <= MAX_VALUE_LENGTH &&
-    !HEADER_VALUE_INVALID_CHAR.test(value)
-  );
-}
-
 function fullDigest(value: unknown): value is string {
   return typeof value === 'string' && value.length === 64 && !/[^a-f0-9]/.test(value);
 }
@@ -201,37 +116,9 @@ export async function observeChatGptRequestScope(
   init?: unknown,
   requestHeaders?: unknown
 ): Promise<ChatGptRequestScopeEvidence> {
-  let override: unknown;
-  try {
-    override = initHeaders(init);
-  } catch {
-    return stop('invalid-init');
-  }
-
-  const source: Source = override === undefined ? 'request' : 'init';
-  const raw = source === 'request' ? requestHeaders : override;
-  if (raw === undefined) return stop('carrier-unavailable');
-
-  let shape: CarrierShape | undefined;
-  try {
-    shape = carrierShape(raw);
-  } catch {
-    return stop('unsupported-carrier');
-  }
-  if (!shape) return stop('unsupported-carrier');
-
-  const carrier = CARRIERS[source][shape];
-  let matches: PropertyDescriptor[];
-  try {
-    matches = (shape === 'record' ? recordMatches : tupleMatches)(raw as object);
-  } catch {
-    return stop('invalid-carrier', carrier);
-  }
-  if (matches.length === 0) return stop('header-absent', carrier);
-  if (matches.length !== 1) return stop('duplicate-header', carrier);
-  const value: unknown = matches[0].value;
-  if (!admittedValue(value)) return stop('invalid-header-value', carrier);
-  return hashScope(carrier, value);
+  const result = projectOfflineRequestScope(OFFLINE_OPS, init, requestHeaders);
+  if (result.status === 'selected') return hashScope(result.carrier, result.value);
+  return { ...BASE, ...result };
 }
 
 function member<T extends string>(choices: readonly T[], value: unknown): value is T {
