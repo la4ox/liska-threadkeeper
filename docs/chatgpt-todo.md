@@ -1602,3 +1602,41 @@ interactive lifecycle to observe header **names** for one current grammar
 candidate without values or content. Only a later separately reviewed local
 fingerprint may bind an account slot. Catalog admission, baseline execution,
 update discovery and the scheduler remain gated until owner scope is proven.
+
+## 2026-12-02 session-owned response-header names implementation
+
+[ADR-093](adr/093-session-owned-chatgpt-list-response-header-names.md) now
+implements that next evidence slice as a separate action. It accepts only the
+current eight-name coarse GET grammar, attaches to the original fetch promise,
+requires exact response URL / nonredirect / HTTP 200 / bounded JSON
+classification, and retains only sorted bounded native header names. Raw
+request/response values, body, clone, account identity and provider content stay
+outside the receipt; scope remains unresolved and Liska dispatches zero provider
+requests.
+
+Keep ADR-089/090/092 semantics and storage identities unchanged. The new action
+has separate marker/session/cleanup authority; related grammar actions share one
+live flight and read-only foreign-lease admission, while each action reconciles
+only its own tab. A startup candidate suppresses unnecessary activation but
+cannot publish before terminal response evidence and confirmed cleanup.
+
+Post-review validation passes 31 related files / 745 tests; new-only coverage is
+95.04% statements and 91.19% branches. Build, TypeScript, service-worker runtime,
+platform lint, formatting and diff checks pass; independent review is clean.
+The exact popup integration suite passes 89/89 after adding its missing fixture
+controls/module mock, and the unchanged provider-owner lifecycle harness passes
+65/65 in isolation. The second full local coverage body had 13,446 passing tests
+and one known five-second harness timing failure, so exact-head CI remains the
+decisive global-coverage gate. A pre-final-correction full non-coverage run
+passed 408 files / 13,447 tests with only the expected skips; the
+post-correction related matrix is green.
+
+Do not install or run the action before clean current-head review and merge.
+After that, permit at most one installed names-only observation. Header names do
+not bind an owner. If no stable scope-name candidate appears, switch to a public
+source-provenance audit rather than retrying or reading values/body. Catalog,
+baseline, update discovery and scheduling remain later gates. Preserve two
+explicit residuals: an unbound `creating` lease has no safe manual tab-cleanup
+target and clears only with the extension session; attaching the response
+handler can alter `unhandledrejection` reporting even though callers receive the
+same promise and result/reason.

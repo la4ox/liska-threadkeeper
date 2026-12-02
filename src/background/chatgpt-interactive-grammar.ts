@@ -23,6 +23,7 @@ import {
   type ActiveGrammarRecord,
   type OwnedGrammarTab,
 } from './chatgpt-interactive-grammar-session';
+import { headerNamesLeaseClear } from './chatgpt-interactive-header-names-session';
 import {
   bounded,
   DEADLINE,
@@ -92,13 +93,11 @@ async function reconcile(
 
 let liveRunId: string | undefined;
 
-/** Called under the same shared flight as the passive action. Failure blocks the start. */
+/** Read-only admission under the shared flight. Only our own start/read may reconcile. */
 export async function interactiveGrammarLeaseClear(): Promise<boolean> {
   try {
-    const store = session();
-    const record = await store.read();
-    if (!record || record.phase === 'final') return true;
-    await reconcile(store, record);
+    const record = await session().read();
+    return !record || record.phase === 'final';
   } catch {
     // An invalid lease must not authorize another tab.
   }
@@ -326,6 +325,9 @@ export async function startInteractiveGrammar(
       return { state: 'error', code: 'source-required' };
     const runId = crypto.randomUUID();
     if (previous?.runId === runId) return SESSION_UNAVAILABLE;
+    if (!(await bounded(headerNamesLeaseClear(), run.remaining())))
+      return { state: 'error', code: 'operation-in-progress' };
+    if (run.remaining() <= 0) throw DEADLINE;
     const identity = {
       schema: INTERACTIVE_GRAMMAR_SCHEMA,
       kind: 'interactive-show-more',

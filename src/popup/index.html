@@ -329,6 +329,45 @@
             aria-live="polite"
             hidden
           ></div>
+          <button
+            id="startChatGptInteractiveHeaderNamesBtn"
+            class="tool-action"
+            type="button"
+            aria-describedby="chatGptInteractiveHeaderNamesHelp chatGptInteractiveHeaderNamesEvidence"
+            disabled
+          >
+            <span class="toggle-icon" aria-hidden="true">🔎</span>
+            <span class="toggle-label">
+              <span data-i18n="chatGptInteractiveHeaderNamesAction">
+                Inspect ChatGPT response header names
+              </span>
+              <span
+                id="chatGptInteractiveHeaderNamesHelp"
+                class="toggle-sublabel"
+                data-i18n="chatGptInteractiveHeaderNamesHelp"
+              >
+                Start from ChatGPT. When ready, Liska selects one temporary tab. If it opens and
+                Show more is available, you may click it once. A request can arrive first. The
+                receipt contains response header names only; scope remains unresolved.
+              </span>
+            </span>
+          </button>
+          <button
+            id="readChatGptInteractiveHeaderNamesBtn"
+            class="tool-action"
+            type="button"
+            data-i18n="chatGptInteractiveHeaderNamesRefresh"
+            disabled
+          >
+            Refresh header names receipt
+          </button>
+          <div
+            id="chatGptInteractiveHeaderNamesEvidence"
+            class="claude-list-evidence"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
           <a
             class="tool-action"
             href="../snapshot-analysis/snapshot-analysis.html"

@@ -1232,6 +1232,42 @@
     "message": "対話型の診断結果を利用できません：$REASON$。",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptInteractiveHeaderNamesAction": {
+    "message": "ChatGPT のレスポンスヘッダー名を確認"
+  },
+  "chatGptInteractiveHeaderNamesHelp": {
+    "message": "ChatGPT から開始してください。準備ができると、Liska が一時的な ChatGPT タブを 1 つ選択します。自分で切り替えないでください。そのタブが表示され、Show more があれば 1 回クリックできます。先にリクエストが発生することもあります。Liska はリクエストを送信せず、レスポンスヘッダーの値ではなく名前だけを保持します。対象範囲は未確定です。"
+  },
+  "chatGptInteractiveHeaderNamesRefresh": {
+    "message": "ヘッダー名の結果を更新"
+  },
+  "chatGptInteractiveHeaderNamesPreparing": {
+    "message": "一時タブを準備中です。Liska が切り替えるまでお待ちください。リクエストが先に発生した場合は、このポップアップを開き直して結果を確認できます。"
+  },
+  "chatGptInteractiveHeaderNamesReady": {
+    "message": "観測の準備ができました。Liska が一時タブを選択し、Show more が表示されていれば 1 回クリックできます。"
+  },
+  "chatGptInteractiveHeaderNamesFinishing": {
+    "message": "一時タブが閉じたことを確認中です。結果を更新して確認してください。"
+  },
+  "chatGptInteractiveHeaderNamesObserved": {
+    "message": "最初の候補のレスポンスヘッダー名のみです。Show more が原因だったかは確認できません。対象範囲は未確定です。"
+  },
+  "chatGptInteractiveHeaderNamesStopped": {
+    "message": "観測を停止しました: $REASON$（後処理: $CLEANUP$）。ヘッダー名は保持していません。",
+    "placeholders": { "reason": { "content": "$1" }, "cleanup": { "content": "$2" } }
+  },
+  "chatGptInteractiveHeaderNamesInterrupted": {
+    "message": "観測が中断されました（後処理: $CLEANUP$）。ヘッダー名は保持していません。",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveHeaderNamesUncertain": {
+    "message": "後処理を確認できません。結果は表示されず、新しい観測は開始できません。Liska がすでに一時タブを選択していた場合のみ、その正確なタブを閉じて結果を更新してください。Liska がタブを記録する前に中断された実行は、拡張機能セッションが終了するまで解除できません。"
+  },
+  "chatGptInteractiveHeaderNamesError": {
+    "message": "ヘッダー名の結果を取得できません: $REASON$。",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "会話内容を書き出さず、選択中の Claude チャットでアクティブ／アーカイブ済みリストの限定メタデータを確認します"
   },

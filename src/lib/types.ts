@@ -728,6 +728,11 @@ type ExtensionActionMessage =
       target: import('./chatgpt-request-grammar-contract').ChatGptRequestGrammarTarget;
     }
   | { action: 'readChatGptInteractiveGrammar' }
+  | {
+      action: 'startChatGptInteractiveHeaderNames';
+      target: import('./chatgpt-request-grammar-contract').ChatGptRequestGrammarTarget;
+    }
+  | { action: 'readChatGptInteractiveHeaderNames' }
   | import('./account-slot-contract').SlotRequest
   | {
       action: 'collectClaudeAccountCatalog';
