@@ -7550,3 +7550,38 @@ implementation alone. After clean exact-head review/merge, at most one installed
 names-only observation may run. If it yields no usable scope-name candidate,
 the next step is a public source-provenance audit, not retry or
 value/body/transport broadening.
+
+PR #165's exact reviewed head `a3b0e49` passed CI in 10m04s, Code Review and
+Security Review without findings and merged into `main` as `ce6e241`. A fresh
+fetch proved the reviewed head is an ancestor of that merge; the review-thread
+set was empty and merge state was clean. This accepts the names-only lifecycle
+and evidence boundary, not scope identity or a usable scope-name candidate.
+
+## ChatGPT response-header names installed outcome — 2026-12-02
+
+An exact production build from merged `main` `ce6e241` was installed with 67
+files / 6,324,086 bytes and aggregate SHA-256
+`2ead7ee83912ff3eaf24cccf224c00be0ae28555d3be8d9f5fcd30092f639cf9`.
+The immediately previous installed aggregate
+`c89ebabc9b1fd483371fd5bba43d1613336045fd92e13813dfbc9a6adb6efef6`
+remains as rollback
+`liska-rollback-manual-20261202T082733009Z-ae560186570f4301a014d62871800402`.
+Google Drive's existing `.tmp.driveupload` hardlinks were preserved byte-for-byte:
+the old directory was moved intact and the clean verified stage was promoted;
+no Drive cache entry or extension file was deleted.
+
+Only Liska was reloaded. One trusted click from the authenticated ChatGPT root
+started the new action. The popup closed as expected and, when reopened, retained
+the fixed terminal receipt: `hook-unavailable`, `cleanup=closed`, no header names
+retained and scope unresolved. The temporary marker tab was absent afterwards;
+no unrelated tab or user draft remained changed. The run was not retried.
+
+This result proves the installed action's session persistence, fixed failure
+projection and owned cleanup. It does not prove that response headers or
+scope-bearing names are absent, nor whether the hook failed before arming or was
+replaced later. Per ADR-093, do not add values, body reads, another transport or
+a second live run. The next separate slice is a public-source provenance audit:
+trace the current list helper's selected-scope inputs and global-fetch ownership
+or early capture, then decide whether any new observation is justified. Account
+scope, catalog admission, baseline execution, update discovery and scheduling
+remain gated.

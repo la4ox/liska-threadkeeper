@@ -2534,6 +2534,37 @@ known five-second harness timeout. A pre-final-correction full non-coverage run
 passed 408 files / 13,447 tests; exact-head CI remains the final full-suite and
 global-coverage gate. No installed observation has run.
 
+### E85 — The installed response-name action stops safely without names
+
+PR #165's reviewed head `a3b0e49` passed CI, Code Review and Security Review
+without findings and merged as `ce6e241`; ancestry and zero review threads were
+verified. The exact 67-file installed build matched aggregate SHA-256
+`2ead7ee83912ff3eaf24cccf224c00be0ae28555d3be8d9f5fcd30092f639cf9`.
+
+One trusted run retained `hook-unavailable`, `cleanup=closed`, no header names
+and unresolved scope across popup close/reopen. The marker tab was absent and the
+run was not retried. This proves durable terminal evidence and owned cleanup,
+not header absence or the stage at which the hook became unavailable.
+
+### D49 — Stop live retries and return to public source provenance
+
+Preserve E85 as the only installed ADR-093 observation. Do not add header
+values, body reads, another transport or another live run. Trace public source
+for both selected-scope inputs to the current list helper and global-fetch
+capture/replacement timing before proposing any new observation.
+
+Evidence: E75, E82, E85
+
+### T43 — Audit ChatGPT scope and hook provenance
+
+Using only current public startup modules, identify which account/workspace
+selection facts constrain the ordinary list request and whether the list stack
+captures `fetch` before Liska's marker-born wrapper or later replaces the global
+property.
+
+Trigger: exact public module evidence establishes a bounded same-invocation
+scope hypothesis or a specific hook-ownership conflict.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2719,6 +2750,9 @@ global-coverage gate. No installed observation has run.
 - [decision] D48: accept request grammar while keeping response names, raw values and owner scope as separate evidence boundaries
 - [tail] T42: establish one bounded response-name receipt and only then design local owner fingerprinting
 - [evidence] E84: ADR-093 implements a separate names-only response action with strict session ownership and cleanup; exact-head review and one installed observation remain #code
+- [evidence] E85: the one installed ADR-093 run stopped hook-unavailable with confirmed cleanup, no retained names and unresolved scope #local-only
+- [decision] D49: do not retry or broaden the live observer; return to public source provenance for scope inputs and fetch ownership
+- [tail] T43: trace selected-scope provenance and the exact global-fetch capture/replacement seam before any new observer
 
 ## Relations
 
@@ -2826,3 +2860,6 @@ global-coverage gate. No installed observation has run.
 - S94 — local receipt `LISKA-CHATGPT-RESPONSE-NAMES-TIMEOUT-20261202`; visibility: local-only; terminal timeout, unresolved scope and confirmed temporary-tab absence only
 - S95 — [ADR-093: Observe ChatGPT list response-header names in a session-owned run](../adr/093-session-owned-chatgpt-list-response-header-names.md)
 - S96 — local receipt `LISKA-CHATGPT-INTERACTIVE-HEADER-NAMES-IMPLEMENTATION-20261202`; visibility: local-only; safe test/build counts, strict lifecycle decisions and unresolved-scope limits only
+- S97 — [PR #165](https://github.com/la4ox/liska-threadkeeper/pull/165), exact reviewed head `a3b0e49`, merged main `ce6e241`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S98 — local receipt `LISKA-CHATGPT-HEADER-NAMES-INSTALL-20261202`; visibility: local-only; installed/rollback inventory aggregates and preserved Drive-upload-link fact only
+- S99 — local receipt `LISKA-CHATGPT-HEADER-NAMES-CANARY-20261202`; visibility: local-only; fixed hook-unavailable terminal, unresolved scope and confirmed cleanup only
