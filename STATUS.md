@@ -7442,3 +7442,51 @@ threshold changed. New direct contract/session/route/deadline/recovery tests
 raise targeted coverage of the five interactive modules to 98.25% statements
 (282/287). A new exact-head CI, Code Review and Security Review cycle remains
 required.
+
+PR #163's replacement exact head `0c3fb4f` passed CI in 7m15s, Code Review and
+Security Review without findings. It merged into `main` as `373210b`; a fresh
+fetch proved the reviewed head is an ancestor of that merge, and the PR has zero
+review threads. This accepts the interactive lifecycle and its bounded receipt
+contract, not ChatGPT account scope, catalog completeness or update traversal.
+
+## ChatGPT interactive request-grammar installed acceptance — 2026-12-02
+
+A production build from merged `main` `373210b` was installed into the already
+configured Comet Liska path. Source and target matched 67 files / 6,288,193
+bytes with aggregate SHA-256
+`5d5fcfb1c8d1ae5e31f7d9c963cba88725af60cf9798008f72cd237cf7e3f5a9`.
+The previous 67-file / 6,269,045-byte aggregate
+`a0850decb7d49949b327be1f36e33c8c1fa99855b56d97e49f46d8a60fb5cc0d`
+remains as rollback
+`liska-rollback-manual-20261202T112851606Z-660b23180ba74e9b818b067d9b51a378`.
+Only Liska was reloaded.
+
+One trusted interactive run from the authenticated ChatGPT root proved marker
+birth, reached the pinned MAIN reader, armed the observer and retained the first
+eligible page fetch as `fetch · ordinary-candidate · GET`. The receipt contained
+only the allowlisted query vocabulary and coarse classes:
+`exclude_conversation_origin=other`, `expand=boolean-token`,
+`hide_snorlax=boolean-token`, `is_archived=boolean-token`,
+`is_starred=boolean-token`, `limit=unsigned-decimal`,
+`offset=unsigned-decimal`, and `order=other`. Unknown-name, duplicate-known-name
+and ambiguous-raw-encoding flags were all false. Cleanup was `closed`, and the
+owned temporary tab was absent afterwards.
+
+The candidate arrived before any manual `Show more` activation. Therefore this
+proves a current installed first-candidate grammar and durable popup-independent
+receipt, but not that `Show more` caused the request, what any raw value was, or
+whether the candidate represents a complete/current-account list. No request or
+response content, header value, URL, chat title or identifier was retained.
+
+The separate names-only response-header action was then run once on the same
+installed build. It ended `timed-out` with `No candidate schema recorded`,
+admitted no scope, closed its temporary tab and was not retried. This negative
+result remains separate from the successful request-grammar receipt; it does not
+prove that scope-bearing headers are absent.
+
+Next, use the accepted interactive ownership/lifecycle boundary to observe only
+the response-header **names** associated with one current grammar candidate. If
+that reveals a stable scope-key pair, a later separately reviewed step may
+derive a local non-reversible account fingerprint without retaining raw values.
+Until then account scope, owner-bound ChatGPT catalog admission, resumable
+baseline execution, update discovery and the scheduler remain gated.

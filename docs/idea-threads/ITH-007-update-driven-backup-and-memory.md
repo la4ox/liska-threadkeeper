@@ -2469,6 +2469,55 @@ relying on background/popup side effects; the focused matrix is 348/348 and the
 five new modules are 282/287 targeted statements. A new exact-head cycle is
 required.
 
+### E81 — PR #163 accepts the interactive lifecycle on its replacement head
+
+Exact head `0c3fb4f` passed CI, Code Review and Security Review without
+findings, then merged into `main` as `373210b`. A fresh fetch proved
+reviewed-head ancestry and the review-thread set was empty. The merge accepts
+the session-owned lifecycle and bounded receipt contract, not account scope or
+catalog authority.
+
+### E82 — The installed interactive canary retains one current candidate grammar
+
+The merged production build matched its installed target at 67 files / 6,288,193
+bytes with aggregate SHA-256
+`5d5fcfb1c8d1ae5e31f7d9c963cba88725af60cf9798008f72cd237cf7e3f5a9`.
+One trusted run proved marker birth, pinned MAIN, observer readiness and owned
+cleanup, then retained one `fetch · ordinary-candidate · GET` using only eight
+allowlisted query names and coarse value classes. Unknown-name,
+duplicate-known-name and ambiguous-encoding flags were false.
+
+The candidate arrived before a manual `Show more` activation. It therefore
+proves one current first-candidate grammar and durable popup-independent
+evidence, not click causality, raw values, current-account completeness or
+scope.
+
+### E83 — The separate response-header names gate still times out
+
+One separately triggered names-only response-header run on the same installed
+build ended `timed-out` with no candidate schema, admitted no scope and cleaned
+its temporary tab. It was not retried. This is evidence only about that bounded
+window; it does not prove that candidate or scope-bearing headers are absent.
+
+### D48 — Keep request grammar accepted and owner scope separate
+
+Accept E81 and E82 as the current request-family/lifecycle boundary. Do not
+reinterpret E83 as scope evidence and do not persist or expose raw header
+values. Reuse the accepted interactive ownership boundary for one separately
+reviewed response-header-name observation; only later may a local
+non-reversible fingerprint bind an account slot.
+
+Evidence: E81, E82, E83
+
+### T42 — Establish ChatGPT owner binding before catalog admission
+
+Observe response-header names for one current candidate without reading values
+or content. If a stable scope-key pair is evidenced, design a separate local
+fingerprint step with explicit collision, rotation and account-switch behavior.
+
+Trigger: an installed response-name receipt identifies a bounded candidate
+scope pair without raw values or provider content.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2645,9 +2694,14 @@ required.
 - [evidence] E77: public source maps conditional ordinary Show more pagination to the existing list helper but gives no universal request cap
 - [evidence] E78: activating the passive temporary tab closes its popup channel and violates its inactive-tab invariant, so no manual-trigger receipt survived #local-only
 - [decision] D47: keep passive behavior unchanged and add one session-owned interactive action with activation only after verified readiness
-- [tail] T41: review and synthetically accept the interactive lifecycle before one separate installed manual canary
+- [tail] T41: fulfilled by the reviewed replacement head and one installed interactive canary
 - [evidence] E79: strict interactive session ownership is implemented; review repaired create-reject liveness, minimized the pre-activation document race and made same-root replacement cleanup fail closed #code
 - [evidence] E80: PR #163's first head passed both reviews but CI exposed a 94.95% statement gate; direct safety tests now cover the previously indirect lifecycle branches #code
+- [evidence] E81: PR #163's replacement head passed all current-head gates and merged with reviewed-head ancestry #code
+- [evidence] E82: the installed interactive canary retained one bounded current candidate grammar with confirmed owned cleanup but no click-causality or scope claim #local-only
+- [evidence] E83: the separate response-header names run timed out, admitted no scope and cleaned its tab; header absence is not established #local-only
+- [decision] D48: accept request grammar while keeping response names, raw values and owner scope as separate evidence boundaries
+- [tail] T42: establish one bounded response-name receipt and only then design local owner fingerprinting
 
 ## Relations
 
@@ -2750,3 +2804,6 @@ required.
 - S89 — local receipt `LISKA-CHATGPT-PASSIVE-MANUAL-TRIGGER-MISMATCH-20261202`; visibility: local-only; explicit action, popup-loss boundary and confirmed temporary-tab absence only
 - S90 — local receipt `LISKA-CHATGPT-INTERACTIVE-GRAMMAR-IMPLEMENTATION-20261202`; visibility: local-only; safe test/build counts, lifecycle decisions and review repairs only
 - S91 — [PR #163](https://github.com/la4ox/liska-threadkeeper/pull/163), first reviewed head `083fb09`; Code/Security Review clean, first CI test body complete but statement gate `94.95% < 95%`
+- S92 — [PR #163](https://github.com/la4ox/liska-threadkeeper/pull/163), replacement reviewed head `0c3fb4f`, merged main `373210b`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S93 — local receipt `LISKA-CHATGPT-INTERACTIVE-GRAMMAR-INSTALLED-20261202`; visibility: local-only; installed inventory aggregate, first-candidate name/class projection, lifecycle milestones and confirmed cleanup only
+- S94 — local receipt `LISKA-CHATGPT-RESPONSE-NAMES-TIMEOUT-20261202`; visibility: local-only; terminal timeout, unresolved scope and confirmed temporary-tab absence only
