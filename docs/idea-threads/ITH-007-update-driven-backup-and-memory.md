@@ -2773,6 +2773,33 @@ preserved/touched target is never silently dispatched again.
 Trigger: the reviewed preview passes one explicit installed run with zero
 provider requests, exports and storage mutation.
 
+### E97 — One installed preview accepts the slot-bound read-only boundary
+
+PR #172 merged with clean exact-head gates and ancestry. A hash-matched build
+reloaded in Comet without losing the prior rollback or Drive-linked files. The
+selected archive's 72-file / 12-manifest aggregates matched the filesystem, and
+one explicit slot/attestation/Preview gesture returned 12 targets, 12 manual
+holds and zero unresolved, outside, invalid or duplicate identities. No
+provider request, export, reservation, retry or preview persistence followed.
+
+The 12 holds remain preservation evidence only: unknown completeness, absent
+canonical artifacts and not-attempted assets are not promoted to completion.
+This fulfills T48's preview-acceptance trigger, not its later durable-operation
+milestone.
+
+### D55 — Accept the preview and move to one durable vertical Claude operation
+
+The private account-target seed and aggregate page view are now accepted as the
+input boundary. The next owner must be a new slot/scope/collection-bound format,
+not a widened snapshot owner/2. Its first accepted effect is exactly one future
+unresolved/updated target, or one hold explicitly lifted under a separate repair
+decision; default holds stay non-dispatchable. The operation needs durable
+reservation, pre-write intent, ordinary Claude raw-first export, factual
+destination receipts, paused reopen and zero silent redispatch of any other hold
+or touched target.
+
+Evidence: E95, E96, E97
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2982,6 +3009,8 @@ provider requests, exports and storage mutation.
 - [decision] D54: add a slot-bound read-only historical-hold preview before any new durable execution owner
 - [evidence] E96: the production preview derives one private slot/scope/collection seed and exposes only aggregate 9-hold/3-unresolved-style evidence; installed acceptance remains open #code
 - [tail] T48: accept the preview, then prove one intent-bound durable Claude operation with no silent redispatch
+- [evidence] E97: one installed explicit preview returned 12 manual holds and zero unresolved/outside/invalid/duplicate identities without provider or export authority #live
+- [decision] D55: accept the preview boundary and require a new slot-bound owner for one intent-bound durable Claude operation
 
 ## Relations
 
@@ -3109,3 +3138,5 @@ provider requests, exports and storage mutation.
 - S114 — [PR #171](https://github.com/la4ox/liska-threadkeeper/pull/171), exact reviewed head `a3ed125`, merged main `f125f51`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S115 — [ADR-098: Slot-bound Claude baseline preview](../adr/098-claude-slot-bound-manual-preview.md)
 - S116 — local receipt `LISKA-CLAUDE-SLOT-PREVIEW-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only
+- S117 — [PR #172](https://github.com/la4ox/liska-threadkeeper/pull/172), exact reviewed head `4ca5983`, merged main `dca0fbe`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S118 — local receipt `LISKA-CLAUDE-SLOT-PREVIEW-INSTALLED-20261202`; visibility: local-only; safe file/manifest counts, preview aggregates, install hash and zero provider/export authority only

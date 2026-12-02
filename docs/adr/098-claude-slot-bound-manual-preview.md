@@ -1,6 +1,6 @@
 # ADR-098: Slot-bound Claude baseline preview
 
-Status: implemented locally; exact-head gates and installed trusted-click preview acceptance pending.
+Status: accepted after exact-head review and one installed trusted-click preview on 2026-12-02.
 
 ## Decision
 
@@ -26,3 +26,11 @@ Only `liska-claude-slot-preview/1` leaves the worker on preview: fixed status/co
 ## Consequences
 
 Old account-catalog-owner/1, snapshot plan/1, provider owner/2, DB schemas and stored bytes are untouched. This adds no provider execution, automatic retry, journal operations, coordinator, scheduler, data migration or persisted progress. Reopen and rebuild to reproduce a preview with a fresh explicit selection and attestation. A false user attestation cannot be detected from capture/1 manifests: they record no account binding. A durable execution protocol would require separate design and review; it must not silently turn these dispositions into dispatch or historical completion.
+
+## Installed acceptance
+
+PR #172 exact head `4ca5983` passed CI, Code Review and Security Review without findings and merged as `dca0fbe`; reviewed-head ancestry was verified. The hash-matched 70-file build was installed through a preserved rollback, retaining all 11 observed Drive upload hardlinks, and the unpacked extension reloaded successfully.
+
+The user selected the existing Claude archive root. Its page selection aggregates exactly matched an independent filesystem read: 72 files / 10,249,438 bytes and 12 manifests / 29,299 bytes. Building the manifest-only catalog returned 12 valid unique entries and 39 unassociated files without changing selected files. One explicit slot selection, checked attestation and trusted Preview click returned: 12 targets, 12 manual holds, 0 unresolved, 0 outside, 0 skipped, 0 duplicates and 12 valid manifest occurrences.
+
+This receipt accepts only installed page/route/native-IndexedDB liveness and the aggregate privacy boundary. It does not upgrade any hold to completion, verify canonical or asset bytes, prove the manual account association, authorize a reservation or establish update freshness. No provider request, export dispatch or preview persistence followed.

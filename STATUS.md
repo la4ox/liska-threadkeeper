@@ -7845,3 +7845,30 @@ evidence wording to `user-attested-manifest-identities`. Exact-head CI remains
 the full-suite proof for the final source. Repository reviews and one installed
 trusted-click/native-IDB preview remain pending; no browser/provider request or
 export was run.
+
+PR #172's exact reviewed head `4ca5983` passed CI, Code Review and Security
+Review without findings and merged into `main` as `dca0fbe`. Review threads
+were empty, merge state was clean and a fresh fetch proved the reviewed head is
+an ancestor of the merge.
+
+The reviewed 70-file build was installed with tree SHA-256
+`69722d209f25cce7a95adec007047997afdcadfb0bc1d91ae0a5dd90e721bd77`.
+The previous installed tree remains recoverable in a separate local rollback;
+all 11 observed Drive upload hardlinks survived the move. Comet reloaded the
+unpacked extension and opened the new Snapshot Catalog preview page.
+
+One explicit installed canary used the existing Claude archive selection. The
+page's 72 files / 10,249,438 bytes and 12 manifests / 29,299 bytes matched an
+independent filesystem aggregate exactly. Catalog construction returned 12
+valid unique manifest entries and 39 unassociated files. After explicit slot
+selection and user attestation, one trusted Preview click returned 12 observed
+targets, 12 manual holds, 0 unresolved, 0 outside, 0 invalid/unsupported, 0
+duplicates and 12 valid manifest occurrences.
+
+The result is preserve-only evidence. Some accepted manifests still declare
+unknown completeness, absent canonical artifacts or assets not attempted, so
+12 holds do not mean 12 completed backups. The canary performed no provider
+request, export dispatch, reservation, retry or preview persistence. This
+accepts the installed read-only slot-bound preview boundary and opens the next
+separate gate: one durable slot-bound owner plus an intent-bound ordinary Claude
+producer receipt for exactly one manually authorized target.
