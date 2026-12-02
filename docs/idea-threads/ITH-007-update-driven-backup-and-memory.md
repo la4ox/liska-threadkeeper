@@ -2651,6 +2651,46 @@ Trigger: an architecture decision proves a bounded same-attempt request-scope
 relation that is sufficient for local partitioning without claiming response
 ownership.
 
+### E90 — PR #169 accepts the installed v2 response-name boundary
+
+Exact reviewed head `b8fb396` passed CI, Code Review and Security Review without
+findings and merged into `main` as `f53c6f6`. Reviewed-head ancestry and zero
+review threads were verified. The merge closes response-name observation with
+scope unresolved.
+
+### D52 — Use a request-scope pseudonym, not an account identity claim
+
+Adopt an intentionally linkable full SHA-256 pseudonym of one exact effective
+`ChatGPT-Account-ID` value for local partitioning only. Call the guarantee
+request-scope consistency. It does not establish principal, account/workspace
+identity, native-wire bytes, response ownership or completeness.
+
+Evidence: E86, E89, E90
+
+### E91 — The offline request-scope contract is implemented
+
+ADR-096 and one pure module define strict effective-header replacement, bounded
+raw record/tuple carriers, exact value envelope, canonical domain-separated
+preimage and exact-key evidence. Normalized Headers/Request objects, duplicates,
+accessors and ambiguous carriers fail closed. No live/background/storage path is
+wired.
+
+The exact contract suite passes 55/55; together with fail-closed shared SHA
+validation, 61/61 pass with 100% statements, branches, functions and lines.
+Valid Web Crypto behavior is unchanged while malformed/non-32-byte digest output
+is rejected before conversion. TypeScript, lint/build/format and diff checks
+pass.
+
+### T46 — Prove one live same-invocation request-scope receipt
+
+After exact-head review, observe at most one first candidate. Transiently admit
+the effective request header, derive the pseudonym, bind it to the same original
+promise/response gates and retain only fixed evidence. Do not collect a catalog,
+retry automatically or expose raw/digest values in UI/logs.
+
+Trigger: the reviewed live adapter preserves first-candidate/retry semantics,
+strict carrier provenance and the weaker request-scope guarantee.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2847,6 +2887,10 @@ ownership.
 - [evidence] E89: the one installed v2 run retained 14 response names with confirmed cleanup, proving wrapper-chain reachability but no scope #local-only
 - [decision] D51: close response-name observation without values or retry and move to a request-side partition contract
 - [tail] T45: decide whether a request-account pseudonym can partition local archives without claiming response ownership
+- [evidence] E90: PR #169 cleanly merged the installed v2 response-name boundary with scope unresolved #code
+- [decision] D52: use a deliberately linkable request-scope pseudonym for local partitioning without claiming account identity or response owner
+- [evidence] E91: the offline strict carrier/value/hash contract passes 55/55 at 100% coverage and remains unwired #code
+- [tail] T46: accept one evidence-only same-invocation request-scope receipt before any catalog integration
 
 ## Relations
 
@@ -2965,3 +3009,6 @@ ownership.
 - S105 — [PR #168](https://github.com/la4ox/liska-threadkeeper/pull/168), exact reviewed head `717bfd6`, merged main `7ee932d`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S106 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-INSTALL-20261202`; visibility: local-only; installed/rollback inventory aggregates and preserved Drive-upload-link fact only
 - S107 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-CANARY-20261202`; visibility: local-only; sorted response-name set, unresolved scope and confirmed cleanup only
+- S108 — [PR #169](https://github.com/la4ox/liska-threadkeeper/pull/169), exact reviewed head `b8fb396`, merged main `f53c6f6`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S109 — [ADR-096: Define an offline ChatGPT request-scope pseudonym contract](../adr/096-chatgpt-request-scope-pseudonym-contract.md)
+- S110 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-CONTRACT-20261202`; visibility: local-only; safe contract/test counts and zero live authority only

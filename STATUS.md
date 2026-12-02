@@ -7708,3 +7708,54 @@ being misrepresented as provider-certified response ownership. Public source
 already shows transport-level account attachment/retry semantics, but the live
 request header name/value has not been observed under a new contract. Catalog,
 baseline, update discovery and scheduling remain gated.
+
+PR #169's exact reviewed head `b8fb396` passed CI in 12m48s, Code Review and
+Security Review without findings and merged into `main` as `f53c6f6`. A fresh
+fetch proved the reviewed head is an ancestor of that merge; review threads were
+empty and merge state was clean. This accepts the installed v2 names/cleanup
+boundary, not account identity or request-scope partitioning.
+
+## ChatGPT request-scope offline pseudonym contract — 2026-12-02
+
+[ADR-096](docs/adr/096-chatgpt-request-scope-pseudonym-contract.md) defines an
+offline, unwired `liska-chatgpt-request-scope/1` contract for one effective
+`ChatGPT-Account-ID` request-header value. The honest guarantee is a stable local
+partition for equal observed request-scope values. It is not account/workspace
+identity, principal authentication, provider-certified response ownership,
+native-wire proof or list completeness.
+
+The contract models Fetch replacement semantics without constructing a Request:
+a defined own `init.headers` replaces request fallback; omitted/`undefined`
+may use an explicitly supplied raw fallback. Only a bounded plain own-data
+record or exact dense tuple-array is supported. Native `Headers`,
+`Request.headers`, iterables, accessors, exotic prototypes, sparse/extra fields,
+duplicates and ambiguous carriers fail closed. Limits are 32 pairs and 128
+UTF-16 code units per name.
+
+The selected exact value must be 1..256 visible ASCII code units, excluding
+comma, controls and spaces; it is never trimmed, lowercased, parsed as UUID or
+defaulted. The full SHA-256 covers canonical UTF-8 JSON
+`["liska-chatgpt-request-scope/1","https://chatgpt.com","chatgpt-account-id",value]`
+and produces `liska-chatgpt-request-scope/1:sha256:<64 lowercase hex>`. This is
+an intentionally cross-run/cross-install linkable pseudonym, not anonymization;
+it may be guessable from candidate values. A changed value/version creates a new
+partition without merge or rebind.
+
+The strict result exposes only schema, fixed header/relation claims, safe carrier
+enum, observed/stopped status, versioned scope key or fixed code, and unresolved
+principal/response owner. It contains no raw value, preimage, run or slot. The
+pure validator confirms shape, not provenance. Future retries/pages must compare
+both transient exact raw values and independently derived keys; digest equality
+alone is insufficient.
+
+The new module is otherwise unwired. The only shared production hardening makes
+the existing SHA-256 helper reject anything other than an actual 32-byte
+ArrayBuffer before conversion; valid Web Crypto output is unchanged. The
+contract suite passes 55/55, and the contract plus shared-hash suites pass 61/61
+with 100% statements, branches, functions and lines. TypeScript, targeted/full
+lint, production build, Prettier and diff checks pass. No background, popup,
+manifest, storage, catalog, provider or scheduler path changed, and no live
+action occurred. The next separate gate is one reviewed evidence-only
+same-invocation observer to learn whether the real first candidate uses a
+supported carrier/value; prior diagnostic receipts cannot authorize later
+catalog data.
