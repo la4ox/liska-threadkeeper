@@ -7426,7 +7426,7 @@ chat identifiers. Independent review found and closed definitive create-reject
 blocking, an avoidable pre-activation document-check gap, and same-root document
 replacement/pending-navigation cleanup that was too trusting of tab ID alone.
 
-The focused 12-file matrix passes 300/300. Production build, TypeScript,
+The focused 16-file matrix passes 348/348. Production build, TypeScript,
 platform lint, Prettier and diff checks pass; repository lint has zero errors
 and 54 pre-existing warnings. The full suite reached 398 passing files / 13,246
 passing tests and stopped only on the baseline-owner harness's exact LF pin for
@@ -7435,3 +7435,10 @@ pin made the exact harness pass 18/18. Exact-head CI remains required. Worker
 restart is represented by seeded session phases rather than a physically killed
 worker, and cross-worker pending-write ordering remains an explicit validation
 residual. No authenticated canary was run after implementation.
+
+PR #163's first exact-head CI run completed the tests but failed only the global
+statement gate at `94.95%` versus `95%`. Neither production logic nor the
+threshold changed. New direct contract/session/route/deadline/recovery tests
+raise targeted coverage of the five interactive modules to 98.25% statements
+(282/287). A new exact-head CI, Code Review and Security Review cycle remains
+required.

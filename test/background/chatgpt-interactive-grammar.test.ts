@@ -229,6 +229,91 @@ describe('interactive grammar lifecycle', () => {
     expect(h.tabs.create).not.toHaveBeenCalled();
   });
 
+  it('creates nothing when scripting permission is unavailable', async () => {
+    const h = harness();
+    expect(await startInteractiveGrammar(source, async () => false)).toEqual({
+      state: 'error',
+      code: 'permission-unavailable',
+    });
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.tabs.create).not.toHaveBeenCalled();
+  });
+
+  it('stops before permission when the worker budget is already exhausted', async () => {
+    const h = harness();
+    const now = vi.spyOn(Date, 'now').mockReturnValueOnce(1_000).mockReturnValue(26_001);
+    expect(await startInteractiveGrammar(source, permit)).toEqual({
+      state: 'error',
+      code: 'worker-timeout',
+    });
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.tabs.create).not.toHaveBeenCalled();
+    now.mockRestore();
+  });
+
+  it('creates nothing when the initial source is no longer selected', async () => {
+    const h = harness();
+    h.state.sourceUrl = 'https://example.invalid/';
+    expect(await startInteractiveGrammar(source, permit)).toEqual({
+      state: 'error',
+      code: 'source-required',
+    });
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.tabs.create).not.toHaveBeenCalled();
+  });
+
+  it('stops before reservation when permission resolution consumes the worker budget', async () => {
+    const h = harness();
+    expect(
+      await startInteractiveGrammar(source, async () => {
+        vi.setSystemTime(26_001);
+        return true;
+      })
+    ).toEqual({ state: 'error', code: 'worker-timeout' });
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.tabs.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects a generated run id that collides with the previous final record', async () => {
+    const h = harness();
+    h.state.saved = {
+      ...identity,
+      phase: 'final',
+      finishedAt: 2_000,
+      outcome: stopChatGptRequestGrammar('worker-timeout'),
+    };
+    expect(await startInteractiveGrammar(source, permit)).toEqual({
+      state: 'error',
+      code: 'session-unavailable',
+    });
+    expect(h.tabs.create).not.toHaveBeenCalled();
+  });
+
+  it('finalizes a failed post-reservation source recheck without creating a tab', async () => {
+    const h = harness();
+    const query = h.tabs.query.getMockImplementation()!;
+    let reads = 0;
+    h.tabs.query.mockImplementation(async input => {
+      reads += 1;
+      if (reads === 2) throw new Error('PRIVATE_SOURCE_RECHECK_FAILED');
+      return query(input);
+    });
+    expect(await startInteractiveGrammar(source, permit)).toEqual({
+      state: 'running',
+      runId,
+      phase: 'preparing',
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(await readInteractiveGrammar()).toMatchObject({
+      state: 'final',
+      record: {
+        outcome: { status: 'stopped', code: 'tab-unavailable', cleanup: 'not-created' },
+      },
+    });
+    expect(h.tabs.create).not.toHaveBeenCalled();
+    expect(JSON.stringify(h.state.saved)).not.toContain('PRIVATE_SOURCE_RECHECK_FAILED');
+  });
+
   it.each(['synchronous throw', 'immediate rejection', 'after worker deadline'] as const)(
     'finalizes a definitively rejected create %s without an uncertain ownership gap',
     async timing => {
@@ -439,6 +524,65 @@ describe('interactive grammar lifecycle', () => {
     });
   });
 
+  it('does not activate when the worker budget expires after the final tab check', async () => {
+    const h = harness(ready);
+    const get = h.tabs.get.getMockImplementation()!;
+    let reads = 0;
+    h.tabs.get.mockImplementation(async () => {
+      const tab = await get();
+      reads += 1;
+      if (reads === 2) vi.setSystemTime(26_001);
+      return tab;
+    });
+    await startInteractiveGrammar(source, permit);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(h.tabs.update).not.toHaveBeenCalled();
+    expect(await readInteractiveGrammar()).toMatchObject({
+      state: 'final',
+      record: {
+        outcome: { status: 'stopped', code: 'worker-timeout', cleanup: 'closed' },
+      },
+    });
+  });
+
+  it('does not activate when persisting readiness consumes the remaining budget', async () => {
+    const h = harness(ready);
+    const set = h.storage.set.getMockImplementation()!;
+    h.storage.set.mockImplementation(async items => {
+      await set(items);
+      if ((items[KEY] as { phase: string }).phase === 'ready') vi.setSystemTime(26_001);
+    });
+    await startInteractiveGrammar(source, permit);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(h.tabs.update).not.toHaveBeenCalled();
+    expect(await readInteractiveGrammar()).toMatchObject({
+      state: 'final',
+      record: {
+        outcome: { status: 'stopped', code: 'worker-timeout', cleanup: 'closed' },
+      },
+    });
+  });
+
+  it('does not activate when the final pinned read consumes the remaining budget', async () => {
+    const h = harness(ready, ready);
+    const execute = h.scripting.executeScript.getMockImplementation()!;
+    let mainReads = 0;
+    h.scripting.executeScript.mockImplementation(async injection => {
+      const result = await execute(injection);
+      if (injection.world === 'MAIN' && ++mainReads === 2) vi.setSystemTime(26_001);
+      return result;
+    });
+    await startInteractiveGrammar(source, permit);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(h.tabs.update).not.toHaveBeenCalled();
+    expect(await readInteractiveGrammar()).toMatchObject({
+      state: 'final',
+      record: {
+        outcome: { status: 'stopped', code: 'worker-timeout', cleanup: 'closed' },
+      },
+    });
+  });
+
   it('does not close a repurposed tab, but confirms subsequent user closure without claiming a candidate', async () => {
     const h = harness();
     await startInteractiveGrammar(source, permit);
@@ -594,6 +738,72 @@ describe('interactive grammar restart and shared flight', () => {
     expect(h.tabs.query).not.toHaveBeenCalled();
     expect(h.tabs.create).not.toHaveBeenCalled();
     expect(h.tabs.remove).not.toHaveBeenCalled();
+  });
+
+  it('keeps a blocked lease uncertain when tab absence cannot be queried', async () => {
+    const h = harness();
+    h.state.saved = { ...identity, phase: 'blocked', owner };
+    h.tabs.query.mockRejectedValueOnce(new Error('PRIVATE_QUERY_FAILURE'));
+    expect(await readInteractiveGrammar()).toEqual({
+      state: 'interrupted',
+      runId,
+      cleanup: 'uncertain',
+    });
+    expect(h.tabs.remove).not.toHaveBeenCalled();
+    expect(h.tabs.create).not.toHaveBeenCalled();
+  });
+
+  it('will not remove a recovered unpinned tab that is still waiting on navigation', async () => {
+    const h = harness();
+    h.state.saved = {
+      ...identity,
+      phase: 'bound',
+      owner: { ...owner, documentId: null, allowActive: false },
+    };
+    h.state.url = 'about:blank';
+    h.state.pendingUrl = marker;
+    expect(await readInteractiveGrammar()).toEqual({
+      state: 'interrupted',
+      runId,
+      cleanup: 'uncertain',
+    });
+    expect(h.scripting.executeScript).not.toHaveBeenCalled();
+    expect(h.tabs.remove).not.toHaveBeenCalled();
+    expect(h.state.saved).toMatchObject({ phase: 'blocked' });
+  });
+
+  it('blocks recovery when the stored tab id no longer names the returned tab', async () => {
+    const h = harness();
+    h.state.saved = { ...identity, phase: 'ready', owner };
+    const get = h.tabs.get.getMockImplementation()!;
+    h.tabs.get.mockImplementationOnce(async () => ({ ...(await get()), id: tabId + 1 }));
+    expect(await readInteractiveGrammar()).toEqual({
+      state: 'interrupted',
+      runId,
+      cleanup: 'uncertain',
+    });
+    expect(h.tabs.remove).not.toHaveBeenCalled();
+    expect(h.state.saved).toMatchObject({ phase: 'blocked' });
+  });
+
+  it('blocks recovery when navigation changes after the birth recheck', async () => {
+    const h = harness();
+    h.state.saved = { ...identity, phase: 'ready', owner };
+    const get = h.tabs.get.getMockImplementation()!;
+    let reads = 0;
+    h.tabs.get.mockImplementation(async () => {
+      const tab = await get();
+      reads += 1;
+      return reads === 2 ? { ...tab, url: 'https://chatgpt.com/c/USER_NAVIGATION' } : tab;
+    });
+    expect(await readInteractiveGrammar()).toEqual({
+      state: 'interrupted',
+      runId,
+      cleanup: 'uncertain',
+    });
+    expect(h.scripting.executeScript).toHaveBeenCalledOnce();
+    expect(h.tabs.remove).not.toHaveBeenCalled();
+    expect(h.state.saved).toMatchObject({ phase: 'blocked' });
   });
 
   it.each([

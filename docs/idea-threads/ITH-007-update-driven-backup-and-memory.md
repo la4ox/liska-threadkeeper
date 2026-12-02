@@ -2444,13 +2444,30 @@ Independent review found and closed three defects: definitive create
 throws/rejections no longer leave a permanent `creating` gap; the pinned
 document read is the last awaited validation before activation; and committed
 same-root replacement/pending navigation can no longer be closed or activated
-from stale tab-level evidence. The focused matrix passes 300/300;
+from stale tab-level evidence. The focused 16-file matrix passes 348/348;
 build/type/lint/format/diff gates pass. One exact
 type-only messaging source pin stopped the otherwise-green full run, then its
 verified correction passed the isolated zero-permission harness 18/18.
 
 Physical worker termination and cross-worker pending-write ordering remain
 validation residuals. No authenticated canary has run on this implementation.
+
+PR #163's first CI run completed the tests but stopped at global statement
+coverage `94.95%` below the unchanged `95%` gate. Direct
+contract/session/route/deadline/recovery tests now raise the five interactive
+modules to 282/287 targeted statements (98.25%); production and the threshold
+remain unchanged. Fresh exact-head gates are pending.
+
+### E80 — The first PR #163 head exposes indirect lifecycle coverage
+
+Exact head `083fb09` passed Code Review and Security Review without findings,
+and CI completed the test body before reporting global statements `94.95%`
+below the existing `95%` threshold. Production and the threshold remained
+unchanged. Direct public-contract, session-record, promise-route,
+deadline/source/recovery tests now exercise the fail-closed branches rather than
+relying on background/popup side effects; the focused matrix is 348/348 and the
+five new modules are 282/287 targeted statements. A new exact-head cycle is
+required.
 
 ## Observations
 
@@ -2630,6 +2647,7 @@ validation residuals. No authenticated canary has run on this implementation.
 - [decision] D47: keep passive behavior unchanged and add one session-owned interactive action with activation only after verified readiness
 - [tail] T41: review and synthetically accept the interactive lifecycle before one separate installed manual canary
 - [evidence] E79: strict interactive session ownership is implemented; review repaired create-reject liveness, minimized the pre-activation document race and made same-root replacement cleanup fail closed #code
+- [evidence] E80: PR #163's first head passed both reviews but CI exposed a 94.95% statement gate; direct safety tests now cover the previously indirect lifecycle branches #code
 
 ## Relations
 
@@ -2731,3 +2749,4 @@ validation residuals. No authenticated canary has run on this implementation.
 - S88 — local receipt `LISKA-CHATGPT-PUBLIC-LIST-TRIGGER-AUDIT-20261202`; visibility: repository-safe public code behavior, module anchors and byte provenance only
 - S89 — local receipt `LISKA-CHATGPT-PASSIVE-MANUAL-TRIGGER-MISMATCH-20261202`; visibility: local-only; explicit action, popup-loss boundary and confirmed temporary-tab absence only
 - S90 — local receipt `LISKA-CHATGPT-INTERACTIVE-GRAMMAR-IMPLEMENTATION-20261202`; visibility: local-only; safe test/build counts, lifecycle decisions and review repairs only
+- S91 — [PR #163](https://github.com/la4ox/liska-threadkeeper/pull/163), first reviewed head `083fb09`; Code/Security Review clean, first CI test body complete but statement gate `94.95% < 95%`

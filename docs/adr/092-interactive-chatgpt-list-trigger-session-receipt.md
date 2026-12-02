@@ -172,8 +172,8 @@ Independent review found and closed three lifecycle defects before commit:
   pending replacement on an already committed root while preserving the initial
   `about:blank → marker` load and passive semantics.
 
-The focused 12-file contract/background/popup/architecture/parity matrix passes
-300/300. Production build, TypeScript, platform lint, Prettier and diff checks
+The focused 16-file contract/background/popup/architecture/parity matrix passes
+348/348. Production build, TypeScript, platform lint, Prettier and diff checks
 pass; repository lint has zero errors and 54 pre-existing warnings. The full
 local suite reached 398 passing files / 13,246 passing tests and stopped only on
 the baseline-owner harness's exact LF source pin for the intentionally extended
@@ -184,3 +184,11 @@ Residual validation is explicit: restart tests seed every stored phase rather
 than terminating a real service worker, and no cross-worker pending storage
 write race is physically reproduced. No authenticated provider run followed
 implementation; the installed manual canary remains separate.
+
+PR #163's first exact-head CI run completed the tests but reported global
+statement coverage `94.95%` below the existing `95%` gate. Production code and
+the threshold stayed unchanged. Direct public-contract, session-record,
+promise-route and deadline/recovery tests now exercise the previously indirect
+fail-closed branches. The five new interactive modules reach 98.25% targeted
+statement coverage (282/287); a fresh exact-head CI/review cycle remains
+required.

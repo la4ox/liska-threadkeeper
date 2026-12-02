@@ -1564,7 +1564,7 @@ not-created instead of blocking the session; never-settled or unusable creation
 still remains honestly uncertain. The final pinned-document read now immediately
 precedes activation.
 
-Focused checks pass 300/300 with production build, TypeScript, lint/platform,
+Focused checks pass 348/348 across 16 files with production build, TypeScript, lint/platform,
 Prettier and diff gates. The full local run passed 398 files / 13,246 tests and
 exposed one exact source pin for the intentionally extended type-only messaging
 map; the corrected pin then passed its isolated browser harness 18/18. Keep
@@ -1572,3 +1572,10 @@ exact-head CI as the clean full-suite gate. A synthetic stored-phase restart is
 not a physically terminated worker, and cross-worker pending-write ordering is
 not yet reproduced. Do not run the authenticated canary before review/merge and
 an installed exact build.
+
+PR #163's first CI run completed the tests but stopped at global statements
+`94.95%` below the existing `95%` threshold. Keep production and the threshold
+unchanged. Direct public-contract, session-record, promise-route and
+deadline/recovery tests now cover the prior indirect branches; the five new
+interactive modules reach 282/287 targeted statements (98.25%). Require a fresh
+exact-head CI/review cycle.
