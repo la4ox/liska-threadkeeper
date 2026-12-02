@@ -48,3 +48,30 @@ export async function evidence() {
 }
 export const asText = (data: ReturnType<typeof catalog>) =>
   new TextDecoder().decode(encodeSnapshotCatalog(data));
+
+/** Installed-shaped aggregates only. Synthetic IDs and unknown completeness. */
+export async function twelveHolds() {
+  const result = catalog();
+  const entry = result.entries[0];
+  result.entries = await Promise.all(
+    Array.from({ length: 12 }, async (_, i) => {
+      const id = conversationId(i);
+      return {
+        ...entry,
+        provider: 'claude' as const,
+        conversationId: id,
+        conversationKey:
+          'liska-conversation-key/1:' + (await sha256Hex(conversationKeyInput('claude', id))),
+        declaredCompleteness: {
+          graph: 'unknown' as const,
+          messages: 'unknown' as const,
+          branches: 'unknown' as const,
+          assets: 'unknown' as const,
+        },
+      };
+    })
+  );
+  result.selectedManifestCount = 12;
+  result.selectedFileCount = 37;
+  return result;
+}

@@ -60,7 +60,7 @@ describe('snapshot catalog private page architecture', () => {
     expect(visited.has('src/archive/catalog/index.ts')).toBe(true);
   });
 
-  it('admits only the two fixed preview messages, with no network, storage or file mutation', () => {
+  it('admits only the three fixed slot messages, with no direct network, storage or file mutation', () => {
     for (const file of readdirSync(path.join(root, 'src/snapshot-catalog')).filter(value =>
       value.endsWith('.ts')
     )) {
@@ -74,6 +74,10 @@ describe('snapshot catalog private page architecture', () => {
               )
               .replace(
                 /chrome\.runtime\.sendMessage\(\{\s*action:\s*PREVIEW_SLOT,\s*slotId,\s*attestation:\s*SAME_SLOT,\s*catalogText,?\s*\}\)/u,
+                ''
+              )
+              .replace(
+                /chrome\.runtime\.sendMessage\(\{\s*action:\s*SAVE_PAUSED_SLOT,\s*slotId,\s*attestation:\s*SAME_SLOT,\s*catalogText,?\s*\}\)/u,
                 ''
               )
           : source;

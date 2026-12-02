@@ -4,6 +4,7 @@ import { collectorFields, isSlotId } from './account-slot-read-contract';
 // text, not a typed array (which would serialize as a numeric-keyed object).
 export const LIST_PREVIEW_SLOTS = 'listClaudeSnapshotPreviewSlots' as const;
 export const PREVIEW_SLOT = 'previewClaudeSlotBaseline' as const;
+export const SAVE_PAUSED_SLOT = 'saveClaudeSlotPausedBaseline' as const;
 export const SAME_SLOT = 'manual-same-slot-archive-root' as const;
 export const PREVIEW_LIMITS = Object.freeze({
   bytes: 1024 * 1024,
@@ -15,7 +16,7 @@ export const PREVIEW_LIMITS = Object.freeze({
 export type PreviewRequest =
   | { action: typeof LIST_PREVIEW_SLOTS }
   | {
-      action: typeof PREVIEW_SLOT;
+      action: typeof PREVIEW_SLOT | typeof SAVE_PAUSED_SLOT;
       slotId: string;
       attestation: typeof SAME_SLOT;
       catalogText: string;
@@ -28,7 +29,7 @@ export function readPreviewRequest(
   try {
     if (action.value === LIST_PREVIEW_SLOTS && collectorFields(raw, ['action'], action))
       return { action: LIST_PREVIEW_SLOTS };
-    if (action.value !== PREVIEW_SLOT) return;
+    if (action.value !== PREVIEW_SLOT && action.value !== SAVE_PAUSED_SLOT) return;
     const data = collectorFields(raw, ['action', 'slotId', 'attestation', 'catalogText'], action);
     if (
       !data ||
@@ -40,7 +41,7 @@ export function readPreviewRequest(
       return;
     if (isSlotId(data.slotId))
       return {
-        action: PREVIEW_SLOT,
+        action: action.value,
         slotId: data.slotId,
         attestation: SAME_SLOT,
         catalogText: data.catalogText,

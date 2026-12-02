@@ -2800,6 +2800,40 @@ or touched target.
 
 Evidence: E95, E96, E97
 
+### E98 — The installed preview evidence package passed the repository gate
+
+PR #173 merged the installed read-only receipt with clean exact-head CI, Code
+Review and Security Review and verified ancestry. No runtime code changed.
+
+### D56 — Persist every hold before granting any operation authority
+
+Create a new slot/scope/collection-bound paused owner from the actual persisted
+account owner and canonical preview inputs. Insert only exact bytes, reconcile an
+identical record and reject conflicting evidence without replacement. Preserve
+all target dispositions and keep decisions and operations empty. Preview does
+not authorize Save; Save is a separate trusted local-persistence gesture.
+
+Evidence: E97, E98
+
+### E99 — Paused owner persistence is implemented locally
+
+ADR-099 adds a fresh database and canonical owner envelope, a strict worker-only
+Save route, and a safe aggregate receipt. Twelve synthetic holds remain holds;
+revision is zero, the owner is paused and decisions/operations are empty.
+Focused 140/140, broader 13,592-test, build, lint, formatting, privacy-closure
+and review evidence pass. Exact-head gates and installed create/reopen/reconcile
+remain open.
+
+### T49 — Accept paused persistence before update polling or repair authority
+
+Install the reviewed build, explicitly preview and Save the 12-hold seed, reload
+the extension, repeat the explicit preview and require `already-created` with
+unchanged counts and zero operations. Only after this may provider-specific
+update observation or one append-only repair decision be designed.
+
+Trigger: one installed native create/reopen/reconcile receipt with no provider,
+export or archive mutation.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3011,6 +3045,10 @@ Evidence: E95, E96, E97
 - [tail] T48: accept the preview, then prove one intent-bound durable Claude operation with no silent redispatch
 - [evidence] E97: one installed explicit preview returned 12 manual holds and zero unresolved/outside/invalid/duplicate identities without provider or export authority #live
 - [decision] D55: accept the preview boundary and require a new slot-bound owner for one intent-bound durable Claude operation
+- [evidence] E98: PR #173 cleanly merged the installed preview evidence package without runtime changes #code
+- [decision] D56: persist the exact slot-bound seed and every hold before granting any decision or operation authority
+- [evidence] E99: fresh paused-owner persistence passes local storage, route, UI, privacy and review gates; installed acceptance remains open #code
+- [tail] T49: accept installed create/reopen/already-created persistence before update polling or repair authority
 
 ## Relations
 
@@ -3140,3 +3178,6 @@ Evidence: E95, E96, E97
 - S116 — local receipt `LISKA-CLAUDE-SLOT-PREVIEW-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only
 - S117 — [PR #172](https://github.com/la4ox/liska-threadkeeper/pull/172), exact reviewed head `4ca5983`, merged main `dca0fbe`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S118 — local receipt `LISKA-CLAUDE-SLOT-PREVIEW-INSTALLED-20261202`; visibility: local-only; safe file/manifest counts, preview aggregates, install hash and zero provider/export authority only
+- S119 — [PR #173](https://github.com/la4ox/liska-threadkeeper/pull/173), exact reviewed head `006090c`, merged main `c1df0da`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S120 — [ADR-099: Save one paused Claude slot baseline locally](../adr/099-claude-slot-paused-baseline-persistence.md)
+- S121 — local receipt `LISKA-CLAUDE-SLOT-OWNER-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only

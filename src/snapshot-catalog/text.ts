@@ -1,5 +1,18 @@
 /** Standalone fallbacks require no settings, network or remembered source. */
 export const COPY = {
+  catalog_baselineHelp:
+    'Save keeps this paused baseline in the extension on this device. It does not change archive files or start a backup.',
+  catalog_baselineSave: 'Save paused baseline',
+  catalog_baselineSaving: 'Saving the paused baseline locally…',
+  catalog_baselineCreated: 'Paused baseline saved. No operations were created.',
+  catalog_baselineAlready:
+    'This exact paused baseline was already saved. No operations were created.',
+  catalog_baselineConflict:
+    'Different evidence is already saved for this baseline. The existing record was not replaced.',
+  catalog_baselineUnknown:
+    'Save could not be confirmed. Preview again before checking with another explicit save.',
+  catalog_baselineStopped:
+    'The paused baseline could not be saved. Check the slot and preview again.',
   catalog_previewTitle: 'Compare with a Claude slot',
   catalog_previewHelp:
     'Build a catalog, then choose the local slot that owns this archive root. A matching manifest puts a target on manual hold. An unresolved target is not authorized for capture. Neither state verifies completeness, destination or freshness.',

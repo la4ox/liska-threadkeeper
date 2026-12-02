@@ -7872,3 +7872,44 @@ request, export dispatch, reservation, retry or preview persistence. This
 accepts the installed read-only slot-bound preview boundary and opens the next
 separate gate: one durable slot-bound owner plus an intent-bound ordinary Claude
 producer receipt for exactly one manually authorized target.
+
+PR #173's docs-only exact head `006090c` passed CI, Code Review and Security
+Review without findings and merged into `main` as `c1df0da`. Review threads
+were empty and reviewed-head ancestry was verified. This closes the installed
+preview evidence package without changing runtime code.
+
+## Claude paused slot-owner persistence — 2026-12-02
+
+[ADR-099](docs/adr/099-claude-slot-paused-baseline-persistence.md) adds a fresh
+rollback-isolated `liska-claude-slot-execution-owner-v1` database and canonical
+`liska-claude-slot-execution-owner/1` envelope. It retains the exact persisted
+account owner plus accepted private seed under the physical
+`[provider, slotId, scopeKey, collectionId]` key. The record starts at revision
+0, phase `paused`, `accountComplete:false`, `executionAuthorized:false`, with
+all preservation dispositions unchanged and empty decisions/operations.
+
+The Snapshot Catalog page exposes a separate trusted **Save paused baseline**
+button only after a current successful preview. The page sends the same slot,
+attestation and canonical catalog text—never an owner, scope, collection, seed
+or digest. The worker reopens exactly one existing account owner, derives and
+validates the seed again, then permits only insert/reconcile in the fresh
+domain. Exact canonical bytes return `already-created`; different bytes under
+the same owner key return conflict and never replace the stored record.
+
+Opening, listing and Preview cannot create the new database. Save may create
+only that database/record; it grants no decision, reservation, operation,
+provider, export, retry or scheduler authority. Every current target remains a
+manual hold; no hold becomes pending work and missing/unknown completeness is
+not promoted to complete. The safe page receipt exposes only status, target /
+hold / unresolved counts and explicit zero decisions, operations, provider
+requests and export dispatches.
+
+The final focused owner/route/UI/architecture suite passes 140/140 across 13
+files. The broader suite passed 13,592 tests across 416 files with three tests
+and one file skipped before the last bounded cleanups; those cleanups are
+covered by the final focused run. TypeScript, lint, formatting, production
+build, private-worker/emitted-page closure and diff checks pass. Independent
+review found no material defect. Exact-head repository gates and installed
+Save → extension reload → explicit re-preview → `already-created` acceptance
+remain separate; no browser/provider action occurred in this implementation
+slice.

@@ -1,4 +1,24 @@
 {
+  "catalog_baselineHelp": {
+    "message": "保存すると、一時停止中のベースラインがこの端末の拡張機能内に記録されます。アーカイブファイルは変更されず、バックアップも開始されません。"
+  },
+  "catalog_baselineSave": { "message": "一時停止中のベースラインを保存" },
+  "catalog_baselineSaving": { "message": "一時停止中のベースラインをこの端末に保存中…" },
+  "catalog_baselineCreated": {
+    "message": "一時停止中のベースラインを保存しました。操作は作成されていません。"
+  },
+  "catalog_baselineAlready": {
+    "message": "同じベースラインが既に保存されています。操作は作成されていません。"
+  },
+  "catalog_baselineConflict": {
+    "message": "このベースラインには別の証拠が既に保存されています。既存の記録は置き換えられていません。"
+  },
+  "catalog_baselineUnknown": {
+    "message": "保存結果を確認できませんでした。再度プレビューしてから、手動で保存して確認してください。"
+  },
+  "catalog_baselineStopped": {
+    "message": "一時停止中のベースラインを保存できませんでした。スロットを確認し、再度プレビューしてください。"
+  },
   "catalog_previewTitle": { "message": "Claude スロットと照合" },
   "catalog_previewHelp": {
     "message": "カタログの作成後、このアーカイブルートに対応するローカルスロットを選択してください。マニフェストと一致した対象は手動保留となります。未解決の対象の取得は許可されません。いずれも完全性、保存先、最新性を確認するものではありません。"

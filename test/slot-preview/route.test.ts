@@ -4,9 +4,16 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { openAccountCatalog } from '../../src/account-catalog-owner';
 import { ACCOUNT_CATALOG_DATABASE } from '../../src/account-catalog-owner/database';
 import { routeSlotPreview } from '../../src/background/slot-preview-route';
-import { LIST_PREVIEW_SLOTS, PREVIEW_SLOT, SAME_SLOT } from '../../src/lib/slot-preview-contract';
+import {
+  LIST_PREVIEW_SLOTS,
+  PREVIEW_SLOT,
+  SAME_SLOT,
+  SAVE_PAUSED_SLOT,
+} from '../../src/lib/slot-preview-contract';
+import { readSaveView, saveView } from '../../src/lib/slot-save-contract';
+import { SLOT_OWNER_DATABASE } from '../../src/slot-execution-owner/database';
 import { makeInput, slotId, snapshot } from '../account-catalog-owner/fixture';
-import { asText, evidence } from './fixture';
+import { asText, evidence, twelveHolds } from './fixture';
 const page = chrome.runtime.getURL('src/snapshot-catalog/snapshot-catalog.html');
 const sender = {
   id: chrome.runtime.id,
@@ -23,6 +30,7 @@ const request = (catalogText: string) => ({
   attestation: SAME_SLOT,
   catalogText,
 });
+const saveRequest = (text: string) => ({ ...request(text), action: SAVE_PAUSED_SLOT });
 function route(factory: IDBFactory, message: object, from = sender) {
   return new Promise<Record<string, unknown>>(resolve => {
     routeSlotPreview(
@@ -35,7 +43,36 @@ function route(factory: IDBFactory, message: object, from = sender) {
   });
 }
 afterEach(() => vi.restoreAllMocks());
-describe('extension snapshot page read-only routes', () => {
+describe('extension snapshot page preview and explicit save routes', () => {
+  it('creates only on explicit save, reconciles exact bytes, stops on changed evidence, closes both connections', async () => {
+    const factory = new IDBFactory(),
+      db = await openAccountCatalog({ indexedDB: factory });
+    await db.createPausedClaude(makeInput(0, 0, 12));
+    await db.close();
+    const before = await snapshot(factory),
+      text = asText(await twelveHolds()),
+      close = vi.spyOn(IDBDatabase.prototype, 'close'),
+      net = vi.spyOn(globalThis, 'fetch');
+    await route(factory, list);
+    await route(factory, request(text));
+    expect(await route(factory, saveRequest('{}'))).toEqual(saveView('catalog-invalid'));
+    expect(await factory.databases()).toEqual([{ name: ACCOUNT_CATALOG_DATABASE, version: 1 }]);
+    for (const kind of ['created', 'already-created'] as const) {
+      const reply = await route(factory, saveRequest(text));
+      expect(reply).toEqual(saveView(kind, { targets: 12, holds: 12, unresolved: 0 }));
+      expect(readSaveView(reply)).toEqual(reply);
+    }
+    expect(await route(factory, saveRequest(asText(await evidence())))).toEqual(
+      saveView('conflict')
+    );
+    expect(close).toHaveBeenCalledTimes(9);
+    expect(await factory.databases()).toEqual(
+      expect.arrayContaining([{ name: SLOT_OWNER_DATABASE, version: 1 }])
+    );
+    expect(await snapshot(factory)).toEqual(before);
+    expect(net).not.toHaveBeenCalled();
+    expect(chrome.downloads.download).not.toHaveBeenCalled();
+  });
   it('reads the selected existing owner only; never mutates, dispatches, or keeps its connection', async () => {
     const factory = new IDBFactory();
     const db = await openAccountCatalog({ indexedDB: factory });
@@ -85,6 +122,10 @@ describe('extension snapshot page read-only routes', () => {
       code: 'owner-unavailable',
     });
     expect(close).toHaveBeenCalledOnce();
+    expect(await route(factory, saveRequest(asText(await twelveHolds())))).toEqual(
+      saveView('owner-unavailable')
+    );
+    expect(await factory.databases()).toEqual([{ name: ACCOUNT_CATALOG_DATABASE, version: 1 }]);
   });
   it.each(['absent', 'queued-deletion'])(
     'does not initialize or recreate a database: %s',
@@ -103,6 +144,8 @@ describe('extension snapshot page read-only routes', () => {
       expect(await factory.databases()).toEqual([]);
       expect(initialize).not.toHaveBeenCalled();
       expect(close).toHaveBeenCalledTimes(2);
+      expect(await route(factory, saveRequest('{}'))).toEqual(saveView('owner-unavailable'));
+      expect(await factory.databases()).toEqual([]);
     }
   );
   it('rejects all foreign senders and closed-envelope violations before opening storage', async () => {
@@ -118,7 +161,7 @@ describe('extension snapshot page read-only routes', () => {
       { documentLifecycle: 'prerender' },
       { tab: { url: 'https://claude.ai/' } },
     ]) {
-      for (const message of [list, request('{}')])
+      for (const message of [list, request('{}'), saveRequest('{}')])
         expect(
           await route(factory, message, { ...sender, ...source } as chrome.runtime.MessageSender)
         ).toMatchObject({ code: 'invalid-sender' });
@@ -136,6 +179,16 @@ describe('extension snapshot page read-only routes', () => {
       request(''),
       request('x'.repeat(1024 * 1024 + 1)),
       Object.defineProperty(request('{}'), 'slotId', { get: getter }),
+      ...[
+        'owner',
+        'scopeKey',
+        'collectionId',
+        'seed',
+        'seedDigest',
+        'ownerDigest',
+        'executionAuthorized',
+        'operations',
+      ].map(key => ({ ...saveRequest('{}'), [key]: 'PRIVATE' })),
     ])
       expect(await route(factory, message)).toMatchObject({ code: 'invalid-message' });
     expect(getter).not.toHaveBeenCalled();
