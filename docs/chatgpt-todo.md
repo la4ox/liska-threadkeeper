@@ -1661,3 +1661,29 @@ ownership/capture timing of global `fetch`; determine whether a page replaces
 the document-start hook or the list stack captures an earlier reference. The
 audit grants no live retry, direct provider request, values/body access, scope
 binding, catalog, baseline, update-discovery or scheduler authority.
+
+## 2026-12-02 public fetch/scope provenance checkpoint
+
+[ADR-094](adr/094-chatgpt-fetch-wrapper-and-scope-provenance.md) explains the
+installed `hook-unavailable` without another live run. Current public source has
+two ordinary outer-wrapper paths: product analytics captures current
+`window.fetch`, installs its own function and forwards through the capture;
+Datadog resource instrumentation does the same to `globalThis.fetch` and enables
+resource tracking. A different top-level function therefore does not establish
+that Liska became unreachable.
+
+Next implement only a new-version liveness rule: validate/install Liska exactly
+at document start, then treat invocation of its captured wrapper as reachability.
+Do not stop merely because a page-owned outer wrapper is now top-level. If no
+invocation arrives, keep the existing timeout. Cleanup restores only when Liska
+is still top-level and never unwraps or mutates outer wrappers. Require a new
+wire/marker/session version and separate review/install receipt.
+
+Do not combine that fix with owner binding. The list caller snapshots nullable
+`authenticatedAccountId` but does not pass it as expected identity; post-response
+equality gates only local `listed` bookkeeping. Transport auth is resolved per
+attempt, missing required auth stops before dispatch, and retry may reacquire a
+different context. The separate native session-current check and
+hydration/session-switch guards are client coherence, not response-owner proof.
+Keep scope unresolved and limit any account work to an offline synthetic
+distinction between client-context agreement and provider-certified ownership.
