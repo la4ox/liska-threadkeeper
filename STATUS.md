@@ -7980,9 +7980,15 @@ One earlier moving-worktree full run reached 420 files with 13,604 tests passed,
 one failed and 21 skipped. Its three failed suites were the two exact allowlist /
 source-hash pins changed during that same run and a lifecycle afterAll guard that
 correctly noticed `dist` being rebuilt concurrently. All three affected suites
-subsequently passed against the final unchanged build; exact-head CI remains the
-authoritative whole-suite and coverage proof. No extension install, browser,
-provider request, archive mutation, export, commit or scheduler action occurred
-in this implementation slice. The next gate is repository review followed by
-one installed trusted-click canary that must visibly return a truthful bounded
-receipt before any update candidate can gain capture authority.
+subsequently passed against the final unchanged build.
+
+After commit, one separate stable exact-head local coverage run completed with
+exit code zero: 419/420 test files passed with one expected skip; 13,623/13,626
+tests passed with three expected skips. Statements reached 95.02%
+(`42,902 / 45,146`), branches 91.64%, functions 98.26% and lines 97.3%.
+GitHub exact-head CI remains the required external repository gate, not a fact
+inferred from the local run. No extension install, browser, provider request,
+archive mutation, export or scheduler action occurred in this implementation
+slice. The next gate is repository review followed by one installed
+trusted-click canary that must visibly return a truthful bounded receipt before
+any update candidate can gain capture authority.

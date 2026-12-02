@@ -2879,8 +2879,10 @@ The final stable build passes 395/395 targeted tests across 15 files, including
 both native lifecycle harnesses, popup, controller and collector suites. Its
 70-file `dist` inventory stayed byte-identical across the checks. TypeScript,
 build/runtime, three emitted-page closures, formatting, lint and diff checks
-pass; independent review found no material defect. Exact-head CI and installed
-provider evidence remain open.
+pass; independent review found no material defect. A separate stable committed-
+head coverage run then passed 419/420 files and 13,623/13,626 tests with the
+expected one-file / three-test skips and 95.02% statements. GitHub exact-head
+CI and installed provider evidence remain open.
 
 ### D58 — Keep marker observation non-authorizing
 
@@ -3262,4 +3264,4 @@ confirmed cleanup and no archive/provider effects beyond the bounded list pair.
 - S122 — [PR #174](https://github.com/la4ox/liska-threadkeeper/pull/174), exact reviewed head `ef77308`, merged main `9d5f987`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S123 — local receipt `LISKA-CLAUDE-SLOT-OWNER-INSTALLED-20261202`; visibility: local-only; safe install/create/reload/reconcile counts and zero provider/export authority only
 - S124 — [ADR-100: Owner-bound manual Claude list update check](../adr/100-claude-manual-update-check.md), base main `2b57560172607e58afb884f1bbc0f103adebe3ef`
-- S125 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-IMPLEMENTATION-20261202`; visibility: local-only; 395/395 final targeted tests, stable 70-file build inventory and zero browser/provider/export authority only
+- S125 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-IMPLEMENTATION-20261202`; visibility: local-only; 395/395 final targeted tests, stable 70-file build inventory, 13,623-test committed-head coverage pass and zero browser/provider/export authority only
