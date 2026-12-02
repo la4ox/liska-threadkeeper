@@ -7585,3 +7585,45 @@ trace the current list helper's selected-scope inputs and global-fetch ownership
 or early capture, then decide whether any new observation is justified. Account
 scope, catalog admission, baseline execution, update discovery and scheduling
 remain gated.
+
+## ChatGPT fetch-wrapper and scope provenance checkpoint — 2026-12-02
+
+[ADR-094](docs/adr/094-chatgpt-fetch-wrapper-and-scope-provenance.md) audits the
+current public unauthenticated startup code after the installed
+`hook-unavailable`. One independent bounded pass read one root plus six
+root-declared assets: seven GETs / 8,070,342 bytes, no retry, no authenticated
+page/profile, and no body retained in the repository. The previously used
+list/transport/trigger assets are byte-identical to ADR-091/092; the public root
+HTML remains dynamic.
+
+Two normal page paths can replace the top-level `fetch` while preserving the
+captured inner function. The product analytics wrapper captures current
+`window.fetch`, assigns its own wrapper, forwards with `captured.call(...)` and
+conditionally restores. Datadog's resource instrumentation likewise captures
+and replaces `globalThis.fetch`, forwards through the captured method and is
+configured with `trackResources=true`. ADR-093 therefore had a false-liveness
+condition: a benign outer wrapper could make `window.fetch !== liskaWrapper`
+even while page calls still flowed through Liska. Public source does not prove
+which feature ran in the installed canary, because no function stack or gate
+state was retained.
+
+Scope remains separate. `QmkR.a7` snapshots nullable
+`authenticatedAccountId` immediately before the list call, but does not pass it
+to `fHS7.c` as `expectedIdentity` or an explicit header. After the response,
+equality protects only local `listed` bookkeeping, not return of the page.
+`urKg.bV` independently obtains per-attempt browser auth, may have no account,
+and reacquires auth on retry; required missing auth stops before dispatch. The
+list caller supplies no option-level expected identity. A separate native
+session-current check proves client-generation coherence, not response owner.
+Hydration has a stronger first-page guard but may avoid list HTTP entirely.
+Workspace-switch/session-refresh code proves client lifecycle coherence, not a
+provider-certified response owner.
+
+The next implementation may only remove the false top-level-identity stop under
+a new wire/marker/session version. Installation stays exact; Liska-wrapper
+invocation becomes reachability evidence; no invocation ends at the existing
+deadline; cleanup never unwraps or overwrites an outer page wrapper. Do not read
+auth/header values or create a stable account fingerprint. An offline synthetic
+contract may distinguish client-context agreement from provider owner proof,
+but the former cannot satisfy the latter. Catalog, baseline, update discovery
+and scheduling remain gated.

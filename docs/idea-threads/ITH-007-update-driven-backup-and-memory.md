@@ -2565,6 +2565,39 @@ property.
 Trigger: exact public module evidence establishes a bounded same-invocation
 scope hypothesis or a specific hook-ownership conflict.
 
+### E86 — Public source separates wrapper reachability from response ownership
+
+ADR-094 proves two current page paths can install outer `fetch` wrappers while
+forwarding through the captured inner function. ADR-093's top-level identity
+check could therefore emit `hook-unavailable` even while Liska remained in the
+call chain. The exact installed cause is not known because the run retained no
+function stack or feature-gate state.
+
+The same source shows that the list caller's nullable authenticated-account
+snapshot is not passed as expected identity. Post-response equality gates only
+local `listed` bookkeeping. Transport auth is resolved per attempt, may be
+absent and is reacquired on retry. Hydration and workspace-switch guards prove
+client coherence, not response ownership.
+
+### D50 — Fix false fetch liveness without inventing owner scope
+
+Under a new wire/marker/session version, allow a page-owned outer wrapper above
+Liska. Wrapper invocation proves reachability; no invocation ends at the
+existing deadline. Cleanup never unwraps or overwrites outer wrappers. Keep
+scope unresolved and keep client-context agreement distinct from provider owner
+proof.
+
+Evidence: E82, E85, E86
+
+### T44 — Accept a wrapper-tolerant names-only action
+
+Implement and review the narrow liveness correction with synthetic nested
+wrapper tests, unchanged privacy/cleanup bounds and no account-value reads. Only
+after exact-head review may one separately versioned installed receipt run.
+
+Trigger: the new action proves it can observe a candidate through one or more
+forwarding outer wrappers while refusing to mutate them.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2752,7 +2785,10 @@ scope hypothesis or a specific hook-ownership conflict.
 - [evidence] E84: ADR-093 implements a separate names-only response action with strict session ownership and cleanup; exact-head review and one installed observation remain #code
 - [evidence] E85: the one installed ADR-093 run stopped hook-unavailable with confirmed cleanup, no retained names and unresolved scope #local-only
 - [decision] D49: do not retry or broaden the live observer; return to public source provenance for scope inputs and fetch ownership
-- [tail] T43: trace selected-scope provenance and the exact global-fetch capture/replacement seam before any new observer
+- [tail] T43: fulfilled by the public source audit of selected-scope provenance and fetch ownership
+- [evidence] E86: page analytics and Datadog can wrap captured fetch while the list caller/transport expose only client coherence, not response ownership #code
+- [decision] D50: version and fix false top-level fetch liveness while keeping scope unresolved
+- [tail] T44: accept one wrapper-tolerant names-only action before any further installed evidence
 
 ## Relations
 
@@ -2863,3 +2899,5 @@ scope hypothesis or a specific hook-ownership conflict.
 - S97 — [PR #165](https://github.com/la4ox/liska-threadkeeper/pull/165), exact reviewed head `a3b0e49`, merged main `ce6e241`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S98 — local receipt `LISKA-CHATGPT-HEADER-NAMES-INSTALL-20261202`; visibility: local-only; installed/rollback inventory aggregates and preserved Drive-upload-link fact only
 - S99 — local receipt `LISKA-CHATGPT-HEADER-NAMES-CANARY-20261202`; visibility: local-only; fixed hook-unavailable terminal, unresolved scope and confirmed cleanup only
+- S100 — [ADR-094: Treat outer fetch wrappers as reachability, not owner proof](../adr/094-chatgpt-fetch-wrapper-and-scope-provenance.md)
+- S101 — local receipt `LISKA-CHATGPT-PUBLIC-SCOPE-FETCH-PROVENANCE-20261202`; visibility: repository-safe public module behavior, bounded GET/byte totals and exact-byte provenance only
