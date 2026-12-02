@@ -12,4 +12,17 @@ describe('shared SHA-256 helper', () => {
       'Web Crypto SHA-256 is unavailable.'
     );
   });
+
+  it.each([
+    32,
+    {},
+    new Uint8Array(16).buffer,
+    new Uint8Array(33).buffer,
+    new SharedArrayBuffer(32),
+  ])('rejects malformed digest output without coercion (%#)', async digest => {
+    const cryptoApi = { subtle: { digest: async () => digest } } as unknown as Crypto;
+    await expect(sha256Hex(new Uint8Array([1]), cryptoApi)).rejects.toThrow(
+      'Web Crypto returned an invalid SHA-256 digest.'
+    );
+  });
 });

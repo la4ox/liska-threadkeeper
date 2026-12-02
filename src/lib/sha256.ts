@@ -9,5 +9,13 @@ export async function sha256Hex(
     bytes.byteOffset + bytes.byteLength
   ) as ArrayBuffer;
   const digest = await cryptoApi.subtle.digest('SHA-256', exact);
+  const byteLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength')?.get;
+  let digestLength: unknown;
+  try {
+    digestLength = byteLength && Reflect.apply(byteLength, digest, []);
+  } catch {
+    throw new Error('Web Crypto returned an invalid SHA-256 digest.');
+  }
+  if (digestLength !== 32) throw new Error('Web Crypto returned an invalid SHA-256 digest.');
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }

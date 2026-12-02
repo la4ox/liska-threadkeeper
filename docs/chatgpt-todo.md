@@ -1735,3 +1735,29 @@ per-attempt `ChatGPT-Account-ID` can serve as a local archive partition while
 remaining explicitly weaker than provider-certified response ownership. Keep
 catalog, baseline, update discovery and scheduling gated until that contract is
 reviewed and evidenced.
+
+## 2026-12-02 offline request-scope pseudonym contract
+
+PR #169 accepted the installed v2 receipt as merged `main` `f53c6f6`.
+[ADR-096](adr/096-chatgpt-request-scope-pseudonym-contract.md) now defines the
+unwired `liska-chatgpt-request-scope/1` partition contract. It models effective
+Fetch replacement over only raw plain records/dense tuples, rejects normalized
+`Headers`/`Request.headers`, and reads only the one matching
+`ChatGPT-Account-ID` value.
+
+The exact admitted value is hashed through a canonical domain-separated JSON
+array into a full, versioned SHA-256 pseudonym. Raw values are not emitted or
+retained. The key is deliberately stable and linkable across runs/installations;
+it is not anonymization, account identity, principal proof, response ownership,
+wire proof or completeness.
+
+The pure module tests pass 55/55; together with hardened shared SHA validation,
+61/61 pass at 100% coverage. The shared helper now rejects malformed/non-32-byte
+digest results before conversion while preserving valid Web Crypto behavior.
+There is still no observer or production wiring for the new contract.
+
+Next: separately review one evidence-only same-invocation observer. It must stop
+on the first candidate, enforce carrier/value provenance with captured
+intrinsics or stop, bind the pseudonym to that original promise/response gates,
+expose no digest in UI/logs, and run at most once after review.
+Catalog/body/storage/baseline/update/scheduler authority remain later gates.
