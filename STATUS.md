@@ -7937,3 +7937,52 @@ grant provider/export authority. No provider request, export dispatch, archive
 write, decision, reservation, retry or scheduler action followed. The durable
 paused seed is now the accepted Claude comparison baseline for a separate,
 manual provider-list update observation.
+
+## Claude owner-bound manual update check — 2026-12-02
+
+[ADR-100](docs/adr/100-claude-manual-update-check.md) adds one explicit
+**Check updates** action for an existing Claude slot. Before provider traffic,
+the worker opens both owner databases existing-only, reads the selected slot and
+its complete owner set atomically, requires exactly one canonical paused account
+owner and the matching canonical revision-zero execution owner, and retains both
+read handles through the observation and final reread. Missing, corrupt or
+changed baseline evidence stops without creating or replacing storage.
+
+The action reuses the accepted `/6` CollectorSession and page transport without
+adding a request: active offset zero is read before archived offset zero, under
+one pinned top-frame document, one global Claude list lock and one deadline.
+The already-projected active body also passes the pure terminal-list admission;
+only then are its opaque markers compared with the durable execution seed.
+Success reports aggregate baseline / observed / same / changed / incomparable /
+new / not-observed counts plus confirmed requests/pages `2/2` and literal zero
+detail, export and download counts. A different marker is not called newer, and
+not observed is not called deleted.
+
+The route accepts only a trusted extension-popup click and a closed
+`{action, source, slotId}` request. Caller-supplied owner, scope, marker, digest,
+option or authority is rejected. The controller has no create, insert, save,
+decision, reservation, capture, export, download or scheduler dependency.
+Stopped receipts clear comparison counts while retaining only validated partial
+transport stages; raw identities, scope keys, tokens, digests, exception text
+and content never cross back to the popup.
+
+After the final production build, 395/395 targeted tests across 15 files pass,
+including 23/23 controller, 91/91 popup, 98/98 collector, 18/18 baseline-owner
+browser harness and 65/65 provider-owner lifecycle harness tests. The 70-file
+`dist` inventory remained byte-identical before and after those checks; its
+sorted LF inventory SHA-256 is
+`08b4f95478112a94dd569e81b7424f8799674bd755a100fd7521281cb26e6a0d`.
+TypeScript, production build/runtime, all three emitted-page closure gates,
+formatting, lint with zero errors and `git diff --check` pass. Independent
+review found no material defect.
+
+One earlier moving-worktree full run reached 420 files with 13,604 tests passed,
+one failed and 21 skipped. Its three failed suites were the two exact allowlist /
+source-hash pins changed during that same run and a lifecycle afterAll guard that
+correctly noticed `dist` being rebuilt concurrently. All three affected suites
+subsequently passed against the final unchanged build; exact-head CI remains the
+authoritative whole-suite and coverage proof. No extension install, browser,
+provider request, archive mutation, export, commit or scheduler action occurred
+in this implementation slice. The next gate is repository review followed by
+one installed trusted-click canary that must visibly return a truthful bounded
+receipt before any update candidate can gain capture authority.

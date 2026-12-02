@@ -223,55 +223,57 @@ export class CollectorSession {
     if ((await this.pinned(armCollectorDocument, [this.source.url, this.token])) !== true)
       throw new CollectorStop('source-verification-unavailable');
   }
+  private removeListeners(): boolean {
+    if (!this.listening) return true;
+    let clean = true;
+    for (const remove of [
+      () => this.api.tabs.onUpdated.removeListener(this.update),
+      () => this.api.tabs.onActivated.removeListener(this.activated),
+      () => this.api.windows.onFocusChanged.removeListener(this.focus),
+    ]) {
+      try {
+        remove();
+      } catch {
+        clean = false;
+      }
+    }
+    return clean;
+  }
   /** No new work is started while awaiting late RPCs, except token-owned cleanup. */
   async close(cleanup: () => Promise<void>) {
     clearTimeout(this.timer);
     const finish = async () => {
+      let clean = true;
       while (this.pending.size) await Promise.allSettled([...this.pending]);
       if (this.armed) {
         try {
           await this.inject(disarmCollectorDocument, [this.token]);
         } catch {
-          /* document gone */
+          clean = false;
         }
       }
       try {
         await cleanup();
       } catch {
-        /* closing cannot undo a native commit */
+        clean = false;
       }
       while (this.pending.size) await Promise.allSettled([...this.pending]);
-      if (this.listening) {
-        try {
-          this.api.tabs.onUpdated.removeListener(this.update);
-        } catch {
-          /* no listener */
-        }
-        try {
-          this.api.tabs.onActivated.removeListener(this.activated);
-        } catch {
-          /* no listener */
-        }
-        try {
-          this.api.windows.onFocusChanged.removeListener(this.focus);
-        } catch {
-          /* no listener */
-        }
-      }
+      if (!this.removeListeners()) clean = false;
       if (this.lock) this.operations.delete(this.source.tabId);
+      return clean;
     };
     const unsettled = this.pending.size > 0;
     const closing = finish();
     // Never extend the collection deadline to wait for best-effort teardown. The
     // continuing task, not an expired popup response, owns the latch and lock.
     const left = this.deadline - this.now();
-    if (unsettled || left <= 0) return;
+    if (unsettled || left <= 0) return false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      await Promise.race([
+      return await Promise.race([
         closing,
-        new Promise<void>(resolve => {
-          timer = setTimeout(resolve, left);
+        new Promise<boolean>(resolve => {
+          timer = setTimeout(() => resolve(false), left);
         }),
       ]);
     } finally {

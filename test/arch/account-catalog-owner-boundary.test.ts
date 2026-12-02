@@ -28,6 +28,13 @@ const imports: Record<string, readonly string[]> = {
     './errors',
   ],
   'inventory.ts': ['./codec', './errors', './transaction'],
+  'selected-reader.ts': [
+    '../lib/existing-only-idb',
+    './codec',
+    './database',
+    './inventory',
+    './transaction',
+  ],
   'transaction.ts': ['./database', './errors'],
 };
 const marker =
@@ -120,11 +127,16 @@ describe('multi-account catalog storage boundary', () => {
         ].includes(file)
       ) {
         expect(read(file), file).toMatch(/from '\.\.\/account-catalog-owner';/u);
+      } else if (file === 'src/background/claude-update-check.ts') {
+        expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
+          "from '../account-catalog-owner/selected-reader'",
+        ]);
       } else if (
         [
           'src/slot-preview/seed.ts',
           'src/slot-execution-owner/codec.ts',
           'src/slot-execution-owner/index.ts',
+          'src/slot-execution-owner/reader.ts',
         ].includes(file)
       ) {
         expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([

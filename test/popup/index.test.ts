@@ -29,9 +29,11 @@ import { getSettingsOrThrow } from '../../src/lib/storage';
 import { sendMessage } from '../../src/lib/messaging';
 import { snapshotClaudeListProbeResult } from '../../src/lib/claude-list-probe-contract';
 import { collectorSummary } from '../../src/lib/claude-account-collector-contract';
+import { updateReceipt } from '../../src/lib/claude-update-check-contract';
 import { adoptionReceipt, slotInventory } from '../../src/lib/account-slot-contract';
 import {
   handleAdoptionClick,
+  handleUpdateClick,
   handleCollectorClick,
   handleTrustedClaudeListProbeClick,
   handleTrustedDotsSchemaProbeClick,
@@ -195,6 +197,7 @@ function buildPopupDom(): void {
     <button id="probeDotsSchemaBtn"></button>
     <button id="probeClaudeListsBtn"></button>
     <button id="collectClaudeAccountCatalogBtn"></button>
+    <button id="checkClaudeUpdatesBtn"></button>
     <button id="adoptLegacyClaudeCatalogBtn"></button>
     <select id="claudeCatalogSlot"><option value="" disabled selected></option></select>
     <div id="claudeCatalogNewSlot" hidden><input id="claudeCatalogLabel" /></div>
@@ -677,6 +680,102 @@ describe('popup/app', () => {
       expect(sendMessage).not.toHaveBeenCalled();
     });
 
+    it('checks only a trusted existing-slot click, holds the shared lock and ignores a late reply', async () => {
+      vi.mocked(sendMessage).mockResolvedValueOnce(
+        slotInventory('listed', [{ provider: 'claude', slotId: SLOT_A, label: 'Local' }])
+      );
+      await initWithDefaults();
+      installCollectorTab();
+      const check = el<HTMLButtonElement>('checkClaudeUpdatesBtn'),
+        slot = el<HTMLSelectElement>('claudeCatalogSlot');
+      expect(check.disabled).toBe(true);
+      selectNewSlot('Other');
+      await handleUpdateClick({ isTrusted: true } as Event);
+      expect(chrome.tabs.query).not.toHaveBeenCalled();
+      slot.value = SLOT_A;
+      slot.dispatchEvent(new Event('change'));
+      expect(check.disabled).toBe(false);
+      check.click();
+      expect(sendMessage).not.toHaveBeenCalled();
+      let finish!: (v: unknown) => void;
+      vi.mocked(sendMessage).mockReturnValueOnce(
+        new Promise(resolve => {
+          finish = resolve;
+        }) as never
+      );
+      const pending = handleUpdateClick({ isTrusted: true } as Event);
+      await vi.waitFor(() =>
+        expect(sendMessage).toHaveBeenCalledWith({
+          action: 'checkClaudeUpdates',
+          slotId: SLOT_A,
+          source: collectorClickSource,
+        })
+      );
+      expect(check.disabled).toBe(true);
+      expect(el<HTMLButtonElement>('collectClaudeAccountCatalogBtn').disabled).toBe(true);
+      await handleCollectorClick({ isTrusted: true } as Event);
+      window.dispatchEvent(new Event('pagehide'));
+      const status = statusEl().textContent;
+      finish({ unexpected: 'private' });
+      await pending;
+      expect(sendMessage).toHaveBeenCalledTimes(1);
+      expect(statusEl().textContent).toBe(status);
+    });
+    it('shows only validated counts; no refresh, retry or stale tab handoff', async () => {
+      vi.mocked(sendMessage).mockResolvedValueOnce(
+        slotInventory('listed', [{ provider: 'claude', slotId: SLOT_A, label: 'Local' }])
+      );
+      await initWithDefaults();
+      const slot = el<HTMLSelectElement>('claudeCatalogSlot');
+      slot.value = SLOT_A;
+      slot.dispatchEvent(new Event('change'));
+      installCollectorTab();
+      const compared = updateReceipt(
+        'compared',
+        { dispatch: 2, page: 2 },
+        { baseline: 1, observed: 1, same: 1, changed: 0, incomparable: 0, new: 0, notObserved: 0 }
+      );
+      for (const [receipt, key] of [
+        [compared, 'status_updateCheckCompared status_updateCheckTransport'],
+        [updateReceipt('baseline-unavailable'), 'status_updateCheckStopped'],
+        [{ ...compared, token: 'private' }, 'status_updateCheckUnavailable'],
+      ] as const) {
+        vi.mocked(sendMessage).mockResolvedValueOnce(receipt);
+        await handleUpdateClick({ isTrusted: true } as Event);
+        expect(statusEl().textContent).toBe(key);
+        if (receipt === compared) {
+          expect(chrome.i18n.getMessage).toHaveBeenCalledWith('status_updateCheckCompared', [
+            '1',
+            '1',
+            '1',
+            '0',
+            '0',
+            '0',
+            '0',
+          ]);
+          expect(chrome.i18n.getMessage).toHaveBeenCalledWith('status_updateCheckTransport', [
+            '2',
+            '2',
+            '0',
+            '0',
+            '0',
+          ]);
+        }
+      }
+      expect(sendMessage).toHaveBeenCalledTimes(3);
+      let resolve!: (v: unknown) => void;
+      chrome.tabs.query = vi.fn(
+        () =>
+          new Promise(done => {
+            resolve = done;
+          })
+      ) as never;
+      const closing = handleUpdateClick({ isTrusted: true } as Event);
+      window.dispatchEvent(new Event('pagehide'));
+      resolve([{ id: 17, windowId: 3, url: collectorClickSource.url, active: true }]);
+      await closing;
+      expect(sendMessage).toHaveBeenCalledTimes(3);
+    });
     it('captures the new slot in the click task before tab selection resolves', async () => {
       await initWithDefaults();
       selectNewSlot('Original');

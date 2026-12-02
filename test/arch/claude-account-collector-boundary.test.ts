@@ -43,7 +43,7 @@ describe('collector production boundary', () => {
         'src/background/account-catalog-routes.ts',
         [
           './claude-account-collector',
-          './claude-list-probe',
+          './catalog-popup-channel',
           './account-slot-actions',
           '../lib/account-slot-contract',
           '../lib/claude-account-collector-contract',

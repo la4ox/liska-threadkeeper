@@ -4,6 +4,7 @@
  */
 
 import { routeAccountCatalogMessage } from './account-catalog-routes';
+import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeSlotPreview } from './slot-preview-route';
 import { ExportOperationController } from './export-operation-controller';
 import { TextPreviewController } from './text-preview-controller';
@@ -400,6 +401,14 @@ chrome.runtime.onMessage.addListener(
         hasScriptingPermission
       );
     }
+    const updateRoute = routeClaudeUpdateCheck(
+      message,
+      entryAction,
+      sender,
+      sendResponse,
+      catalogServices
+    );
+    if (updateRoute !== undefined) return updateRoute;
     const catalogRoute = routeAccountCatalogMessage(
       message,
       entryAction,

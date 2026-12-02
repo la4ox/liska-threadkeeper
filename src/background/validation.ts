@@ -7,6 +7,7 @@
 
 import { snapshotSlotRequest } from '../lib/account-slot-contract';
 import { isCollectorMessage } from '../lib/claude-account-collector-contract';
+import { CHECK_CLAUDE_UPDATES, readUpdateCheck } from '../lib/claude-update-check-contract';
 import { classifyClaudeArchiveChatUrl } from '../lib/claude-artifact-route';
 import {
   MAX_CONTENT_SIZE,
@@ -768,6 +769,7 @@ export function validateMessageContent(message: unknown): message is ExtensionMe
   if (action.value === 'listAccountCatalogSlots' || action.value === 'adoptLegacyClaudeCatalog')
     return snapshotSlotRequest(message, action) !== undefined;
   if (action.value === 'collectClaudeAccountCatalog') return isCollectorMessage(message, action);
+  if (action.value === CHECK_CLAUDE_UPDATES) return readUpdateCheck(message, action) !== undefined;
   if (
     action.value === 'persistDerivedHtmlPresentation' &&
     !validatePersistDerivedHtmlMessage(

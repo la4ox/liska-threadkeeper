@@ -13,9 +13,11 @@ import {
 import type { AdoptionReceipt, PickerSlot, SlotTarget } from '../lib/account-slot-contract';
 import { getMessage } from '../lib/i18n';
 import { sendMessage } from '../lib/messaging';
+import { snapshotUpdateReceipt, updateReceipt } from '../lib/claude-update-check-contract';
 
 export interface AccountCatalogElements {
   collect: HTMLButtonElement;
+  check: HTMLButtonElement;
   copy: HTMLButtonElement;
   slot: HTMLSelectElement;
   newSlot: HTMLElement;
@@ -85,11 +87,13 @@ export class AccountCatalog {
     this.elements.label.disabled = disabled || !this.ready;
     this.elements.collect.disabled = disabled || !this.ready || !(validNew || validExisting);
     this.elements.copy.disabled = disabled || !this.ready || !validNew;
+    this.elements.check.disabled = disabled || !this.ready || !validExisting;
   }
 
   setupListeners(): void {
     this.elements.collect.addEventListener('click', event => void this.handleCollectorClick(event));
     this.elements.copy.addEventListener('click', event => void this.handleAdoptionClick(event));
+    this.elements.check.addEventListener('click', event => void this.handleUpdateClick(event));
     const update = () => this.setDisabled(this.actions.isLocked());
     this.elements.slot.addEventListener('change', update);
     this.elements.label.addEventListener('input', update);
@@ -219,6 +223,77 @@ export class AccountCatalog {
     } finally {
       window.removeEventListener('pagehide', leaving);
       this.actions.end();
+    }
+  }
+
+  async handleUpdateClick(event: Event): Promise<void> {
+    if (event.isTrusted !== true || !this.actions.begin()) return;
+    let alive = true;
+    const leaving = () => {
+      alive = false;
+    };
+    window.addEventListener('pagehide', leaving, { once: true });
+    try {
+      const slotId = this.elements.slot.value;
+      if (!this.ready || !this.slots.some(slot => slot.slotId === slotId)) return;
+      this.actions.clearEvidence();
+      this.actions.showStatus(getMessage('status_updateCheckRunning'), 'info');
+      const { source, failure } = selectedSource(
+        await chrome.tabs.query({ active: true, currentWindow: true })
+      );
+      if (!alive) return;
+      const result = source
+        ? snapshotUpdateReceipt(await sendMessage({ action: 'checkClaudeUpdates', source, slotId }))
+        : updateReceipt(failure);
+      if (!alive) return;
+      this.showUpdateReceipt(result);
+    } catch {
+      if (alive) this.actions.showStatus(getMessage('status_updateCheckUnavailable'), 'warning');
+    } finally {
+      window.removeEventListener('pagehide', leaving);
+      this.actions.end();
+    }
+  }
+
+  private showUpdateReceipt(result: ReturnType<typeof snapshotUpdateReceipt>): void {
+    if (!result || result.code === 'result-invalid') {
+      this.actions.showStatus(getMessage('status_updateCheckUnavailable'), 'warning');
+    } else if (result.status === 'stopped') {
+      this.actions.showStatus(
+        getMessage('status_updateCheckStopped', [
+          result.code,
+          String(result.dispatch),
+          String(result.page),
+        ]),
+        'warning'
+      );
+    } else {
+      this.actions.showStatus(
+        getMessage(
+          'status_updateCheckCompared',
+          [
+            result.baseline,
+            result.observed,
+            result.same,
+            result.changed,
+            result.incomparable,
+            result.new,
+            result.notObserved,
+          ].map(String)
+        ) +
+          ' ' +
+          getMessage(
+            'status_updateCheckTransport',
+            [
+              result.dispatch,
+              result.page,
+              result.detailRequests,
+              result.exportDispatches,
+              result.downloads,
+            ].map(String)
+          ),
+        'success'
+      );
     }
   }
 

@@ -1094,6 +1094,46 @@
   "status_catalogCopyUnavailable": {
     "message": "コピー結果を確認できません。保存された可能性があります。拡張機能のポップアップをいったん閉じ、もう一度開いてローカルスロットを確認してください。自動再試行はしません。"
   },
+  "settings_updateCheck": { "message": "更新を確認" },
+  "settings_updateCheckHelp": {
+    "message": "更新の確認は、現在の Claude がご自身の個人用環境であることを確認して行ってください。保存済みの一時停止中の基準と現在の一覧を一度だけ比較します。保存やエクスポートはしません。マーカーが異なっても新しいとは限らず、未観測でも削除されたとは限りません。"
+  },
+  "status_updateCheckRunning": {
+    "message": "保存済みの基準を現在の Claude の一覧と比較しています…"
+  },
+  "status_updateCheckUnavailable": {
+    "message": "更新の確認結果を取得できません。保存やエクスポートはしていません。"
+  },
+  "status_updateCheckStopped": {
+    "message": "更新の確認を停止しました（$CODE$）。確認できたリクエスト数：$REQUESTS$、ページ数：$PAGES$。保存やエクスポートはしていません。",
+    "placeholders": {
+      "code": { "content": "$1" },
+      "requests": { "content": "$2" },
+      "pages": { "content": "$3" }
+    }
+  },
+  "status_updateCheckCompared": {
+    "message": "基準：$BASE$、観測：$OBS$。マーカー一致：$SAME$、不一致：$CHANGED$、比較不能：$INC$。新たに観測：$NEW$、未観測：$ABSENT$。",
+    "placeholders": {
+      "base": { "content": "$1" },
+      "obs": { "content": "$2" },
+      "same": { "content": "$3" },
+      "changed": { "content": "$4" },
+      "inc": { "content": "$5" },
+      "new": { "content": "$6" },
+      "absent": { "content": "$7" }
+    }
+  },
+  "status_updateCheckTransport": {
+    "message": "リクエスト数／ページ数 $REQUESTS$/$PAGES$・詳細取得 $DETAILS$・エクスポート $EXPORTS$・ダウンロード $DOWNLOADS$。",
+    "placeholders": {
+      "requests": { "content": "$1" },
+      "pages": { "content": "$2" },
+      "details": { "content": "$3" },
+      "exports": { "content": "$4" },
+      "downloads": { "content": "$5" }
+    }
+  },
   "status_collectorExisting": {
     "message": "このスロットには既に一覧があります（$CODE$）。上書きしていません。リクエスト $REQUESTS$、ページ $PAGES$、対象 $TARGETS$、マーカー $MARKERS$。",
     "placeholders": {

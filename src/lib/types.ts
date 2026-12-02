@@ -734,6 +734,7 @@ type ExtensionActionMessage =
     }
   | { action: 'readChatGptInteractiveHeaderNames' }
   | import('./account-slot-contract').SlotRequest
+  | import('./claude-update-check-contract').UpdateCheckRequest
   | {
       action: 'collectClaudeAccountCatalog';
       source: import('./claude-account-collector-contract').CollectorSource;
