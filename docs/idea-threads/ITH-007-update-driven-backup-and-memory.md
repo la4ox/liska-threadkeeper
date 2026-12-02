@@ -2598,6 +2598,26 @@ after exact-head review may one separately versioned installed receipt run.
 Trigger: the new action proves it can observe a candidate through one or more
 forwarding outer wrappers while refusing to mutate them.
 
+### E87 — PR #167 accepts the fetch/scope provenance boundary
+
+Exact reviewed head `3e05229` passed CI, Code Review and Security Review without
+findings and merged into `main` as `fbaef66`. Reviewed-head ancestry and zero
+review threads were verified. The merge accepts only the public provenance and
+v2 liveness direction; scope remains unresolved.
+
+### E88 — Wrapper-tolerant v2 is implemented and independently reviewed
+
+ADR-095 versions schema, wire, marker, birth and session while keeping the
+visible action and receipt shape stable. A different top-level fetch no longer
+stops the run; invocation proves reachability, no invocation times out, and
+cleanup never mutates an outer wrapper. V1 is strict read-only admission state:
+absent/final permits while active/malformed blocks all related starts.
+
+Independent review found no material defect. The related matrix passes 28 files
+/ 778 tests. Six v2 suites pass 185/185 at 95.36% statements and 91.52% branches;
+build/type/runtime/lint/format/diff gates pass. Exact-head CI remains the global
+gate and no installed v2 receipt exists.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -2788,7 +2808,9 @@ forwarding outer wrappers while refusing to mutate them.
 - [tail] T43: fulfilled by the public source audit of selected-scope provenance and fetch ownership
 - [evidence] E86: page analytics and Datadog can wrap captured fetch while the list caller/transport expose only client coherence, not response ownership #code
 - [decision] D50: version and fix false top-level fetch liveness while keeping scope unresolved
-- [tail] T44: accept one wrapper-tolerant names-only action before any further installed evidence
+- [tail] T44: review the implemented wrapper-tolerant v2 before one separately versioned installed receipt
+- [evidence] E87: PR #167 cleanly merged the public fetch/scope provenance while owner scope stayed unresolved #code
+- [evidence] E88: v2 removes only false top-level fetch liveness, versions its protocol and adds strict read-only V1 admission #code
 
 ## Relations
 
@@ -2901,3 +2923,6 @@ forwarding outer wrappers while refusing to mutate them.
 - S99 — local receipt `LISKA-CHATGPT-HEADER-NAMES-CANARY-20261202`; visibility: local-only; fixed hook-unavailable terminal, unresolved scope and confirmed cleanup only
 - S100 — [ADR-094: Treat outer fetch wrappers as reachability, not owner proof](../adr/094-chatgpt-fetch-wrapper-and-scope-provenance.md)
 - S101 — local receipt `LISKA-CHATGPT-PUBLIC-SCOPE-FETCH-PROVENANCE-20261202`; visibility: repository-safe public module behavior, bounded GET/byte totals and exact-byte provenance only
+- S102 — [PR #167](https://github.com/la4ox/liska-threadkeeper/pull/167), exact reviewed head `3e05229`, merged main `fbaef66`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S103 — [ADR-095: Treat wrapper invocation as ChatGPT header-name observer reachability](../adr/095-wrapper-tolerant-chatgpt-header-names-v2.md)
+- S104 — local receipt `LISKA-CHATGPT-HEADER-NAMES-V2-IMPLEMENTATION-20261202`; visibility: local-only; version pins, wrapper/lease behavior and safe test/build counts only

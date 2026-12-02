@@ -14,7 +14,7 @@ import {
   type BrowserApi,
 } from './chatgpt-request-grammar-probe';
 
-export const HEADER_NAMES_BIRTH_PREFIX = 'liska-chatgpt-interactive-header-names-birth/1:';
+export const HEADER_NAMES_BIRTH_PREFIX = 'liska-chatgpt-interactive-header-names-birth/2:';
 
 export interface HeaderNamesRun {
   readonly api: BrowserApi;
@@ -50,15 +50,15 @@ export function readHeaderNamesPageWire(nonce: string): string {
   try {
     const href = window.location.href;
     if (
-      href !== `https://chatgpt.com/#liska-chatgpt-interactive-header-names=${nonce}` &&
+      href !== `https://chatgpt.com/#liska-chatgpt-interactive-header-names-v2=${nonce}` &&
       href !== 'https://chatgpt.com/'
     )
-      return 'liska-chatgpt-interactive-header-names-wire/1:route-mismatch';
+      return 'liska-chatgpt-interactive-header-names-wire/2:route-mismatch';
     const slot = Object.getOwnPropertyDescriptor(
       window,
       `__liskaChatGptInteractiveHeaderNames_${nonce}`
     );
-    if (!slot) return 'liska-chatgpt-interactive-header-names-wire/1:missing';
+    if (!slot) return 'liska-chatgpt-interactive-header-names-wire/2:missing';
     if (!slot.configurable && !slot.writable && !slot.enumerable) {
       const reader: unknown = slot.value;
       if (typeof reader === 'function') {
@@ -69,7 +69,7 @@ export function readHeaderNamesPageWire(nonce: string): string {
   } catch {
     // No page objects or exception details cross the MAIN/worker boundary.
   }
-  return 'liska-chatgpt-interactive-header-names-wire/1:invalid';
+  return 'liska-chatgpt-interactive-header-names-wire/2:invalid';
 }
 
 async function proveBirth(run: HeaderNamesRun, tabId: number, nonce: string) {

@@ -16,9 +16,10 @@ import {
 const nonce = '12345678-1234-1234-1234-123456789abc';
 const root = 'https://chatgpt.com/';
 const marker = root + HEADER_NAMES_MARKER + nonce;
+const oldHeaderNames = root + '#liska-chatgpt-interactive-header-names=' + nonce;
 const oldScope = root + '#liska-chatgpt-scope-schema=' + nonce;
 const oldGrammar = root + '#liska-chatgpt-request-grammar=' + nonce;
-const birthPrefix = 'liska-chatgpt-interactive-header-names-birth/1:';
+const birthPrefix = 'liska-chatgpt-interactive-header-names-birth/2:';
 const birthSource = readFileSync(
   resolve(import.meta.dirname, '../../src/content/capture/chatgpt-scope-schema-birth.iife.ts'),
   'utf8'
@@ -89,9 +90,10 @@ describe('compiled classic interactive header names branch', () => {
       own.mockRestore();
       expect(result).toBe(output);
     }
-    const prefix = 'liska-chatgpt-interactive-header-names-wire/1:';
+    const prefix = 'liska-chatgpt-interactive-header-names-wire/2:';
     for (const [href, slot, expected] of [
       [root + 'c/private', undefined, 'route-mismatch'],
+      [oldHeaderNames, undefined, 'route-mismatch'],
       [root, undefined, 'missing'],
       [marker, { ...descriptor, value: () => prefix + nonce + ':ready' }, nonce + ':ready'],
       [marker, { ...descriptor, value: () => 'a'.repeat(8_513) }, 'invalid'],
@@ -128,6 +130,7 @@ describe('compiled classic interactive header names branch', () => {
       [marker, headerSlot],
       [oldScope, scopeSlot],
       [oldGrammar, grammarSlot],
+      [oldHeaderNames, undefined],
       [root, undefined],
       [marker.replace('/#', '/c/private#'), undefined],
       [marker + '&extra', undefined],
@@ -141,10 +144,18 @@ describe('compiled classic interactive header names branch', () => {
       expect(fixture.window.setTimeout).toHaveBeenCalledTimes(expectedSlot ? 1 : 0);
       expect(fixture.fetch).not.toHaveBeenCalled();
     }
-    expect(legacy).toHaveBeenCalledTimes(3);
+    expect(legacy).toHaveBeenCalledTimes(4);
 
     const fixture = page(marker);
     runInNewContext(code, { window: fixture.window, legacy });
+    const outer: unknown = runInNewContext(
+      `for (let i = 0; i < 2; i++) {
+        const inner = window.fetch;
+        window.fetch = function (...args) { return Reflect.apply(inner, this, args); };
+      }
+      window.fetch;`,
+      { window: fixture.window }
+    );
     const pinned = (selected = nonce): unknown =>
       runInNewContext('(' + readHeaderNamesPageWire.toString() + ')(nonce)', {
         window: fixture.window,
@@ -153,6 +164,7 @@ describe('compiled classic interactive header names branch', () => {
     expect(parseHeaderNamesWire(pinned(), nonce)).toEqual({ kind: 'ready' });
     fixture.window.location.href = root;
     expect(Reflect.apply(fixture.window.fetch, fixture.window, [url])).toBe(fixture.promise);
+    expect(parseHeaderNamesWire(pinned(), nonce)).toEqual({ kind: 'pending' });
     await fixture.promise;
     expect(parseHeaderNamesWire(pinned(), nonce)).toMatchObject({
       kind: 'terminal',
@@ -160,12 +172,13 @@ describe('compiled classic interactive header names branch', () => {
     });
     expect(pinned()).not.toMatch(/PRIVATE|MARKED_TEST|offset|https:/);
     expect(fixture.fetch).toHaveBeenCalledExactlyOnceWith(url);
+    expect(fixture.window.fetch).toBe(outer);
     fixture.window.location.href = root + 'c/replacement';
     expect(parseHeaderNamesWire(pinned(), nonce)).toEqual({ kind: 'route-mismatch' });
   });
 
   it('latches the action-specific ISOLATED birth before MAIN and cannot be granted by a later URL change', () => {
-    for (const href of [marker, root, oldScope, oldGrammar, marker + '&extra']) {
+    for (const href of [marker, root, oldScope, oldGrammar, oldHeaderNames, marker + '&extra']) {
       const window = { location: { href }, top: undefined as unknown };
       window.top = window;
       const isolated = { window };

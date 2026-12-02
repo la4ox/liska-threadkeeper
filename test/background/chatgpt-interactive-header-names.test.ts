@@ -29,10 +29,12 @@ const other = '33333333-3333-3333-3333-333333333333';
 const doc = 'doc-id-12345';
 const root = 'https://chatgpt.com/';
 const marker = root + HEADER_NAMES_MARKER + nonce;
+const legacyKey = 'chatGptInteractiveHeaderNamesV1';
+const legacySchema = 'liska-chatgpt-interactive-header-names/1';
 const source = { tabId: 7, windowId: 2, url: root + 'c/PRIVATE_SOURCE' };
 const tabId = 12;
 const sender = { id: 'ext', url: 'chrome-extension://ext/src/popup/index.html' };
-const birth = `liska-chatgpt-interactive-header-names-birth/1:marker:${nonce}`;
+const birth = `liska-chatgpt-interactive-header-names-birth/2:marker:${nonce}`;
 const wire = (value: string) => HEADER_NAMES_WIRE + nonce + ':' + value;
 const ready = wire('ready');
 const pending = wire('pending');
@@ -49,6 +51,17 @@ const grammarIdentity = {
   ...identity,
   schema: INTERACTIVE_GRAMMAR_SCHEMA,
   kind: 'interactive-show-more',
+};
+const legacyIdentity = { ...identity, schema: legacySchema };
+const legacyFinal = {
+  ...legacyIdentity,
+  phase: 'final',
+  finishedAt: 1_000,
+  outcome: headerNamesOutcome(
+    { birthVerified: true, mainReaderReached: true, observerReady: true },
+    'closed',
+    { status: 'observed', headerNames: ['content-type', 'x-legacy-only'] }
+  ),
 };
 const permit = async () => true;
 const owner = { nonce, tabId, windowId: source.windowId, documentId: doc, allowActive: true };
@@ -110,6 +123,8 @@ function harness(...wires: unknown[]) {
         records.set(key, structuredClone(item));
       }
     }),
+    remove: vi.fn(async (key: string) => void records.delete(key)),
+    clear: vi.fn(async () => records.clear()),
   };
   const tabs = {
     query: vi.fn(async (query: { active?: boolean }) =>
@@ -285,6 +300,7 @@ describe('interactive header names session-owned lifecycle', () => {
     ['page-timeout', wire('stopped:page-timeout')],
     ['hook-unavailable', wire('not-armed')],
     ['result-invalid', wire('observed:x,x')],
+    ['result-invalid', `liska-chatgpt-interactive-header-names-wire/1:${nonce}:observed:x-old`],
     ['navigation-changed', HEADER_NAMES_WIRE + 'route-mismatch'],
   ])('stages and publishes only the fixed stop %s after exact cleanup', async (code, terminal) => {
     const h = harness(terminal);
@@ -318,7 +334,8 @@ describe('interactive header names session-owned lifecycle', () => {
 
   it.each([
     [null, 'birth-unavailable'],
-    ['liska-chatgpt-interactive-header-names-birth/1:other', 'navigation-changed'],
+    ['liska-chatgpt-interactive-header-names-birth/2:other', 'navigation-changed'],
+    [`liska-chatgpt-interactive-header-names-birth/1:marker:${nonce}`, 'result-invalid'],
     [birth.replace(nonce, other), 'navigation-changed'],
     ['liska-chatgpt-request-grammar-birth/1:marker:' + nonce, 'result-invalid'],
     [{ leaked: 'PRIVATE' }, 'result-invalid'],
@@ -717,6 +734,128 @@ describe('interactive header restart and cross-action admission', () => {
       outcome: { status: 'observed', cleanup: 'closed' },
     });
     expect(h.records.get(KEY)).toEqual(completedHeaders);
+  });
+
+  it.each(['absent', 'strict-final'])(
+    'admits all three starts with V1 %s, without displaying or writing V1',
+    async state => {
+      const h = harness(observed);
+      const hasLegacy = state === 'strict-final';
+      if (hasLegacy) h.records.set(legacyKey, legacyFinal);
+      expect(await readInteractiveHeaderNames()).toEqual({
+        schema: HEADER_NAMES_SCHEMA,
+        state: 'idle',
+      });
+      expect(h.storage.get).toHaveBeenCalledExactlyOnceWith(KEY);
+
+      expect(await startInteractiveHeaderNames(source, permit)).toMatchObject({ state: 'running' });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(KEY).toBe('chatGptInteractiveHeaderNamesV2');
+      expect(h.records.get(KEY)).toMatchObject({
+        schema: 'liska-chatgpt-interactive-header-names/2',
+        phase: 'final',
+      });
+      expect(JSON.stringify(await readInteractiveHeaderNames())).not.toContain('x-legacy-only');
+
+      // Reach checkpoints after the lease gate in both older actions.
+      h.tabs.create.mockRejectedValueOnce(new Error('FIXTURE_NO_TAB'));
+      expect(await startInteractiveGrammar(source, permit)).toMatchObject({ state: 'running' });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(h.records.get(GRAMMAR_KEY)).toMatchObject({
+        phase: 'final',
+        outcome: { status: 'stopped', code: 'tab-unavailable' },
+      });
+      h.state.sourceUrl = root + 'c/other-source';
+      expect(await passive()).toMatchObject({ code: 'source-required' });
+      expect(h.tabs.create).toHaveBeenCalledTimes(2);
+
+      expect(h.records.get(legacyKey)).toBe(hasLegacy ? legacyFinal : undefined);
+      expect(h.storage.set.mock.calls.flatMap(([items]) => Object.keys(items))).not.toContain(
+        legacyKey
+      );
+      expect(h.storage.remove).not.toHaveBeenCalled();
+      expect(h.storage.clear).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each([
+    { label: 'reserved', value: { ...legacyIdentity, phase: 'reserved' } },
+    { label: 'creating', value: { ...legacyIdentity, phase: 'creating' } },
+    { label: 'bound', value: { ...legacyIdentity, phase: 'bound', owner: bound } },
+    { label: 'pinned', value: { ...legacyIdentity, phase: 'pinned', owner: pinned } },
+    { label: 'ready', value: { ...legacyIdentity, phase: 'ready', owner } },
+    { label: 'blocked', value: { ...legacyIdentity, phase: 'blocked', owner } },
+    { label: 'staged', value: { ...stage, ...legacyIdentity } },
+    { label: 'fake final', value: { phase: 'final' } },
+    { label: 'V2 schema', value: { ...legacyFinal, schema: HEADER_NAMES_SCHEMA } },
+    { label: 'wrong deadline', value: { ...legacyFinal, deadlineAt: 25_999 } },
+    { label: 'invalid finish', value: { ...legacyFinal, finishedAt: 999 } },
+    {
+      label: 'invalid outcome',
+      value: { ...legacyFinal, outcome: { ...legacyFinal.outcome, cleanup: 'uncertain' } },
+    },
+    { label: 'extra field', value: { ...legacyFinal, extra: true } },
+    { label: 'null', value: null },
+    { label: 'undefined', value: undefined },
+  ])(
+    'blocks all starts on $label V1 without read-side reconciliation or display',
+    async ({ value }) => {
+      const h = harness();
+      h.records.set(legacyKey, value);
+      const permitted = vi.fn(permit);
+      expect(await startInteractiveHeaderNames(source, permitted)).toMatchObject({
+        code: 'operation-in-progress',
+      });
+      expect(permitted).not.toHaveBeenCalled();
+      expect(await startInteractiveGrammar(source, permitted)).toMatchObject({
+        code: 'operation-in-progress',
+      });
+      expect(await passive(permitted)).toMatchObject({ code: 'operation-in-progress' });
+      expect(await readInteractiveHeaderNames()).toMatchObject({ state: 'idle' });
+      expect(h.records.has(legacyKey)).toBe(true);
+      expect(h.records.get(legacyKey)).toBe(value);
+      expect(h.storage.set).not.toHaveBeenCalled();
+      expect(h.storage.remove).not.toHaveBeenCalled();
+      expect(h.storage.clear).not.toHaveBeenCalled();
+      expect(h.tabs.create).not.toHaveBeenCalled();
+      expect(h.tabs.get).not.toHaveBeenCalled();
+      expect(h.tabs.remove).not.toHaveBeenCalled();
+      expect(h.execute).not.toHaveBeenCalled();
+    }
+  );
+
+  it('does not let a current final mask an expired active V1 lease', async () => {
+    vi.setSystemTime(50_000);
+    const h = harness();
+    const oldLease = { ...legacyIdentity, phase: 'ready', owner };
+    const currentFinal = {
+      ...legacyFinal,
+      ...identity,
+      outcome: headerNamesOutcome(
+        { birthVerified: false, mainReaderReached: false, observerReady: false },
+        'not-created',
+        { status: 'interrupted' }
+      ),
+    };
+    h.records.set(legacyKey, oldLease);
+    h.records.set(KEY, currentFinal);
+    expect(await startInteractiveHeaderNames(source, permit)).toMatchObject({
+      code: 'operation-in-progress',
+    });
+    expect(await startInteractiveGrammar(source, permit)).toMatchObject({
+      code: 'operation-in-progress',
+    });
+    expect(await passive()).toMatchObject({ code: 'operation-in-progress' });
+    expect(await readInteractiveHeaderNames()).toMatchObject({
+      state: 'final',
+      record: currentFinal,
+    });
+    expect(h.records.get(legacyKey)).toBe(oldLease);
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.storage.remove).not.toHaveBeenCalled();
+    expect(h.storage.clear).not.toHaveBeenCalled();
+    expect(h.tabs.remove).not.toHaveBeenCalled();
+    expect(h.execute).not.toHaveBeenCalled();
   });
 
   it.each([

@@ -1687,3 +1687,27 @@ different context. The separate native session-current check and
 hydration/session-switch guards are client coherence, not response-owner proof.
 Keep scope unresolved and limit any account work to an offline synthetic
 distinction between client-context agreement and provider-certified ownership.
+
+## 2026-12-02 wrapper-tolerant header-names v2 implementation
+
+PR #167 accepted ADR-094's public source boundary as merged `main` `fbaef66`.
+[ADR-095](adr/095-wrapper-tolerant-chatgpt-header-names-v2.md) now implements the
+separately versioned liveness correction: exact installation stays strict;
+later top-level replacement is not itself failure; a forwarded invocation proves
+reachability; no invocation times out; outer wrappers are never inspected or
+mutated.
+
+V2 pins schema/wire/marker/birth/session identities while preserving the action
+name, UI, kind, outcome shape, slots, permissions and manifest. Legacy V1 is
+admission-only: absent/strict-final permits, active/malformed blocks all related
+starts, and no V1 data is migrated, deleted, reconciled or displayed.
+
+Related checks pass 28 files / 778 tests. Six v2 suites pass 185/185 with
+95.36% statements / 91.52% branches / 99.27% functions / 98.09% lines.
+Build/TypeScript/service-worker runtime, full lint, formatting and diff checks
+pass; independent review is clean. The optional full local coverage run had no
+final V8 merge result, so exact-head CI remains required before installation.
+
+Do not install or run v2 before clean current-head CI, Code Review and Security
+Review. After merge, permit one separately recorded v2 receipt only. Keep scope,
+owner fingerprint, catalog, baseline, update discovery and scheduling gated.

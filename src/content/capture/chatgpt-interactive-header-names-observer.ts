@@ -342,7 +342,8 @@ function arm(
   let claimed = false;
   let expectedUrl = '';
   const readExpectedUrl = () => expectedUrl;
-  const isInstalled = () => {
+  // Top-level identity authorizes restoration only. A page wrapper may still call ours.
+  const canRestore = () => {
     const current = n.own(page, 'fetch');
     return current && n.own(current, 'value') && current.value === wrapper;
   };
@@ -352,7 +353,7 @@ function arm(
     expectedUrl = '';
     publish(wire);
     try {
-      if (isInstalled()) {
+      if (canRestore()) {
         if (original) n.define(page, 'fetch', original);
         else n.delete(page, 'fetch');
       }
@@ -370,7 +371,6 @@ function arm(
     try {
       if (!onRoute()) finish(stopWire('navigation-changed'));
       else if (n.now() >= expires) finish(stopWire('page-timeout'));
-      else if (!isInstalled()) finish(stopWire('hook-unavailable'));
     } catch {
       finish(stopWire('hook-unavailable'));
     }
@@ -441,6 +441,8 @@ function attach(
   finish: (wire: string) => void
 ): void {
   try {
+    // Attaching a rejection reaction can change unhandledrejection reporting,
+    // even though the original promise and rejection reason are unchanged.
     n.apply(n.promiseThen, promise, [
       (response: Response) => {
         check();

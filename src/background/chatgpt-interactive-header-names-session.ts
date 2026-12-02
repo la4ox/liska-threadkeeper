@@ -3,6 +3,7 @@ import {
   parseHeaderNamesIdentity,
   safeHeaderNamesInteger,
   snapshotHeaderNamesFinal,
+  validateLegacyHeaderNamesFinal,
   validHeaderNamesNonce,
   type HeaderNamesFinal,
   type HeaderNamesIdentity,
@@ -19,7 +20,8 @@ import {
 import { GRAMMAR_DOCUMENT, requestGrammarFields } from '../lib/chatgpt-request-grammar-contract';
 
 // Exactly one lease or final receipt. Never synced or copied to durable storage.
-export const HEADER_NAMES_SESSION_KEY = 'chatGptInteractiveHeaderNamesV1';
+export const HEADER_NAMES_SESSION_KEY = 'chatGptInteractiveHeaderNamesV2';
+const LEGACY_HEADER_NAMES_SESSION_KEY = 'chatGptInteractiveHeaderNamesV1';
 
 export interface OwnedHeaderNamesTab {
   readonly nonce: string;
@@ -175,6 +177,20 @@ export class HeaderNamesSession {
     return snapshotHeaderNamesSessionRecord(entry);
   }
 
+  async legacyLeaseClear(): Promise<boolean> {
+    try {
+      const raw = await this.storage.get(LEGACY_HEADER_NAMES_SESSION_KEY);
+      if (Reflect.ownKeys(raw).length === 0) requestGrammarFields(raw, []);
+      else {
+        const [entry] = requestGrammarFields(raw, [LEGACY_HEADER_NAMES_SESSION_KEY]);
+        validateLegacyHeaderNamesFinal(entry);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   /** Only the shared in-worker flight owner can mutate. Verify the expected stored generation first. */
   async replace(before: Record | undefined, next: Record): Promise<Record> {
     const current = await this.read();
@@ -192,8 +208,9 @@ export class HeaderNamesSession {
 /** Read-only admission in the shared flight. A foreign record is never reconciled here. */
 export async function headerNamesLeaseClear(): Promise<boolean> {
   try {
-    const record = await new HeaderNamesSession(chrome.storage.session).read();
-    return !record || record.phase === 'final';
+    const session = new HeaderNamesSession(chrome.storage.session);
+    const record = await session.read();
+    return (!record || record.phase === 'final') && (await session.legacyLeaseClear());
   } catch {
     return false;
   }

@@ -14,6 +14,8 @@ import {
 export const START_HEADER_NAMES = 'startChatGptInteractiveHeaderNames';
 export const READ_HEADER_NAMES = 'readChatGptInteractiveHeaderNames';
 export const HEADER_NAMES_IDENTITY_KEYS = ['schema', 'kind', 'runId', 'startedAt', 'deadlineAt'];
+const LEGACY_HEADER_NAMES_SCHEMA = 'liska-chatgpt-interactive-header-names/1';
+const LEGACY_HEADER_NAMES_WORKER_MS = 25_000;
 
 export interface HeaderNamesIdentity {
   readonly schema: typeof HEADER_NAMES_SCHEMA;
@@ -78,31 +80,48 @@ export function safeHeaderNamesInteger(value: unknown): value is number {
 }
 
 export function parseHeaderNamesIdentity(fields: unknown[]): HeaderNamesIdentity {
+  return parseIdentity(fields, HEADER_NAMES_SCHEMA, HEADER_NAMES_WORKER_MS);
+}
+
+function parseIdentity<Schema extends string>(
+  fields: unknown[],
+  expectedSchema: Schema,
+  workerMs: number
+) {
   const [schema, kind, runId, startedAt, deadlineAt] = fields;
   if (
-    schema !== HEADER_NAMES_SCHEMA ||
+    schema !== expectedSchema ||
     kind !== 'interactive-header-names' ||
     !validHeaderNamesRunId(runId) ||
     !safeHeaderNamesInteger(startedAt) ||
     !safeHeaderNamesInteger(deadlineAt) ||
-    deadlineAt !== startedAt + HEADER_NAMES_WORKER_MS
+    deadlineAt !== startedAt + workerMs
   )
     throw new Error('Invalid header names identity');
-  return { schema, kind, runId, startedAt, deadlineAt };
+  return { schema: expectedSchema, kind, runId, startedAt, deadlineAt } as const;
 }
 
 export function snapshotHeaderNamesFinal(raw: unknown): HeaderNamesFinal {
+  return snapshotFinal(raw, HEADER_NAMES_SCHEMA, HEADER_NAMES_WORKER_MS);
+}
+
+/** Admission only: V1 shares the exact final shape and outcome contract with V2. */
+export function validateLegacyHeaderNamesFinal(raw: unknown): void {
+  snapshotFinal(raw, LEGACY_HEADER_NAMES_SCHEMA, LEGACY_HEADER_NAMES_WORKER_MS);
+}
+
+function snapshotFinal<Schema extends string>(raw: unknown, schema: Schema, workerMs: number) {
   const fields = requestGrammarFields(raw, [
     ...HEADER_NAMES_IDENTITY_KEYS,
     'phase',
     'finishedAt',
     'outcome',
   ]);
-  const identity = parseHeaderNamesIdentity(fields);
+  const identity = parseIdentity(fields, schema, workerMs);
   const [, , , , , phase, finishedAt, outcome] = fields;
   if (phase !== 'final' || !safeHeaderNamesInteger(finishedAt) || finishedAt < identity.startedAt)
     throw new Error('Invalid header names timing');
-  return { ...identity, phase, finishedAt, outcome: snapshotHeaderNamesOutcome(outcome) };
+  return { ...identity, phase, finishedAt, outcome: snapshotHeaderNamesOutcome(outcome) } as const;
 }
 
 function viewFields(raw: unknown, fields: string[]): unknown[] {
