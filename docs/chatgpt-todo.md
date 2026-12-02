@@ -1502,3 +1502,29 @@ add XHR/DOM/all-network capture by reflex. The next separately reviewed evidence
 must distinguish another page transport/path from worker/server-rendered or
 hydrated data. Only that evidence may justify a new narrow observer. Account
 baseline, update discovery and scheduling remain gated.
+
+PR #161's exact reviewed head `8c88b38` passed CI, Code Review and Security
+Review without findings and merged as `ba1e69e`; reviewed-head ancestry was
+verified. Retain the no-candidate fetch window as transport-specific negative
+evidence. Next perform a source-backed transport/path audit; do not add generic
+XHR or network capture.
+
+## 2026-12-02 source-backed list transport checkpoint
+
+[ADR-091](adr/091-chatgpt-public-list-transport-source-audit.md) closes the
+transport hypothesis without changing runtime code. Exact installed AI Exporter
+4.6.3 has no ChatGPT account-history enumerator; its current-chat export and
+credential/header `/backend-api/` fetch hook do not explain list creation.
+
+The current unauthenticated public ChatGPT list helper uses
+`Request.safeGet("/conversations")`. Its exact traced request stack passes the
+GET URL/init to the bare global `fetch`; it does not choose XHR, beacon, worker
+messaging or a native bridge. The one ADR-090 root window therefore remains an
+honest no-invocation-at-this-wrapper result, not evidence of a missing endpoint.
+
+Do not add a generic observer or retry the passive root wait. Next map one
+bounded real page-owned pagination/archive/filter transition to this helper,
+arm before that action and retain only the existing first-candidate grammar
+projection. No direct provider dispatch, rendered-history scrape, body read,
+scope admission, catalog, baseline, update discovery or scheduler work follows
+from source alone.
