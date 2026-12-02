@@ -7913,3 +7913,27 @@ review found no material defect. Exact-head repository gates and installed
 Save → extension reload → explicit re-preview → `already-created` acceptance
 remain separate; no browser/provider action occurred in this implementation
 slice.
+
+PR #174's exact reviewed head `ef77308` passed CI, Code Review and Security
+Review without findings and merged into `main` as `9d5f987`. Review threads
+were empty, merge state was clean and reviewed-head ancestry was verified.
+
+The reviewed 70-file build was installed with tree SHA-256
+`2905e710d79b01e0cde525ed4317df9c3ba338f572f434de199f38d68a8e15f5`.
+The prior installed tree remains in a separate rollback and all 30 observed
+Drive upload hardlinks were preserved. Comet reloaded the unpacked extension.
+
+The first explicit installed Build / slot / attestation / Preview / Save
+sequence returned: “Paused baseline saved. No operations were created. Manual
+holds: 12. Unresolved: 0.” The extension was then genuinely reloaded. A new
+explicit archive selection, Build, slot, attestation and Preview reproduced the
+same 12/12/0 aggregate; the second Save returned: “This exact paused baseline
+was already saved. No operations were created. Manual holds: 12. Unresolved:
+0.”
+
+This proves native IndexedDB create, close/reopen and byte-identical reconcile
+across extension restart. It does not convert holds into completed snapshots or
+grant provider/export authority. No provider request, export dispatch, archive
+write, decision, reservation, retry or scheduler action followed. The durable
+paused seed is now the accepted Claude comparison baseline for a separate,
+manual provider-list update observation.

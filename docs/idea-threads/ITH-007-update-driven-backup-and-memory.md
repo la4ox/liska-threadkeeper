@@ -2834,6 +2834,37 @@ update observation or one append-only repair decision be designed.
 Trigger: one installed native create/reopen/reconcile receipt with no provider,
 export or archive mutation.
 
+### E100 — Native paused persistence survives a real extension reload
+
+PR #174 merged with clean exact-head CI, Code Review and Security Review and
+verified ancestry. The hash-matched build installed with every observed Drive
+upload hardlink preserved. One explicit Save created a paused owner with 12
+holds, 0 unresolved and 0 operations. After a genuine extension Reload and a
+fresh explicit archive selection/Preview, the second Save returned
+`already-created` with identical counts. No provider, export, archive or
+scheduler effect followed.
+
+### D57 — Treat the paused owner as the immutable Claude update baseline
+
+The 12 holds are now durable comparison truth, not pending capture work and not
+proof of completeness. Provider-specific update discovery must compare a fresh
+scope-bound list observation against the owner's opaque markers without opening
+all detail chats. It may report same, changed, new or incomparable candidates;
+it may not dispatch, retry or silently lift a hold.
+
+Evidence: E97, E100
+
+### T50 — Admit one manual Claude update observation
+
+Design and accept one explicit, bounded current-context observation using the
+existing two-page Claude list evidence and stable owner scope derivation. Bind
+it to the exact persisted slot owner and compare markers with the durable seed.
+Retain only append-only observation evidence in a separate reviewed boundary;
+no detail capture or automatic continuation follows.
+
+Trigger: a reviewed manual action proves exact scope/owner binding, bounded
+request counts, marker comparison and zero detail/export effects.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3049,6 +3080,9 @@ export or archive mutation.
 - [decision] D56: persist the exact slot-bound seed and every hold before granting any decision or operation authority
 - [evidence] E99: fresh paused-owner persistence passes local storage, route, UI, privacy and review gates; installed acceptance remains open #code
 - [tail] T49: accept installed create/reopen/already-created persistence before update polling or repair authority
+- [evidence] E100: an installed created -> extension reload -> already-created sequence retained 12 holds and zero operations without provider/export effects #live
+- [decision] D57: use the paused owner as immutable Claude update baseline, never as a queue of pending captures
+- [tail] T50: admit one scope-bound manual Claude marker observation with no detail capture or automatic continuation
 
 ## Relations
 
@@ -3181,3 +3215,5 @@ export or archive mutation.
 - S119 — [PR #173](https://github.com/la4ox/liska-threadkeeper/pull/173), exact reviewed head `006090c`, merged main `c1df0da`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S120 — [ADR-099: Save one paused Claude slot baseline locally](../adr/099-claude-slot-paused-baseline-persistence.md)
 - S121 — local receipt `LISKA-CLAUDE-SLOT-OWNER-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only
+- S122 — [PR #174](https://github.com/la4ox/liska-threadkeeper/pull/174), exact reviewed head `ef77308`, merged main `9d5f987`; CI/Code/Security Review clean, zero review threads, ancestry verified
+- S123 — local receipt `LISKA-CLAUDE-SLOT-OWNER-INSTALLED-20261202`; visibility: local-only; safe install/create/reload/reconcile counts and zero provider/export authority only
