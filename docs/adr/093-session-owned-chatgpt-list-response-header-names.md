@@ -1,6 +1,6 @@
 # ADR-093: Observe ChatGPT list response-header names in a session-owned run
 
-- Status: Implemented; installed observation pending
+- Status: Accepted; installed observation stopped safely
 - Date: 2026-12-02
 - Base main: `57756a81208ca66cfbce01b123360536c11cc302`
 - Scope: one separately authorized interactive observation of response-header names; no scope admission, catalog, baseline, update-discovery or scheduler authority
@@ -180,3 +180,23 @@ remains the authoritative global-coverage gate before any installed
 observation. Before the final same-origin candidate correction, a full
 non-coverage run passed 408 files / 13,447 tests with only the expected skips;
 the post-correction related matrix is green.
+
+## Installed outcome
+
+PR #165's exact reviewed head `a3b0e49` passed CI, Code Review and Security
+Review without findings and merged into `main` as `ce6e241`; reviewed-head
+ancestry and an empty review-thread set were verified.
+
+The exact merged build was installed with source/target parity: 67 files,
+6,324,086 bytes and aggregate SHA-256
+`2ead7ee83912ff3eaf24cccf224c00be0ae28555d3be8d9f5fcd30092f639cf9`.
+One trusted action produced a durable final receipt after popup reopen:
+`hook-unavailable`, `cleanup=closed`, no retained header names and unresolved
+scope. The owned temporary tab was absent afterwards. The run was not retried.
+
+This accepts the installed failure/cleanup/session boundary only. It does not
+establish header absence, the stage at which the hook became unavailable, or an
+account identity. In accordance with this ADR, another live run and broader
+observation remain unauthorized. Continue with a public-source provenance audit
+of selected-scope inputs and global-fetch capture/replacement before proposing
+any new observer or owner-binding contract.

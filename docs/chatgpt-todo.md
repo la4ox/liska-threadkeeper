@@ -1640,3 +1640,24 @@ explicit residuals: an unbound `creating` lease has no safe manual tab-cleanup
 target and clears only with the extension session; attaching the response
 handler can alter `unhandledrejection` reporting even though callers receive the
 same promise and result/reason.
+
+## 2026-12-02 installed response-header names outcome
+
+PR #165's exact reviewed head `a3b0e49` passed current-head CI, Code Review and
+Security Review without findings and merged as `ce6e241`; reviewed-head ancestry
+and zero review threads were verified. The exact installed build matched 67
+files / 6,324,086 bytes and aggregate SHA-256
+`2ead7ee83912ff3eaf24cccf224c00be0ae28555d3be8d9f5fcd30092f639cf9`,
+with the prior aggregate retained in a verified rollback.
+
+The single permitted trusted run stopped `hook-unavailable` with
+`cleanup=closed`; popup reopen preserved the terminal receipt, no header names
+were retained, scope remained unresolved and the marker tab was absent. Do not
+retry this action or reinterpret it as header absence.
+
+Next perform a repository-safe public-source provenance audit. Trace both the
+selected account/workspace inputs that constrain the current list helper and the
+ownership/capture timing of global `fetch`; determine whether a page replaces
+the document-start hook or the list stack captures an earlier reference. The
+audit grants no live retry, direct provider request, values/body access, scope
+binding, catalog, baseline, update-discovery or scheduler authority.
