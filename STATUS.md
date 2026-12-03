@@ -8132,8 +8132,35 @@ Independent review found no material P0–P2 defect. The manifest and ADR-097 ar
 unchanged, and the new runtime closure has no provider/tab/network/capture/
 export/destination/scheduler authority or dependency on Claude owner storage.
 
-No extension install, browser/provider action or real IndexedDB write has
-followed this implementation slice. After exact-head repository gates, the
-installed acceptance is local only: prove absent-list no-create, then explicit
-create, extension reload/reopen, exact list, explicit rename and second reopen,
-while the Claude domains and provider traffic remain untouched.
+PR #180's exact reviewed head `687a486` passed CI, Code Review and Security
+Review without findings and merged into `main` as `2507ddb`. Review threads
+were empty, mergeability was clean and a fresh fetch proved reviewed-head
+ancestry.
+
+The reviewed 70-file build was installed with source and target inventory
+SHA-256 `f88f5f7bdaaa3d9b29d909d2449cf2435a53450d7744c36809a0faaa94c26426`
+and 6,410,722 total bytes. The preceding installed tree remains in rollback
+`liska-rollback-20261203T105024714Z-af89919600c64b44b9473c78a202668a`.
+Comet reloaded only Liska; the browser and provider tabs were not restarted.
+
+The first installed Settings inventory returned zero ChatGPT slots and remained
+unselected. A read-only `indexedDB.databases()` enumeration inside the exact
+extension origin still listed only the four pre-existing owner/journal domains:
+`liska-chatgpt-local-slots-v1` had not been created. This accepts the absent-list
+no-create invariant in native Chromium storage.
+
+One explicit trusted Create saved `ChatGPT — основной`. After a real extension
+reload, the picker again started unselected and exposed the same ID suffix
+`0d20c8`; a native read-only transaction decoded exact revision zero. One
+explicit Rename to `ChatGPT — основной профиль` survived another reload as the
+same ID at revision one. A second explicit Rename restored the intended final
+label `ChatGPT — основной`; after the final reload, the native record retained
+the same ID and exact revision two.
+
+Every write stayed inside the sibling local database. No ChatGPT tab, provider
+request, conversation, catalog, export, destination, operation or scheduler was
+used, and the existing Claude catalog remained independently available in the
+same Settings surface. This accepts installed local intent persistence and CAS
+rename only. It does not establish ChatGPT account identity or scope. ADR-097
+remains unimplemented pending the user's separate acceptance of its weaker
+same-invocation client-side guarantee.

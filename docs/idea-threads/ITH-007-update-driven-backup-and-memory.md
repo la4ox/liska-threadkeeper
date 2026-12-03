@@ -3063,6 +3063,39 @@ Trigger: one installed create/reopen/rename/reopen receipt closes local storage;
 scope evidence, catalog admission, persisted selection and scheduling remain
 separate later decisions.
 
+### E107 — Native local slots preserve intent without creating provider authority
+
+PR #180 merged with clean exact-head CI, Code Review and Security Review and
+verified ancestry. The hash-matched reviewed build installed with rollback.
+Before any write, Settings listed zero slots while extension-origin database
+enumeration proved the sibling DB absent. One explicit Create survived Reload
+as `ChatGPT — основной`, stable ID suffix `0d20c8`, revision zero and an
+unselected picker.
+
+An explicit temporary Rename survived another Reload at revision one. A second
+Rename restored `ChatGPT — основной`; the final Reload retained the same ID at
+revision two. Every operation stayed local. No ChatGPT tab/request, conversation,
+catalog, export, destination, operation or scheduler participated.
+
+### D63 — Accept manual ChatGPT slot persistence without identity claims
+
+The installed sibling registry is now accepted as durable local human intent.
+It may name where future evidence belongs, but it is not evidence of which
+ChatGPT account owns a response. Preserve the unselected default and do not let
+slot equality grant scope, catalog or execution authority.
+
+Evidence: E106, E107
+
+### T56 — Decide whether request-scope consistency may guard a manual slot
+
+If the user explicitly accepts ADR-097's ordinary-data/trusted-at-birth and
+same-promise limitations, implement only its evidence action before any binding
+or catalog admission. If not, keep ChatGPT backup manual and do not enable an
+unattended scheduler that could silently cross accounts.
+
+Trigger: an explicit user decision accepts or rejects the weaker client-side
+scope witness; local slot persistence alone does not answer it.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3297,6 +3330,9 @@ separate later decisions.
 - [evidence] E106: one sibling ChatGPT label registry passes storage, route, popup, architecture, build and independent review gates without provider authority #code
 - [decision] D62: keep human slot intent separate from provider scope evidence and persist no current/default account
 - [tail] T55: accept absent-list no-create plus installed create/reopen/rename/reopen before any scope binding
+- [evidence] E107: installed native storage proved absent-list no-create and stable create/reopen/rename/reopen revisions while using no provider surface #live
+- [decision] D63: accept manual ChatGPT slots as durable human intent, never account identity or execution authority
+- [tail] T56: explicitly accept or reject ADR-097's weaker request-scope witness before any binding, catalog or unattended scheduler
 
 ## Relations
 
@@ -3441,3 +3477,5 @@ separate later decisions.
 - S131 — local receipt `LISKA-CLAUDE-CANDIDATE-NOOP-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport, disabled record action, absent candidate database and zero detail/export/download effects
 - S132 — [ADR-102: User-managed ChatGPT local slots](../adr/102-chatgpt-local-slots.md), base main `3375376292f714dafcb99ea00ab8e49c5c4777eb`
 - S133 — local receipt `LISKA-CHATGPT-LOCAL-SLOTS-IMPLEMENTATION-20261203`; visibility: local-only; 2,025-test implementation matrix, 93-test focused coverage and 176-test independent focused pass, exact schema/action boundaries and zero browser/provider authority only
+- S134 — [PR #180](https://github.com/la4ox/liska-threadkeeper/pull/180), exact reviewed head `687a486`, merged main `2507ddb`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
+- S135 — local receipt `LISKA-CHATGPT-LOCAL-SLOTS-INSTALLED-20261203`; visibility: local-only; installed inventory digest, absent-list no-create, stable ID suffix, revisions 0/1/2 and zero provider/export/scheduler authority only
