@@ -3270,13 +3270,18 @@ After exact-head repository gates and merge, install the hash-matched build with
 rollback. On the real existing slot and current Claude context, Inspect must
 report zero eligible work for the accepted twelve holds/twelve same state and
 must create no operation database, reservation, detail request or Obsidian
-write. Also verify the target Chromium popup/worker/content sender and context
-shape through the no-provider Arm path.
+write. This no-work path deliberately does not Arm content, so it proves only
+the installed popup/worker/local-source no-op boundary. It cannot establish the
+target Chromium popup/worker/content sender and context shape without an
+eligible target.
 
 A positive installed attempt waits for a naturally eligible target and its own
 fresh explicit click. It may issue one detail request; scope mismatch must write
 nothing, while success requires exact real-vault readback. Do not lift a hold,
-fabricate a candidate or retry a negative/unknown outcome for acceptance.
+fabricate a candidate or retry a negative/unknown outcome for acceptance. Its
+pre-charge Arm is the first installed sender/content compatibility gate; an
+unsupported Chromium shape must stop before database creation, charge or
+provider/sink effects.
 
 Trigger: the reviewed implementation head is merged and the installed no-work
 action is explicitly authorized. Repository success alone does not authorize a
