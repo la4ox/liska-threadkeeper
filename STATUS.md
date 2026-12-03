@@ -35,7 +35,7 @@ so exact mechanical verification was completed locally. No live vault write or
 third-party processor execution was performed. The source claim is deliberately
 limited to language-specific fenced-code dispatch.
 
-### Certified large ordinary reading batches — 2026-12-03 local candidate
+### Certified large ordinary reading batches — 2026-12-03 installed acceptance
 
 A fresh current-main installed regression on the known ChatGPT test conversation
 proved the raw-first boundary and exposed a later reading-view defect. Liska
@@ -78,12 +78,33 @@ integration tests; focused coverage is 95.97% statements, 92.10% branches, 100%
 functions and 98.19% lines. TypeScript, production build/service-worker runtime,
 lint with zero errors and no new warnings, formatting and diff checks pass.
 
-A read-only replay of the exact saved canonical companion produced byte-identical
-File/Obsidian reading strings: 8,564,530 bytes, SHA-256
+A read-only replay of the exact saved canonical companion first produced
+byte-identical File/Obsidian reading strings: 8,564,530 bytes, SHA-256
 `cca3279090a399cd6b9d95aa90338569f59ea861c7ee22bf3eb30accdb43a22b`.
-This is local rendering evidence only. The repaired build has not yet been
-installed and the original provider/destination export remains to be repeated
-once after exact-head repository review.
+That local-only checkpoint was then reviewed as PR #182. Its exact replacement
+head `4c518ffd1de171f82201f60c6aed288d03b472de` passed current-head CI, Code
+Review and Security Review and merged as
+`8ffb2991c4a211a925a172601dfbabdd0a6e7ebc`.
+
+The deterministic 70-file / 6,415,159-byte production build was installed with
+matching source/target aggregate SHA-256
+`249a79cedbf7e83f709f1eb4fa829b9fe48cdb6db36fbd150a36795bcac91786`;
+manifest SHA-256 is
+`e086397e42114153a73b32be685e937bf412a7a027aea660977979475f09df7f`.
+The preceding installed tree remains recoverable at
+`liska-rollback-20261203T123803181Z-7b9b8a3618b346fc99da4c64ab7211ab`.
+
+After one Liska reload, one explicit export selected the chooser's exact
+`#12 / 6,391 messages / current` branch of the same real ChatGPT conversation.
+It created a new append-only capture `e5e15c8a...`: raw 13,046,607 bytes,
+manifest 16,432 bytes and canonical 29,340,867 bytes. The separate Obsidian
+reading note and File Markdown are each 8,564,849 bytes and byte-identical at
+SHA-256 `da650b8432681724234daf02ebd2898baefc4640fed7b73229ef113da7a795a1`.
+Neither contains `inert-code-block-finalization-failed`. No second export was
+started, no chat message was sent and the earlier failed raw-first capture was
+preserved. This closes the exact installed current-branch File/Obsidian gate;
+ADR-103's append, markerless, all-branches and canonical-presentation nonclaims
+remain unchanged.
 
 ## Claude/DeepSeek aggregate provider budget — merged
 
