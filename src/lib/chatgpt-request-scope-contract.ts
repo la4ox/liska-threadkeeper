@@ -1,17 +1,17 @@
 import { sha256Hex } from './sha256';
 import {
   CHATGPT_REQUEST_SCOPE_HEADER,
+  CHATGPT_REQUEST_SCOPE_SCHEMA,
   projectOfflineRequestScope,
+  requestScopePreimage,
   type ScopeCarrier as Carrier,
   type ScopeProjectionOps,
 } from './chatgpt-request-scope-projection';
 
-export { CHATGPT_REQUEST_SCOPE_HEADER };
+export { CHATGPT_REQUEST_SCOPE_HEADER, CHATGPT_REQUEST_SCOPE_SCHEMA };
 
-export const CHATGPT_REQUEST_SCOPE_SCHEMA = 'liska-chatgpt-request-scope/1';
 export const CHATGPT_REQUEST_SCOPE_KEY_PREFIX = `${CHATGPT_REQUEST_SCOPE_SCHEMA}:sha256:`;
 
-const ORIGIN = 'https://chatgpt.com';
 const INVALID = Symbol('invalid request scope data');
 const OFFLINE_OPS: ScopeProjectionOps = {
   own: Object.getOwnPropertyDescriptor,
@@ -90,7 +90,7 @@ function fullDigest(value: unknown): value is string {
 async function hashScope(carrier: Carrier, value: string): Promise<ChatGptRequestScopeEvidence> {
   try {
     // Exact JSON array of strings; serialize the primitive value, not an array with possible toJSON.
-    const preimage = `["${CHATGPT_REQUEST_SCOPE_SCHEMA}","${ORIGIN}","${CHATGPT_REQUEST_SCOPE_HEADER}",${JSON.stringify(value)}]`;
+    const preimage = requestScopePreimage(JSON.stringify(value));
     const digest = await sha256Hex(new TextEncoder().encode(preimage));
     return observed(carrier, `${CHATGPT_REQUEST_SCOPE_KEY_PREFIX}${digest}`);
   } catch {

@@ -16,6 +16,10 @@ const HEADER_NAMES = resolve(
   ROOT,
   'src/content/capture/chatgpt-interactive-header-names-observer.ts'
 );
+const REQUEST_SCOPE = resolve(
+  ROOT,
+  'src/content/capture/chatgpt-interactive-request-scope-observer.ts'
+);
 const ASSET = /^assets\/chatgpt-document-start\.ts-loader-[A-Za-z0-9_-]+\.js$/;
 const MODULE = /^\.\/chatgpt-document-start\.ts-[A-Za-z0-9_-]+\.js$/;
 const DOTS = 'dots-schema-document-start.js';
@@ -96,7 +100,12 @@ export async function compileChatGptScopeSchemaPrologue(sourcePath = SOURCE) {
     'LiskaChatGptInteractiveHeaderNamesPrologue',
     'startChatGptInteractiveHeaderNames'
   );
-  const start = `${PREFIX}(function () {\n'use strict';\n${scope}${grammar}${headerNames}`;
+  const requestScope = await compileMarker(
+    REQUEST_SCOPE,
+    'LiskaChatGptInteractiveRequestScopePrologue',
+    'startChatGptInteractiveRequestScope'
+  );
+  const start = `${PREFIX}(function () {\n'use strict';\n${scope}${grammar}${headerNames}${requestScope}`;
   new Script(`${start}})();\n`);
   return start;
 }

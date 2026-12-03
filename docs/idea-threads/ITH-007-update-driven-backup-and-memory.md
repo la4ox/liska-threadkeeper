@@ -3096,6 +3096,8 @@ unattended scheduler that could silently cross accounts.
 Trigger: an explicit user decision accepts or rejects the weaker client-side
 scope witness; local slot persistence alone does not answer it.
 
+Status: fulfilled by the explicit acceptance recorded in E111.
+
 ### E108 — Raw-first ChatGPT evidence survived a large reading-view refusal
 
 One current-main installed export of the known ChatGPT regression conversation
@@ -3175,6 +3177,54 @@ surfaces fail closed. Reading-view success still grants no provider scope,
 archive-completeness, baseline or scheduler authority.
 
 Evidence: E108, E109, E110
+
+### E111 — The request-scope action is implemented without owner authority
+
+The user explicitly accepted ADR-097's ordinary-data/trusted-at-birth,
+transparent-Proxy, hostile-MAIN, downstream-WebIDL and same-original-promise
+limits. The resulting action admits only the first exact list request and only
+own-data `init.headers` record/tuple carriers. It preserves the original Fetch
+promise/throw, joins the ADR-096 digest with exact response gates and keeps all
+identity/owner claims unresolved.
+
+Active leases contain no digest or staged outcome. A private final digest can be
+written only after exact tab absence and generation revalidation; restart is
+cleanup-only. A strict public view carries no digest, nonce, carrier, route or
+private receipt fields. Current/legacy grammar and header-name actions mutually
+exclude the new lease without mutating it. Senior review found and closed a
+same-URL replacement gap by making exact birth/document proof the final awaited
+ownership check before removal; Chrome's later ID-only removal tail remains an
+explicit residual limit.
+
+The final serial all-files run passes 435 test files with one skipped and 13,982
+tests with three skipped. The initial coverage-wide pass exposed one expected
+LF-normalized denial-pin drift and resource-contended unrelated harness
+timeouts; the corrected pin plus all affected isolated harnesses pass. Exact-
+head CI coverage remains separate from this local receipt.
+
+### D66 — Accept request-scope consistency as evidence, never identity
+
+Use equal private pseudonyms only as equal accepted client-side inputs under
+ADR-096's linkable derivation contract. Do not infer native wire bytes, account
+identity, provider response owner, list completeness or cross-provider
+equivalence. The action stays evidence-only until exact-head repository gates,
+merge and one separately bounded installed receipt; it grants no catalog,
+baseline, candidate, capture, update-discovery or scheduler authority.
+
+Evidence: E91, E92, E93, E111
+
+### T58 — Accept one installed request-scope receipt without retry
+
+After the implementation passes the exact-head full suite, CI, Code Review and
+Security Review and merges, install the exact hash-matched build with rollback.
+Run the action at most once under the accepted weak guarantee. Require exact
+cleanup, a digest-free public observed receipt and private session evidence with
+all owner/identity fields unresolved. Do not retry an unknown, interrupted or
+negative outcome and do not bind the result to a slot or catalog in this tail.
+
+Trigger: the reviewed implementation head is merged and the separately bounded
+installed action is still authorized; implementation success alone is not a
+live receipt.
 
 ## Observations
 
@@ -3412,7 +3462,7 @@ Evidence: E108, E109, E110
 - [tail] T55: accept absent-list no-create plus installed create/reopen/rename/reopen before any scope binding
 - [evidence] E107: installed native storage proved absent-list no-create and stable create/reopen/rename/reopen revisions while using no provider surface #live
 - [decision] D63: accept manual ChatGPT slots as durable human intent, never account identity or execution authority
-- [tail] T56: explicitly accept or reject ADR-097's weaker request-scope witness before any binding, catalog or unattended scheduler
+- [tail] T56: fulfilled by explicit acceptance of ADR-097's weaker request-scope witness for the bounded evidence-only implementation
 - [evidence] E108: current-main raw-first companions survived while the large ordinary reading view refused at one fixed inert-code boundary #live
 - [rejected] X8: whole-parser cap growth and marker-only splitting cannot preserve the existing work and cross-context safety model
 - [evidence] E109: certified bounded batches pass synthetic/adversarial matrices and exact-canonical read-only replay; E110 closes the later installed gate #code
@@ -3420,6 +3470,9 @@ Evidence: E108, E109, E110
 - [tail] T57: fulfilled by the exact installed current-branch File/Obsidian parity receipt
 - [evidence] E110: the reviewed installed build preserved raw-first companions and produced byte-identical File/Obsidian Markdown with no fixed failure marker #live
 - [decision] D65: accept only the exact installed fresh ordinary current-branch boundary and preserve every ADR-103 nonclaim
+- [evidence] E111: the accepted request-scope action keeps digest and success out of active leases, exposes a digest-free public view and retains owner identity as unresolved #code
+- [decision] D66: treat request-scope pseudonym equality only as client-side consistency evidence, never account or response-owner identity
+- [tail] T58: after exact-head gates and merge, accept at most one installed request-scope receipt without retry or slot/catalog binding
 
 ## Relations
 
@@ -3571,3 +3624,4 @@ Evidence: E108, E109, E110
 - S138 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-IMPLEMENTATION-20261203`; visibility: local-only; synthetic/adversarial test counts, focused coverage, exact-canonical output hashes and zero installed/provider authority only
 - S139 — [PR #182](https://github.com/la4ox/liska-threadkeeper/pull/182), exact replacement head `4c518ff`, merged main `8ffb299`; current-head CI/Code/Security Review clean, zero unresolved threads and reviewed-head ancestry verified
 - S140 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-INSTALLED-20261203`; visibility: local-only; installed inventory digest, current-branch/message count, raw/manifest/canonical byte counts, equal destination length/SHA-256, absent fixed failure marker and no-retry fact only
+- S141 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-V1-IMPLEMENTATION-20261203`; visibility: local-only; accepted weak provenance boundary, action identities, focused/all-files test and coverage aggregates, cleanup-order repair, reviewer verdicts and zero installed/provider/catalog/scheduler authority only

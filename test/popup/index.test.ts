@@ -24,6 +24,9 @@ vi.mock('../../src/popup/chatgpt-interactive-grammar-tool', () => ({
 vi.mock('../../src/popup/chatgpt-interactive-header-names-tool', () => ({
   setupChatGptInteractiveHeaderNamesTool: vi.fn(),
 }));
+vi.mock('../../src/popup/chatgpt-interactive-request-scope-tool', () => ({
+  setupChatGptInteractiveRequestScopeTool: vi.fn(),
+}));
 
 import { getSettingsOrThrow } from '../../src/lib/storage';
 import { sendMessage } from '../../src/lib/messaging';
@@ -150,6 +153,9 @@ function buildPopupDom(): void {
     <button id="startChatGptInteractiveHeaderNamesBtn" type="button"></button>
     <button id="readChatGptInteractiveHeaderNamesBtn" type="button"></button>
     <div id="chatGptInteractiveHeaderNamesEvidence" hidden></div>
+    <button id="startChatGptInteractiveRequestScopeBtn" type="button"></button>
+    <button id="readChatGptInteractiveRequestScopeBtn" type="button"></button>
+    <div id="chatGptInteractiveRequestScopeEvidence" hidden></div>
     <section id="obsidianSettings">
       <div class="api-key-wrapper">
         <input type="password" id="apiKey" />

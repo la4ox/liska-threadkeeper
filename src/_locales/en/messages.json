@@ -1528,6 +1528,42 @@
     "message": "Header names receipt unavailable: $REASON$.",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptInteractiveRequestScopeAction": {
+    "message": "Observe ChatGPT request scope"
+  },
+  "chatGptInteractiveRequestScopeHelp": {
+    "message": "Start from ChatGPT. Wait for Liska to select one temporary ChatGPT tab. If it opens and Show more is available, you may click it once. A request can arrive first. Liska sends no requests and does not show the pseudonym or identify the response owner."
+  },
+  "chatGptInteractiveRequestScopeRefresh": {
+    "message": "Refresh request-scope evidence"
+  },
+  "chatGptInteractiveRequestScopePreparing": {
+    "message": "Preparing the temporary tab. Wait for Liska to select it, or reopen this popup to check for evidence."
+  },
+  "chatGptInteractiveRequestScopeReady": {
+    "message": "Observer ready. If Liska selects the temporary tab and Show more is available, you may click it once."
+  },
+  "chatGptInteractiveRequestScopeFinishing": {
+    "message": "Waiting to confirm the temporary tab is closed. Refresh to check."
+  },
+  "chatGptInteractiveRequestScopeObserved": {
+    "message": "Request scope observed; pseudonym hidden; response owner unresolved."
+  },
+  "chatGptInteractiveRequestScopeStopped": {
+    "message": "Observation stopped: $REASON$ (cleanup: $CLEANUP$). No pseudonym retained.",
+    "placeholders": { "reason": { "content": "$1" }, "cleanup": { "content": "$2" } }
+  },
+  "chatGptInteractiveRequestScopeInterrupted": {
+    "message": "Observation was interrupted (cleanup: $CLEANUP$). No pseudonym retained.",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveRequestScopeUncertain": {
+    "message": "Could not confirm cleanup. No results are available and new runs are blocked. Only if Liska had already selected its temporary tab, close that exact tab and refresh. If no tab was recorded, the block lasts until the extension session ends."
+  },
+  "chatGptInteractiveRequestScopeError": {
+    "message": "Request-scope evidence unavailable: $REASON$.",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "Inspect bounded active and archived list metadata in the selected Claude chat without exporting content"
   },

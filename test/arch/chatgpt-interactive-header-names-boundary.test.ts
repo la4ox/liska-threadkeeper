@@ -40,7 +40,9 @@ describe('interactive header names authority boundary', () => {
       /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(|\.clone\(|\.json\(|\.text\(|document\.|localStorage|sessionStorage|console\./u
     );
     expect(observer).toContain('H.prototype.keys');
-    expect(observer).toContain("['content-type']");
+    const gates = read('content/capture/chatgpt-list-observation-gates.ts');
+    expect(observer).toContain('gateListResponse(n, response, exactUrl)');
+    expect(gates).toContain("['content-type']");
     expect(read('background/chatgpt-interactive-header-names.ts')).toContain(
       'chrome.storage.session'
     );
