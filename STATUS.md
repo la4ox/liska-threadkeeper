@@ -7992,3 +7992,32 @@ archive mutation, export or scheduler action occurred in this implementation
 slice. The next gate is repository review followed by one installed
 trusted-click canary that must visibly return a truthful bounded receipt before
 any update candidate can gain capture authority.
+
+PR #176's exact reviewed head `377f5e9` passed CI, Code Review and Security
+Review without findings and merged into `main` as `1a762be`. Review threads
+were empty, mergeability was clean and a fresh fetch proved both the reviewed
+head and merge commit are ancestors of the new `origin/main`.
+
+The freshly rebuilt 70-file extension tree was deterministic across two local
+builds and installed with inventory SHA-256
+`4abfd01edfe28eced94883f21970ac148929a5dffb51bb2da038137c8cf39d42`.
+The previous 70-file installed tree remains intact at
+`dist-rollback-before-pr176-install-20261203`, with inventory SHA-256
+`ea2f550858d45e06870a9d7a5ca0ee3010804d6ff84993717ae4566d1ad3d266`.
+The staging tree was removed by the atomic swap, and the Comet extension page
+confirmed one explicit Liska Reload.
+
+From an already-open authenticated personal Claude chat, the existing
+`Claude — основной` slot was selected and **Check updates** was clicked exactly
+once. The installed receipt reported baseline 12, observed 12, same marker 12,
+different marker 0, incomparable 0, newly observed 0 and not observed 0. It
+also reported requests/pages `2/2` and literal zero detail requests, export
+dispatches and downloads.
+
+This accepts the first installed owner-bound update-discovery boundary for
+Claude. It proves a no-change observation against the durable paused seed; it
+does not prove account completeness, authorize a detail request, lift a hold,
+reserve capture work, mutate the archive or start a scheduler. The next
+provider-specific discovery gap remains ChatGPT owner binding; a future Claude
+changed/new candidate also needs a separate durable candidate-to-capture
+decision before any ordinary producer request.
