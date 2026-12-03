@@ -2908,6 +2908,42 @@ capture work.
 Trigger: one installed content-free receipt bound to the persisted owner, with
 confirmed cleanup and no archive/provider effects beyond the bounded list pair.
 
+### E102 — One installed owner-bound Claude update check reports no change
+
+PR #176 passed exact-head CI, Code Review and Security Review and merged with
+reviewed-head ancestry. A deterministic 70-file build was installed with a
+separate recoverable rollback, then explicitly reloaded in Comet. From one
+already-open authenticated personal Claude chat, the existing main slot was
+selected and **Check updates** was clicked once.
+
+The receipt reported baseline 12, observed 12 and same marker 12, with zero
+different, incomparable, newly observed and not-observed records. Transport was
+exactly two confirmed requests and two pages, with zero detail, export and
+download effects. The current account-verification banner did not prevent the
+read-only list observation; no message was sent to Claude.
+
+### D59 — Accept the Claude update boundary without creating work
+
+An all-same receipt is a verified no-op against this paused seed. It neither
+settles completeness nor refreshes captured snapshots. Even a future changed or
+new marker remains only a candidate until a separate durable decision binds one
+target to one ordinary producer request and factual destinations. No scheduler
+may infer capture authority from this observation.
+
+Evidence: E100, E101, E102
+
+### T52 — Establish the remaining provider-specific discovery boundary
+
+Return to ChatGPT owner binding and terminal update evidence without weakening
+its still-unresolved scope contract. Keep any future Claude candidate-to-capture
+transition separate from this read-only check. Only after provider-specific
+manual discovery and a resumable manual baseline are both accepted may the
+opt-in daily service gain budgets, backoff and scheduling authority.
+
+Trigger: one reviewed next slice either proves ChatGPT owner-bound discovery or
+defines one durable non-dispatching Claude candidate decision; neither follows
+automatically from E102.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3129,6 +3165,9 @@ confirmed cleanup and no archive/provider effects beyond the bounded list pair.
 - [evidence] E101: an existing-slot-only read path compares the durable seed with one bounded `/6` observation and passes local build, lifecycle, UI, architecture and review gates #code
 - [decision] D58: keep every marker class non-authorizing until a separate durable candidate-to-capture decision is reviewed
 - [tail] T51: accept one installed owner-bound `2/2` Claude update receipt with zero detail/export/download effects
+- [evidence] E102: one installed owner-bound Claude check returned 12/12 same markers, exact 2/2 transport and zero detail/export/download effects #live
+- [decision] D59: accept the all-same Claude receipt as a no-op and create no capture work
+- [tail] T52: establish ChatGPT owner-bound discovery or one separate durable Claude candidate decision before any scheduler
 
 ## Relations
 
@@ -3265,3 +3304,5 @@ confirmed cleanup and no archive/provider effects beyond the bounded list pair.
 - S123 — local receipt `LISKA-CLAUDE-SLOT-OWNER-INSTALLED-20261202`; visibility: local-only; safe install/create/reload/reconcile counts and zero provider/export authority only
 - S124 — [ADR-100: Owner-bound manual Claude list update check](../adr/100-claude-manual-update-check.md), base main `2b57560172607e58afb884f1bbc0f103adebe3ef`
 - S125 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-IMPLEMENTATION-20261202`; visibility: local-only; 395/395 final targeted tests, stable 70-file build inventory, 13,623-test committed-head coverage pass and zero browser/provider/export authority only
+- S126 — [PR #176](https://github.com/la4ox/liska-threadkeeper/pull/176), exact reviewed head `377f5e9`, merged main `1a762be`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
+- S127 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport and zero detail/export/download effects
