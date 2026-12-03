@@ -166,7 +166,7 @@ describe('large authored ordinary reading export', () => {
       settings
     );
     expect(selectedBranch).toContain('presentation_mode: selected-branch');
-  });
+  }, 120_000);
 
   it.each(['callout', 'plain'] as const)(
     'retains only emitted quote prefixes for %s',

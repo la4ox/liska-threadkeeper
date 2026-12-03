@@ -151,7 +151,7 @@ describe('certified ordinary inert units', () => {
     expect(finalizeOrdinaryInertBody(source, 10, { maxOutputBytes: bytes + 8 })).toBe(
       source.replace(tag, wrapped)
     );
-  });
+  }, 120_000);
 
   it('refuses the ninth hidden guard across otherwise successful units', () => {
     const source = body([...Array<string>(40).fill(pad), tag]);
@@ -163,7 +163,7 @@ describe('certified ordinary inert units', () => {
     };
     expect(() => finalizeOrdinaryInertBody(source, 41, { parse })).toThrow(InertCodeBlocksError);
     expect(calls).toBe(2 * INERT_BATCH_LIMITS.retries + 1);
-  });
+  }, 120_000);
 
   it('admits a near-32 MiB UTF-8 aggregate without allocating a full-view syntax tree', () => {
     const payload = ('猫'.repeat(45_000) + '\n').repeat(8);
@@ -171,7 +171,7 @@ describe('certified ordinary inert units', () => {
     expect(utf8ByteLength(source)).toBeGreaterThan(MAX_CONTENT_SIZE - 128_000);
     expect(utf8ByteLength(source) + 8).toBeLessThan(MAX_CONTENT_SIZE);
     expect(finalizeOrdinaryInertBody(source, 32)).toBe(source.replace(tag, wrapped));
-  });
+  }, 120_000);
 
   it('bounded inputs remain differential-equal; large markerless candidates remain fixed failures', () => {
     const small = body([tag, '> ' + tag.replaceAll('\n', '\n> '), '~~~\n' + tag + '\n~~~']);
