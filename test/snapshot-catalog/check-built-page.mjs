@@ -152,7 +152,7 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
     'missing-slot-preview'
   );
   assert(
-    !/liska-claude-slot-(?:execution-owner|target-seed)|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
+    !/liska-claude-slot-(?:execution-owner|target-seed)|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|checkClaudeUpdates|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
       combined
     ),
     'private-owner-or-dispatch-in-catalog-page'

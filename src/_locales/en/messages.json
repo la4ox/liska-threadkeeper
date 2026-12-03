@@ -1211,6 +1211,46 @@
   "status_catalogCopyUnavailable": {
     "message": "Copy result unavailable; it may have saved. Close and reopen the extension popup to inspect local slots. Nothing is retried automatically."
   },
+  "settings_updateCheck": { "message": "Check updates" },
+  "settings_updateCheckHelp": {
+    "message": "Check updates confirms this is your personal Claude context. It compares the saved paused baseline with the current lists once. Nothing is saved or exported. A different marker does not mean newer; not observed does not mean deleted."
+  },
+  "status_updateCheckRunning": {
+    "message": "Checking the saved baseline against the current Claude lists…"
+  },
+  "status_updateCheckUnavailable": {
+    "message": "Update check result unavailable. Nothing was saved or exported."
+  },
+  "status_updateCheckStopped": {
+    "message": "Update check stopped ($CODE$). Confirmed requests: $REQUESTS$, pages: $PAGES$. Nothing was saved or exported.",
+    "placeholders": {
+      "code": { "content": "$1" },
+      "requests": { "content": "$2" },
+      "pages": { "content": "$3" }
+    }
+  },
+  "status_updateCheckCompared": {
+    "message": "Baseline: $BASE$, observed: $OBS$. Same marker: $SAME$, different marker: $CHANGED$, incomparable: $INC$. Newly observed: $NEW$, not observed: $ABSENT$.",
+    "placeholders": {
+      "base": { "content": "$1" },
+      "obs": { "content": "$2" },
+      "same": { "content": "$3" },
+      "changed": { "content": "$4" },
+      "inc": { "content": "$5" },
+      "new": { "content": "$6" },
+      "absent": { "content": "$7" }
+    }
+  },
+  "status_updateCheckTransport": {
+    "message": "Requests/pages $REQUESTS$/$PAGES$ · Details $DETAILS$ · Exports $EXPORTS$ · Downloads $DOWNLOADS$.",
+    "placeholders": {
+      "requests": { "content": "$1" },
+      "pages": { "content": "$2" },
+      "details": { "content": "$3" },
+      "exports": { "content": "$4" },
+      "downloads": { "content": "$5" }
+    }
+  },
   "status_collectorExisting": {
     "message": "A catalog already exists in this slot ($CODE$); it was not replaced. Requests $REQUESTS$, pages $PAGES$, targets $TARGETS$, markers $MARKERS$.",
     "placeholders": {

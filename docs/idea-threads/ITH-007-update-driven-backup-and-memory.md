@@ -2865,6 +2865,49 @@ no detail capture or automatic continuation follows.
 Trigger: a reviewed manual action proves exact scope/owner binding, bounded
 request counts, marker comparison and zero detail/export effects.
 
+### E101 — The manual owner-bound update check is implemented locally
+
+ADR-100 adds an existing-slot-only popup action and a sibling read-only worker
+controller. Both owner stores are opened without initialization, the complete
+selected owner set and paused execution seed are reread around one unchanged
+serial `/6` active/archived observation, and the already-projected active body
+passes the pure terminal-page admission without a third request. The public
+receipt retains only seven comparison counts, confirmed request/page counts and
+literal zero detail/export/download counts.
+
+The final stable build passes 395/395 targeted tests across 15 files, including
+both native lifecycle harnesses, popup, controller and collector suites. Its
+70-file `dist` inventory stayed byte-identical across the checks. TypeScript,
+build/runtime, three emitted-page closures, formatting, lint and diff checks
+pass; independent review found no material defect. A separate stable committed-
+head coverage run then passed 419/420 files and 13,623/13,626 tests with the
+expected one-file / three-test skips and 95.02% statements. GitHub exact-head
+CI and installed provider evidence remain open.
+
+### D58 — Keep marker observation non-authorizing
+
+Same, changed, incomparable, new and not-observed are discovery evidence only.
+They do not lift a durable hold, reserve work, open a detail chat, capture,
+export, retry or schedule anything. A changed marker means opaque inequality,
+not recency; absence from this one observation is not deletion. Any future
+candidate-to-capture transition needs its own reviewed durable decision and
+ordinary producer evidence.
+
+Evidence: E100, E101
+
+### T51 — Accept one installed bounded Claude update receipt
+
+After exact-head CI, Code Review and Security Review, install the hash-matched
+build without losing local browser state. From the currently authenticated
+personal Claude chat, choose the existing slot and click **Check updates** once.
+Require either a truthful stopped receipt or one compared receipt with exactly
+two confirmed requests/pages, aggregate-only marker classes and explicit zero
+detail/export/download effects. Do not retry automatically or continue into
+capture work.
+
+Trigger: one installed content-free receipt bound to the persisted owner, with
+confirmed cleanup and no archive/provider effects beyond the bounded list pair.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3083,6 +3126,9 @@ request counts, marker comparison and zero detail/export effects.
 - [evidence] E100: an installed created -> extension reload -> already-created sequence retained 12 holds and zero operations without provider/export effects #live
 - [decision] D57: use the paused owner as immutable Claude update baseline, never as a queue of pending captures
 - [tail] T50: admit one scope-bound manual Claude marker observation with no detail capture or automatic continuation
+- [evidence] E101: an existing-slot-only read path compares the durable seed with one bounded `/6` observation and passes local build, lifecycle, UI, architecture and review gates #code
+- [decision] D58: keep every marker class non-authorizing until a separate durable candidate-to-capture decision is reviewed
+- [tail] T51: accept one installed owner-bound `2/2` Claude update receipt with zero detail/export/download effects
 
 ## Relations
 
@@ -3217,3 +3263,5 @@ request counts, marker comparison and zero detail/export effects.
 - S121 — local receipt `LISKA-CLAUDE-SLOT-OWNER-IMPLEMENTATION-20261202`; visibility: local-only; safe schema/action identities, aggregate test counts and zero live/provider/export authority only
 - S122 — [PR #174](https://github.com/la4ox/liska-threadkeeper/pull/174), exact reviewed head `ef77308`, merged main `9d5f987`; CI/Code/Security Review clean, zero review threads, ancestry verified
 - S123 — local receipt `LISKA-CLAUDE-SLOT-OWNER-INSTALLED-20261202`; visibility: local-only; safe install/create/reload/reconcile counts and zero provider/export authority only
+- S124 — [ADR-100: Owner-bound manual Claude list update check](../adr/100-claude-manual-update-check.md), base main `2b57560172607e58afb884f1bbc0f103adebe3ef`
+- S125 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-IMPLEMENTATION-20261202`; visibility: local-only; 395/395 final targeted tests, stable 70-file build inventory, 13,623-test committed-head coverage pass and zero browser/provider/export authority only

@@ -174,7 +174,7 @@ describe('unwired pure Claude baseline catalog boundary', () => {
     }
   });
 
-  it('admits only the storage-only owner codecs and the trusted collector bridge as consumers', () => {
+  it('admits only the owner codecs and the two trusted bounded observation consumers', () => {
     const external = files('src').filter(file => !file.startsWith(modulePath + '/'));
     expect(external.length).toBeGreaterThan(100);
     const consumers = new Set<string>();
@@ -193,6 +193,7 @@ describe('unwired pure Claude baseline catalog boundary', () => {
         'src/account-catalog-owner/codec.ts',
         'src/account-catalog-owner/database.ts',
         'src/background/claude-account-collector.ts',
+        'src/background/claude-update-check.ts',
         `${ownerPath}/codec.ts`,
       ].sort()
     );

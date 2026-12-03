@@ -12,29 +12,7 @@ import { deriveSlotPreview, SlotPreviewError } from '../slot-preview/seed';
 import { saveView } from '../lib/slot-save-contract';
 import { savePausedBaseline } from '../slot-execution-owner';
 import { SlotOwnerError } from '../slot-execution-owner/errors';
-
-// The storage owner normally initializes a missing DB. A preview is not a
-// creator: intercept the actual open request, including deletion/open races.
-function existingOnly(factory: IDBFactory): IDBFactory {
-  return {
-    open(name: string, version?: number) {
-      const request = factory.open(name, version);
-      request.addEventListener(
-        'upgradeneeded',
-        event => {
-          event.stopImmediatePropagation();
-          try {
-            request.transaction!.abort();
-          } finally {
-            request.result.close();
-          }
-        },
-        { once: true }
-      );
-      return request;
-    },
-  } as IDBFactory;
-}
+import { existingOnly } from '../lib/existing-only-idb';
 
 async function inspect(request: PreviewRequest, factory = globalThis.indexedDB) {
   const db = await openAccountCatalog({ indexedDB: existingOnly(factory) });

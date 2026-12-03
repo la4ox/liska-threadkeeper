@@ -7,6 +7,7 @@ import { branchHtmlMessage } from './derived-branch-html-fixture';
 import { validateMessageContent } from '../../src/background/validation';
 import { slotInventory, adoptionReceipt } from '../../src/lib/account-slot-contract';
 import { collectorSummary } from '../../src/lib/claude-account-collector-contract';
+import { updateReceipt } from '../../src/lib/claude-update-check-contract';
 import { serializeSyncSettingsSnapshot } from '../../src/lib/sync-settings-snapshot';
 import { EXPORT_DURABLE_ACTIONS, EXPORT_STATE_KEY } from '../../src/lib/export-operation-contract';
 
@@ -19,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   dots: vi.fn(),
   claudeLists: vi.fn(),
   collector: vi.fn(),
+  update: vi.fn(),
   picker: vi.fn(),
   copy: vi.fn(),
   connection: vi.fn(),
@@ -41,6 +43,7 @@ vi.mock('../../src/background/account-slot-actions', () => ({
 vi.mock('../../src/background/claude-account-collector', () => ({
   collectClaudeAccountCatalog: mocks.collector,
 }));
+vi.mock('../../src/background/claude-update-check', () => ({ checkClaudeUpdates: mocks.update }));
 vi.mock('../../src/lib/storage', () => ({
   getSettings: mocks.settings,
   migrateSettings: async () => undefined,
@@ -282,6 +285,49 @@ describe('export authority at actual worker dispatch', () => {
       );
     }
   );
+  it('routes only the exact update click before generation stripping; no create/export/capture paths', async () => {
+    const message = { action: 'checkClaudeUpdates', source: collectorSource, slotId: slot.slotId };
+    expect(validateMessageContent(message)).toBe(true);
+    for (const extra of [
+      { scope: 'private' },
+      { owner: {} },
+      { slot },
+      { exportOperationId: 'a'.repeat(36) },
+      { textPreviewCaptureId: 'b'.repeat(36) },
+    ]) {
+      expect(validateMessageContent({ ...message, ...extra })).toBe(false);
+      expect(await dispatch({ ...message, ...extra }, popup())).toEqual(
+        updateReceipt('invalid-message')
+      );
+    }
+    for (const wrong of [
+      sender(),
+      { ...popup(), url: popup().url + '#x' },
+      { ...popup(), origin: 'https://claude.ai' },
+      { ...popup(), frameId: 1 },
+      { ...popup(), documentLifecycle: 'cached' },
+    ]) {
+      expect(await dispatch(message, wrong)).toEqual(updateReceipt('invalid-sender'));
+    }
+    expect(mocks.update).not.toHaveBeenCalled();
+    const stopped = updateReceipt('baseline-unavailable');
+    mocks.update
+      .mockResolvedValueOnce(stopped)
+      .mockResolvedValueOnce({ ...stopped, scope: 'private' })
+      .mockRejectedValueOnce(Error('private'));
+    expect(await dispatch(message, popup())).toEqual(stopped);
+    for (let i = 0; i < 2; i++)
+      expect(await dispatch(message, popup())).toEqual(updateReceipt('result-invalid'));
+    for (const sink of [
+      mocks.collector,
+      mocks.copy,
+      mocks.capture,
+      mocks.output,
+      mocks.archive,
+      mocks.binary,
+    ])
+      expect(sink).not.toHaveBeenCalled();
+  });
   it('routes only exact popup/action to a closed collector channel; worker errors and internals never escape', async () => {
     const action = collectorAction;
     const source = collectorSource;

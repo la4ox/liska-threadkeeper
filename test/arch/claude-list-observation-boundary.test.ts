@@ -26,7 +26,7 @@ const bannedIdentifiers =
 const bannedOutcome =
   /^(?:unchanged|changed|newer|older|current|complete|completed|up-to-date|skip_detail|skip_capture)$/u;
 
-describe('unwired pure Claude terminal list observation boundary', () => {
+describe('pure Claude terminal list observation boundary', () => {
   it('closes all runtime and type imports inside this provider-specific module', () => {
     const pending = [`${modulePath}/index.ts`];
     const visited = new Set<string>();
@@ -77,17 +77,20 @@ describe('unwired pure Claude terminal list observation boundary', () => {
       visit(tree);
     }
   });
-  it('has no importers or runtime wiring elsewhere in src', () => {
+  it('admits one consumer for a manual comparison only', () => {
+    const consumers: string[] = [];
     for (const file of files('src').filter(file => !file.startsWith(modulePath + '/'))) {
       const source = readFileSync(path.join(root, file), 'utf8');
-      expect(source).not.toContain('update-discovery/claude');
+      if (file !== 'src/background/claude-update-check.ts')
+        expect(source).not.toContain('update-discovery/claude');
       const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
       for (const reference of references(tree)) {
         if (!reference.startsWith('.')) continue;
         const target = path.posix.join(path.posix.dirname(file), reference);
-        expect(target === modulePath || target.startsWith(modulePath + '/')).toBe(false);
+        if (target === modulePath || target.startsWith(modulePath + '/')) consumers.push(file);
       }
     }
+    expect(consumers).toEqual(['src/background/claude-update-check.ts']);
     for (const file of ['vite.config.ts', 'src/manifest.json', 'src/background/service-worker.ts'])
       expect(readFileSync(path.join(root, file), 'utf8')).not.toContain('update-discovery');
   });

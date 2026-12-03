@@ -5,17 +5,11 @@ import {
 } from '../account-catalog-owner/codec';
 import type { SAME_SLOT } from '../lib/slot-preview-contract';
 import { deriveSlotPreview } from '../slot-preview/seed';
-import {
-  LIMITS,
-  canonicalByteView,
-  decodeRecord,
-  ownerKey,
-  pausedRecord,
-  recordBytes,
-} from './codec';
+import { LIMITS, canonicalByteView, ownerKey, pausedRecord, recordBytes } from './codec';
 import { openOwnerDatabase, type SlotOwnerOptions } from './database';
 import { SlotOwnerError } from './errors';
 import { SlotOwnerConnection } from './transaction';
+import { readPausedRecord } from './reader';
 
 type Inputs = [
   source: AccountCatalogOwner,
@@ -90,15 +84,7 @@ export async function openSlotOwners(options: SlotOwnerOptions = {}) {
     ) {
       return insert(connection, await prepare(source, slotId, attestation, catalogText), signal);
     },
-    async read(ref: AccountCatalogOwnerRef) {
-      const key = ownerKey(ref);
-      const row = await connection.run<null | { bytes: unknown }>('readonly', tx =>
-        tx.request(tx.store.openCursor(key), cursor =>
-          tx.finish(cursor ? { bytes: cursor.value } : null)
-        )
-      );
-      return row && decodeRecord(row.bytes, key);
-    },
+    read: (ref: AccountCatalogOwnerRef) => readPausedRecord(connection, ref),
     close: () => connection.close(),
   });
 }

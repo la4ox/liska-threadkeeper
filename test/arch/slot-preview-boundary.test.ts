@@ -49,8 +49,16 @@ describe('slot-bound preview production boundary', () => {
           'slot-preview-contract',
           'slot-save-contract',
           'sha256',
+          'existing-only-idb',
         ]),
-        ...modules('slot-execution-owner', ['codec', 'errors', 'database', 'transaction', 'index']),
+        ...modules('slot-execution-owner', [
+          'codec',
+          'errors',
+          'database',
+          'transaction',
+          'index',
+          'reader',
+        ]),
         ...modules('account-catalog-owner', [
           'index',
           'codec',
@@ -114,7 +122,13 @@ describe('slot-bound preview production boundary', () => {
         !f.startsWith('slot-execution-owner/') &&
         /(?:from |import\()[^\n]*['"][^'"]*slot-execution-owner/u.test(read('src/' + f))
     );
-    expect(consumers).toEqual(['background/slot-preview-route.ts']);
+    expect(consumers.sort()).toEqual([
+      'background/claude-update-check.ts',
+      'background/slot-preview-route.ts',
+    ]);
+    expect(
+      read('src/background/claude-update-check.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
+    ).toEqual(["from '../slot-execution-owner/reader'"]);
     const storage = files
       .filter(f => f.startsWith('slot-execution-owner/'))
       .map(f => read('src/' + f))

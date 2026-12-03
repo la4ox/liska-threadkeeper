@@ -216,6 +216,16 @@
                 Collect from current tab
               </button>
               <button
+                id="checkClaudeUpdatesBtn"
+                class="btn secondary"
+                type="button"
+                disabled
+                aria-describedby="claudeUpdateCheckHelp"
+                data-i18n="settings_updateCheck"
+              >
+                Check updates
+              </button>
+              <button
                 id="adoptLegacyClaudeCatalogBtn"
                 class="btn secondary"
                 type="button"
@@ -230,6 +240,11 @@
               current tab, and keeps the original. Closing before dispatch cancels it; afterwards it
               may still save, even if the result is lost. Close and reopen the extension popup to
               inspect local slots. No automatic retry.
+            </p>
+            <p class="help" id="claudeUpdateCheckHelp" data-i18n="settings_updateCheckHelp">
+              Check updates confirms this is your personal Claude context. It compares the saved
+              paused baseline with the current lists once. Nothing is saved or exported. A different
+              marker does not mean newer; not observed does not mean deleted.
             </p>
           </div>
           <button id="probeClaudeListsBtn" class="tool-action" type="button">
