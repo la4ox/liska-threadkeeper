@@ -8065,9 +8065,35 @@ privacy closure, formatting, lint with zero errors and `git diff --check` pass.
 Independent review found no material defect, including the final IndexedDB
 request-error/terminal-event repair.
 
-No code was installed and no provider/browser action followed in this
-implementation slice. Positive record persistence and fault behavior are
-synthetic evidence only. After exact-head repository gates, the required live
-acceptance is the real 12/12/12 same scenario: exactly two list pages, no offer,
-disabled record action, no candidate database creation and zero downstream
-effects. A positive live change must not be manufactured.
+PR #178's exact reviewed head `2bf9140` passed CI, Code Review and Security
+Review without findings and merged into `main` as `f44c199`. Review threads
+were empty, mergeability was clean and a fresh fetch proved reviewed-head
+ancestry.
+
+The deterministic 70-file candidate build was installed with sorted-tree
+SHA-256 `157da32f9342b8c5aa4daf3f60bc1918a5488f86da6185bcfe9848a4c60c77fb`.
+The preceding reviewed tree remains recoverable at
+`dist-rollback-before-pr178-install-20261203`, with SHA-256
+`4abfd01edfe28eced94883f21970ac148929a5dffb51bb2da038137c8cf39d42`.
+The atomic staging directory was absent after the swap and Comet confirmed one
+explicit Liska reload.
+
+One installed **Check updates** click on the existing `Claude — основной`
+slot returned baseline 12, observed 12 and same marker 12, with zero different,
+incomparable, newly observed or not-observed targets. It also retained exact
+requests/pages `2/2` and zero detail, export and download effects. **Record
+candidate only** remained disabled.
+
+The no-create invariant was then checked independently inside the exact
+installed extension origin. Chromium's read-only `indexedDB.databases()`
+enumeration returned only the four pre-existing owner/journal databases; the
+`liska-claude-slot-candidate-decisions-v1` domain was absent. This is stronger
+than a raw LevelDB string scan and neither opens nor creates the missing
+database.
+
+This accepts the real 12/12/12 same scenario as a strict no-op: no offer, no
+candidate database and no downstream authority. Positive record persistence
+and fault behavior remain synthetic evidence only; a live change must not be
+manufactured. Before any scheduler, the next product decision remains ChatGPT
+owner binding, while a positive Claude candidate can wait for an organic
+changed/new/incomparable observation.
