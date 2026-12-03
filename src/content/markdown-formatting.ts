@@ -80,16 +80,31 @@ function messageMarkdown(
     : htmlToMarkdown(content, budget);
 }
 
-/**
- * Format a single message according to template options
- */
+/** Only the emitter knows where its own quote prefix ends and provider text begins. */
+export interface GeneratedQuoteSpan {
+  start: number;
+  end: number;
+}
+export type RecordQuoteSpan = (span: GeneratedQuoteSpan) => void;
+
+function quoteLines(body: string, prefix: string, record?: RecordQuoteSpan): string {
+  const quoted = body
+    .split('\n')
+    .map(line => `> ${line}`)
+    .join('\n');
+  record?.({ start: prefix.length, end: prefix.length + quoted.length });
+  return prefix + quoted;
+}
+
+/** Format a single message according to template options. */
 export function formatMessage(
   content: string,
   role: 'user' | 'assistant',
   options: TemplateOptions,
   source: AIPlatform,
   contentFormat: 'html' | 'markdown' = 'html',
-  budget: MarkdownWorkBudget = new MarkdownWorkBudget()
+  budget: MarkdownWorkBudget = new MarkdownWorkBudget(),
+  record?: RecordQuoteSpan
 ): string {
   // Convert HTML to Markdown for assistant messages; escape angle brackets and
   // `$` (Obsidian math) for user messages, which are plain pasted text.
@@ -97,6 +112,9 @@ export function formatMessage(
     messageMarkdown(content, role, contentFormat, budget)
   );
   const assistantLabel = PLATFORM_LABELS[source];
+  const header =
+    role === 'user' && options.includeQuestionHeaders ? buildQuestionHeader(content) : '';
+  const heading = header ? `${header}\n\n` : '';
 
   let formatted: string;
   switch (options.messageFormat) {
@@ -104,35 +122,22 @@ export function formatMessage(
       const calloutType = role === 'user' ? options.userCalloutType : options.assistantCalloutType;
       const label = role === 'user' ? 'User' : assistantLabel;
       // Format as Obsidian callout with proper line handling
-      const lines = markdown.split('\n');
-      const formattedLines = lines.map((line, i) =>
-        i === 0 ? `> [!${calloutType}] ${label}\n> ${line}` : `> ${line}`
-      );
-      formatted = formattedLines.join('\n');
+      record?.({ start: heading.length, end: heading.length + 1 });
+      formatted = quoteLines(markdown, `${heading}> [!${calloutType}] ${label}\n`, record);
       break;
     }
 
     case 'blockquote': {
       const label = role === 'user' ? '**User:**' : `**${assistantLabel}:**`;
-      const lines = markdown.split('\n').map(line => `> ${line}`);
-      formatted = `${label}\n${lines.join('\n')}`;
+      formatted = quoteLines(markdown, `${heading}${label}\n`, record);
       break;
     }
 
     case 'plain':
     default: {
       const label = role === 'user' ? '**User:**' : `**${assistantLabel}:**`;
-      formatted = `${label}\n\n${markdown}`;
+      formatted = `${heading}${label}\n\n${markdown}`;
       break;
-    }
-  }
-
-  // Optional: prepend `##` question header for user messages (issue #187).
-  // Uses the raw (pre-escape) content for a more readable TOC entry.
-  if (role === 'user' && options.includeQuestionHeaders) {
-    const header = buildQuestionHeader(content);
-    if (header) {
-      formatted = `${header}\n\n${formatted}`;
     }
   }
 
@@ -186,23 +191,26 @@ function toolPresentation(toolContent: string): { title: string; fencedBody: str
  * @param toolContent Raw tool content string (may contain bold summary, queries, results)
  * @param options Template options for format selection
  */
-export function formatToolContent(toolContent: string, options: TemplateOptions): string {
+export function formatToolContent(
+  toolContent: string,
+  options: TemplateOptions,
+  record?: RecordQuoteSpan
+): string {
   const { title, fencedBody } = toolPresentation(toolContent);
 
   switch (options.messageFormat) {
     case 'callout': {
       // Collapsible callout: [!ABSTRACT]- collapsed by default
+      record?.({ start: 0, end: 1 });
       if (!fencedBody) {
         return `> [!ABSTRACT]- ${title}`;
       }
-      const formatted = fencedBody.split('\n').map(line => `> ${line}`);
-      return `> [!ABSTRACT]- ${title}\n${formatted.join('\n')}`;
+      return quoteLines(fencedBody, `> [!ABSTRACT]- ${title}\n`, record);
     }
 
     case 'blockquote': {
       const header = `**${title}**`;
-      const quoted = fencedBody ? fencedBody.split('\n').map(line => `> ${line}`) : [];
-      return quoted.length > 0 ? `${header}\n${quoted.join('\n')}` : header;
+      return fencedBody ? quoteLines(fencedBody, `${header}\n`, record) : header;
     }
 
     case 'plain':

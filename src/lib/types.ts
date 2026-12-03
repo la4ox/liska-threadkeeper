@@ -166,6 +166,8 @@ export interface ObsidianNote {
   frontmatter: NoteFrontmatter;
   body: string;
   contentHash: string;
+  /** Composer hint for ordinary message bodies; never serialized as note metadata. */
+  messageBoundaryFormat?: 'v1';
   /** Runtime-only DOM history loader outcome; never serialized as frontmatter. */
   domHistoryLoad?: DomHistoryLoad;
   /**

@@ -27,6 +27,7 @@ export class InertCodeBlocksError extends Error {
 
 interface MarkdownNode extends Node {
   readonly lang?: string | null;
+  readonly value?: string;
   readonly children?: readonly MarkdownNode[];
 }
 
@@ -40,8 +41,14 @@ interface Edit extends SourceRange {
 }
 
 interface MarkdownAnalysis {
+  readonly guardIsRoot: boolean;
   readonly tagged: readonly SourceRange[];
   readonly protected: readonly SourceRange[];
+}
+
+interface UnitGuard {
+  text: string;
+  offset: number;
 }
 
 /** @internal Dependency seam for deterministic parser/output failure tests. */
@@ -114,9 +121,19 @@ function fencedCodeRange(source: string, range: SourceRange): boolean {
 function analyzeMarkdown(
   source: string,
   budget: MarkdownWorkBudget,
-  parse: typeof fromMarkdown
+  parse: typeof fromMarkdown,
+  guard?: UnitGuard
 ): MarkdownAnalysis {
   const root = parseMarkdown(source, budget, parse);
+  const children = childrenOf(root);
+  const last = children[children.length - 1];
+  const guardIsRoot =
+    guard === undefined ||
+    (last?.type === 'html' &&
+      last.value === guard.text &&
+      last.position?.start.offset === guard.offset &&
+      last.position?.end.offset === guard.offset + guard.text.length &&
+      source.startsWith(guard.text, guard.offset));
   const tagged: SourceRange[] = [];
   const protectedRanges: SourceRange[] = [];
   for (const node of budget.walk(root, childrenOf)) {
@@ -129,6 +146,7 @@ function analyzeMarkdown(
     }
   }
   return {
+    guardIsRoot,
     tagged,
     protected: protectedRanges.sort((left, right) => left.start - right.start),
   };
@@ -168,13 +186,12 @@ function lastNonWhitespace(source: string, start: number, end: number): number {
  * Find physical tagged-fence candidates at any column. Runs and suffixes are
  * examined once; CR, LF, and CRLF all terminate the same physical line.
  */
-function residualTaggedFenceCandidates(
+function* residualTaggedFenceCandidates(
   source: string,
   protectedRanges: readonly SourceRange[],
   budget: MarkdownWorkBudget
-): SourceRange[] {
+): Generator<SourceRange> {
   budget.scan(source.length);
-  const candidates: SourceRange[] = [];
   let lineStart = 0;
   while (lineStart < source.length) {
     const lineEnd = physicalLineEnd(source, lineStart);
@@ -188,7 +205,7 @@ function residualTaggedFenceCandidates(
       }
       const suffixStart = index + run;
       if (!protectedOffset(protectedRanges, index) && lastContent >= suffixStart) {
-        candidates.push({ start: index, end: lineEnd });
+        yield { start: index, end: lineEnd };
       }
       index = suffixStart;
     }
@@ -196,7 +213,6 @@ function residualTaggedFenceCandidates(
     if (source.charCodeAt(lineStart) === 13) lineStart += 1;
     if (source.charCodeAt(lineStart) === 10) lineStart += 1;
   }
-  return candidates;
 }
 
 function lineStart(source: string, offset: number): number {
@@ -279,12 +295,12 @@ function applyEdits(source: string, edits: readonly Edit[]): string {
   return chunks.toString();
 }
 
-function admittedOutputLimit(options: InertCodeBlocksOptions): number {
+export function admittedOutputLimit(options: InertCodeBlocksOptions): number {
   const value = options.maxOutputBytes ?? MAX_CONTENT_SIZE;
   return Number.isSafeInteger(value) && value >= 0 && value <= MAX_CONTENT_SIZE ? value : fail();
 }
 
-function admitSource(source: string, maxOutputBytes: number): void {
+export function admitInertSource(source: string, maxOutputBytes: number): void {
   if (
     typeof source !== 'string' ||
     source.length > MAX_CONTENT_SIZE ||
@@ -292,6 +308,50 @@ function admitSource(source: string, maxOutputBytes: number): void {
   ) {
     fail();
   }
+}
+
+/** @internal In a true fast path there is no parser or candidate-sized allocation. */
+export function hasPhysicalInertCandidate(source: string, budget: MarkdownWorkBudget): boolean {
+  return !residualTaggedFenceCandidates(source, [], budget).next().done;
+}
+
+/**
+ * @internal One admitted parser unit. A suffix guard must be the LAST direct
+ * root HTML node at its exact range on both sides of the edit. A missing guard
+ * is a rejected partition, never authority to release a prefix.
+ */
+export function finalizeInertUnit(
+  source: string,
+  budget: MarkdownWorkBudget,
+  parse: typeof fromMarkdown,
+  maxOutputBytes: number,
+  guard?: UnitGuard
+): string | null {
+  const analysis = analyzeMarkdown(source, budget, parse, guard);
+  if (!analysis.guardIsRoot) return null;
+  const edits = analysis.tagged
+    .map(range => editForTaggedCode(source, range, budget))
+    .sort((left, right) => left.start - right.start);
+  const output = edits.length ? applyEdits(source, edits) : source;
+  if (utf8ByteLength(output) > maxOutputBytes) fail();
+  // No new bytes means the first parse already proves the exact output unit.
+  const outputAnalysis =
+    edits.length || guard === undefined
+      ? analyzeMarkdown(
+          output,
+          budget,
+          parse,
+          guard && { text: guard.text, offset: guard.offset + (output.length - source.length) }
+        )
+      : analysis;
+  if (!outputAnalysis.guardIsRoot) return null;
+  if (
+    outputAnalysis.tagged.length !== 0 ||
+    !residualTaggedFenceCandidates(output, outputAnalysis.protected, budget).next().done
+  ) {
+    fail();
+  }
+  return output;
 }
 
 /**
@@ -304,24 +364,11 @@ export function makeTaggedCodeBlocksInert(
 ): string {
   try {
     const maxOutputBytes = admittedOutputLimit(options);
-    admitSource(source, maxOutputBytes);
+    admitInertSource(source, maxOutputBytes);
     const parse = options.parse ?? fromMarkdown;
     const budget = new MarkdownWorkBudget();
-    if (residualTaggedFenceCandidates(source, [], budget).length === 0) return source;
-    const analysis = analyzeMarkdown(source, budget, parse);
-    const edits = analysis.tagged
-      .map(range => editForTaggedCode(source, range, budget))
-      .sort((left, right) => left.start - right.start);
-    const output = applyEdits(source, edits);
-    if (utf8ByteLength(output) > maxOutputBytes) fail();
-    const outputAnalysis = analyzeMarkdown(output, budget, parse);
-    if (
-      outputAnalysis.tagged.length !== 0 ||
-      residualTaggedFenceCandidates(output, outputAnalysis.protected, budget).length !== 0
-    ) {
-      fail();
-    }
-    return output;
+    if (!hasPhysicalInertCandidate(source, budget)) return source;
+    return finalizeInertUnit(source, budget, parse, maxOutputBytes) ?? fail();
   } catch (error) {
     if (error instanceof InertCodeBlocksError) throw error;
     fail();
@@ -336,7 +383,7 @@ export function assertNoTaggedCodeBlocksBeforeOffset(
 ): void {
   try {
     const maxOutputBytes = admittedOutputLimit(options);
-    admitSource(source, maxOutputBytes);
+    admitInertSource(source, maxOutputBytes);
     if (
       !Number.isSafeInteger(offset) ||
       offset < 0 ||
@@ -346,19 +393,15 @@ export function assertNoTaggedCodeBlocksBeforeOffset(
       fail();
     }
     const budget = new MarkdownWorkBudget();
-    if (
-      !residualTaggedFenceCandidates(source, [], budget).some(candidate => candidate.start < offset)
-    ) {
+    const first = residualTaggedFenceCandidates(source, [], budget).next();
+    if (first.done || first.value.start >= offset) {
       return;
     }
     const parse = options.parse ?? fromMarkdown;
     const analysis = analyzeMarkdown(source, budget, parse);
     if (analysis.tagged.some(range => range.start < offset)) fail();
-    if (
-      residualTaggedFenceCandidates(source, analysis.protected, budget).some(
-        candidate => candidate.start < offset
-      )
-    ) {
+    const residual = residualTaggedFenceCandidates(source, analysis.protected, budget).next();
+    if (!residual.done && residual.value.start < offset) {
       fail();
     }
   } catch (error) {

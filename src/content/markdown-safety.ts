@@ -12,6 +12,8 @@ import { MESSAGE_BOUNDARY_FORMAT_MARKER, MESSAGE_BOUNDARY_MARKER } from '../lib/
 import { MAX_CONTENT_SIZE } from '../lib/constants';
 import { utf8ByteLength } from '../lib/byte-size';
 import { INERT_READING_DIAGNOSTIC, MarkdownWorkBudget } from '../lib/markdown-work-budget';
+import { generatedQuoteAuthority } from './generated-quote-authority';
+import type { GeneratedQuoteSpan } from './markdown-formatting';
 
 const LITERAL_OPEN_BRACKET = '&#91;';
 const LITERAL_IMAGE_OPEN = '&#33;&#91;';
@@ -575,8 +577,13 @@ function shiftTrustedHtmlRanges(
  * Always fall back from ORIGINAL input. Bounded blocks avoid retaining one
  * array entry per character; byte accounting stops before oversized expansion.
  */
-function failClosedMarkdown(source: string, trustedHtml: ReadonlyMap<number, number>): string {
+function failClosedMarkdown(
+  source: string,
+  trustedHtml: ReadonlyMap<number, number>,
+  spans: readonly GeneratedQuoteSpan[] = []
+): string {
   if (source.length > MAX_CONTENT_SIZE) return INERT_READING_DIAGNOSTIC;
+  const isGeneratedQuote = generatedQuoteAuthority(source, spans, trustedHtml);
   const chunks: string[] = [];
   let block = '';
   let bytes = 0;
@@ -603,10 +610,7 @@ function failClosedMarkdown(source: string, trustedHtml: ReadonlyMap<number, num
     } else {
       const escaped = slashParity === 1;
       slashParity = 0;
-      if (!escaped && character === '[') block += LITERAL_OPEN_BRACKET;
-      else if (!escaped && character === '<') block += LITERAL_OPEN_ANGLE;
-      else if (!escaped && character === '>') block += LITERAL_CLOSE_ANGLE;
-      else block += character;
+      block += escaped ? character : fallbackCharacter(character, cursor, isGeneratedQuote);
     }
     // Do not split a surrogate pair when measuring UTF-8 blocks.
     const code = source.charCodeAt(cursor);
@@ -616,6 +620,17 @@ function failClosedMarkdown(source: string, trustedHtml: ReadonlyMap<number, num
   }
   if (!flush()) return INERT_READING_DIAGNOSTIC;
   return chunks.join('');
+}
+
+function fallbackCharacter(
+  character: string,
+  offset: number,
+  isGeneratedQuote: (offset: number) => boolean
+): string {
+  if (character === '[') return LITERAL_OPEN_BRACKET;
+  if (character === '<') return LITERAL_OPEN_ANGLE;
+  if (character === '>' && !isGeneratedQuote(offset)) return LITERAL_CLOSE_ANGLE;
+  return character;
 }
 
 function parseMarkdown(source: string, budget: MarkdownWorkBudget): Root {
@@ -631,7 +646,8 @@ export function neutralizeActiveProviderMarkdown(
   source: string,
   trustedDestinations: readonly string[] = [],
   trustedHtmlRanges: readonly TrustedHtmlRange[] = [],
-  budget: MarkdownWorkBudget = new MarkdownWorkBudget()
+  budget: MarkdownWorkBudget = new MarkdownWorkBudget(),
+  quoteSpans: readonly GeneratedQuoteSpan[] = []
 ): string {
   if (!source.includes('[') && !source.includes('<')) return source;
   let originalTrustedHtml: ReadonlyMap<number, number> = new Map();
@@ -676,6 +692,6 @@ export function neutralizeActiveProviderMarkdown(
       ? output
       : failClosedMarkdown(source, originalTrustedHtml);
   } catch {
-    return failClosedMarkdown(source, originalTrustedHtml);
+    return failClosedMarkdown(source, originalTrustedHtml, quoteSpans);
   }
 }

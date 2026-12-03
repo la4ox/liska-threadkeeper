@@ -3096,6 +3096,62 @@ unattended scheduler that could silently cross accounts.
 Trigger: an explicit user decision accepts or rejects the weaker client-side
 scope witness; local slot persistence alone does not answer it.
 
+### E108 — Raw-first ChatGPT evidence survived a large reading-view refusal
+
+One current-main installed export of the known ChatGPT regression conversation
+persisted exact raw, manifest and canonical companions before File and the
+Obsidian reading note both stopped at `inert-code-block-finalization-failed`.
+Safe aggregate evidence retained 5,959 projected messages, a 5.27-million-char
+live blockquote body and six tagged blocks. No partial reading artifact was
+claimed and no second export was started.
+
+### X8 — Do not raise the whole parser cap or split at marker text alone
+
+A larger mdast allocation would weaken the work boundary, while trusted message
+markers deliberately remain countable even inside an unterminated fence. Blind
+per-message parsing can therefore reset syntax and expose a later tagged fence.
+Cross-message reference/math semantics also prevent segmenting the upstream
+active-resource policy as independent documents.
+
+Revisit when: a separately reviewed streaming CommonMark block parser can prove
+the full candidate-bearing 32 MiB envelope with equal or stronger bounds.
+
+### E109 — Certified batches render the exact saved canonical companion locally
+
+ADR-103 preserves only formatter-proven quote prefixes in the oversized active
+fallback, then certifies bounded late cuts with exact root-level guard comments
+before and after edits. A sticky aggregate ledger bounds every accepted/rejected
+unit. Synthetic 5,960-message live-shape tests, adversarial seams and a near-
+32 MiB multibyte case pass. Independent review found and closed a post-destination
+threshold-crossing P2 plus a forged append-hint scope gap.
+
+Read-only replay of the exact saved canonical companion produced equal File and
+Obsidian reading bytes with SHA-256 `cca327…a22b`; no text content was emitted.
+The repaired build is not installed yet.
+
+### D64 — Accept certified batching only for fresh ordinary non-append views
+
+Keep each parser allocation at 4 MiB, keep the 32 MiB output cap and require
+composer ownership plus post-destination root-guard proof. Preserve existing
+fail-closed behavior for markerless reports, the separate canonical selected-
+presentation renderer, append, giant single atoms and uncertifiable seams.
+Ordinary legacy current and explicitly selected branch notes share the certified
+sink. Do not infer archive completeness or provider scope from reading-view
+success.
+
+Evidence: E108, E109
+
+### T57 — Repeat the exact installed ChatGPT export once after review
+
+After current-head CI, Code Review and Security Review, install the hash-matched
+candidate with rollback. Repeat the same current-branch export once under live
+`blockquote / inert=true / append=false` settings. Require existing raw-first
+companions to remain valid, one new terminal File artifact, one verified
+Obsidian reading note, destination byte/hash parity and no fixed failure code.
+
+Trigger: the reviewed implementation head is merged and installed; do not retry
+an unknown or partial outcome.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3333,6 +3389,11 @@ scope witness; local slot persistence alone does not answer it.
 - [evidence] E107: installed native storage proved absent-list no-create and stable create/reopen/rename/reopen revisions while using no provider surface #live
 - [decision] D63: accept manual ChatGPT slots as durable human intent, never account identity or execution authority
 - [tail] T56: explicitly accept or reject ADR-097's weaker request-scope witness before any binding, catalog or unattended scheduler
+- [evidence] E108: current-main raw-first companions survived while the large ordinary reading view refused at one fixed inert-code boundary #live
+- [rejected] X8: whole-parser cap growth and marker-only splitting cannot preserve the existing work and cross-context safety model
+- [evidence] E109: certified bounded batches pass synthetic/adversarial matrices and exact-canonical read-only replay, but installed acceptance remains open #code
+- [decision] D64: admit certified batching only for fresh inert ordinary append-off views and retain every unsupported surface fail closed
+- [tail] T57: repeat one exact installed File/Obsidian export after clean current-head gates and require terminal parity
 
 ## Relations
 
@@ -3479,3 +3540,6 @@ scope witness; local slot persistence alone does not answer it.
 - S133 — local receipt `LISKA-CHATGPT-LOCAL-SLOTS-IMPLEMENTATION-20261203`; visibility: local-only; 2,025-test implementation matrix, 93-test focused coverage and 176-test independent focused pass, exact schema/action boundaries and zero browser/provider authority only
 - S134 — [PR #180](https://github.com/la4ox/liska-threadkeeper/pull/180), exact reviewed head `687a486`, merged main `2507ddb`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
 - S135 — local receipt `LISKA-CHATGPT-LOCAL-SLOTS-INSTALLED-20261203`; visibility: local-only; installed inventory digest, absent-list no-create, stable ID suffix, revisions 0/1/2 and zero provider/export/scheduler authority only
+- S136 — local receipt `LISKA-CHATGPT-LARGE-INERT-FAILURE-20261203`; visibility: local-only; raw/manifest/canonical byte counts, projected-message/body aggregates, fixed failure code and absent partial reading outputs only
+- S137 — [ADR-103: Certified inert-code batches for ordinary reading notes](../adr/103-certified-inert-message-batches.md), base main `2d072d13e9bccffe866301e428f5a5f33791a07d`
+- S138 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-IMPLEMENTATION-20261203`; visibility: local-only; synthetic/adversarial test counts, focused coverage, exact-canonical output hashes and zero installed/provider authority only
