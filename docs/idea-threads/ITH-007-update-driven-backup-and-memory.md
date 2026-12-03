@@ -3127,7 +3127,7 @@ threshold-crossing P2 plus a forged append-hint scope gap.
 
 Read-only replay of the exact saved canonical companion produced equal File and
 Obsidian reading bytes with SHA-256 `cca327…a22b`; no text content was emitted.
-The repaired build is not installed yet.
+At this checkpoint the repaired build was not installed; E110 closes that gate.
 
 ### D64 — Accept certified batching only for fresh ordinary non-append views
 
@@ -3151,6 +3151,30 @@ Obsidian reading note, destination byte/hash parity and no fixed failure code.
 
 Trigger: the reviewed implementation head is merged and installed; do not retry
 an unknown or partial outcome.
+
+Status: fulfilled by E110.
+
+### E110 — Installed current-branch destinations are byte-identical
+
+PR #182's exact replacement head passed current-head CI, Code Review and
+Security Review and merged as `8ffb299`. The matching 70-file build was
+installed with rollback retained. One explicit live run selected the chooser's
+`#12 / 6,391 messages / current` branch, created a new raw-first append-only
+capture and published both requested destinations. Raw, manifest and canonical
+sizes are 13,046,607, 16,432 and 29,340,867 bytes. File and Obsidian Markdown
+are each 8,564,849 bytes and share SHA-256 `da650b84…a795a1`; the fixed failure
+marker is absent. The earlier failed capture remains preserved and no second
+export or chat send occurred.
+
+### D65 — Accept the exact installed current-branch boundary without widening it
+
+Treat E110 as installed acceptance for fresh ordinary inert-enabled append-off
+current-branch File/Obsidian output. Keep ADR-103's markerless, all-branches,
+append, giant-atom, uncertifiable-seam and separate canonical-presentation
+surfaces fail closed. Reading-view success still grants no provider scope,
+archive-completeness, baseline or scheduler authority.
+
+Evidence: E108, E109, E110
 
 ## Observations
 
@@ -3391,9 +3415,11 @@ an unknown or partial outcome.
 - [tail] T56: explicitly accept or reject ADR-097's weaker request-scope witness before any binding, catalog or unattended scheduler
 - [evidence] E108: current-main raw-first companions survived while the large ordinary reading view refused at one fixed inert-code boundary #live
 - [rejected] X8: whole-parser cap growth and marker-only splitting cannot preserve the existing work and cross-context safety model
-- [evidence] E109: certified bounded batches pass synthetic/adversarial matrices and exact-canonical read-only replay, but installed acceptance remains open #code
+- [evidence] E109: certified bounded batches pass synthetic/adversarial matrices and exact-canonical read-only replay; E110 closes the later installed gate #code
 - [decision] D64: admit certified batching only for fresh inert ordinary append-off views and retain every unsupported surface fail closed
-- [tail] T57: repeat one exact installed File/Obsidian export after clean current-head gates and require terminal parity
+- [tail] T57: fulfilled by the exact installed current-branch File/Obsidian parity receipt
+- [evidence] E110: the reviewed installed build preserved raw-first companions and produced byte-identical File/Obsidian Markdown with no fixed failure marker #live
+- [decision] D65: accept only the exact installed fresh ordinary current-branch boundary and preserve every ADR-103 nonclaim
 
 ## Relations
 
@@ -3543,3 +3569,5 @@ an unknown or partial outcome.
 - S136 — local receipt `LISKA-CHATGPT-LARGE-INERT-FAILURE-20261203`; visibility: local-only; raw/manifest/canonical byte counts, projected-message/body aggregates, fixed failure code and absent partial reading outputs only
 - S137 — [ADR-103: Certified inert-code batches for ordinary reading notes](../adr/103-certified-inert-message-batches.md), base main `2d072d13e9bccffe866301e428f5a5f33791a07d`
 - S138 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-IMPLEMENTATION-20261203`; visibility: local-only; synthetic/adversarial test counts, focused coverage, exact-canonical output hashes and zero installed/provider authority only
+- S139 — [PR #182](https://github.com/la4ox/liska-threadkeeper/pull/182), exact replacement head `4c518ff`, merged main `8ffb299`; current-head CI/Code/Security Review clean, zero unresolved threads and reviewed-head ancestry verified
+- S140 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-INSTALLED-20261203`; visibility: local-only; installed inventory digest, current-branch/message count, raw/manifest/canonical byte counts, equal destination length/SHA-256, absent fixed failure marker and no-retry fact only

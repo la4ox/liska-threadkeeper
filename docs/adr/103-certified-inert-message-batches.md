@@ -1,6 +1,6 @@
 # ADR-103: Certified inert-code batches for ordinary reading notes
 
-Status: implemented locally; exact installed destination acceptance remains open.
+Status: accepted for the exact installed ordinary current-branch boundary.
 
 ## Context
 
@@ -75,6 +75,29 @@ Output bytes are charged before accepting each complete unit. No partial
 output is released. Formatting before this pass keeps its original shared
 budget; optional quote checks scan only disjoint spans (at most four per
 message, with a separate single bounded candidate scan and no parser).
+
+## Installed acceptance
+
+PR #182's exact replacement head
+`4c518ffd1de171f82201f60c6aed288d03b472de` passed current-head CI, Code
+Review and Security Review and merged as
+`8ffb2991c4a211a925a172601dfbabdd0a6e7ebc`. The resulting production build
+was installed with matching 70-file / 6,415,159-byte source and target
+inventories at aggregate SHA-256
+`249a79cedbf7e83f709f1eb4fa829b9fe48cdb6db36fbd150a36795bcac91786`.
+
+One explicit live export selected the chooser's exact current branch (`#12`,
+6,391 messages) of the original ChatGPT regression conversation. Raw-first
+persistence produced 13,046,607-byte raw, 16,432-byte manifest and
+29,340,867-byte canonical companions in a new append-only capture. The separate
+File and Obsidian Markdown destinations each contain 8,564,849 bytes and have
+identical SHA-256
+`da650b8432681724234daf02ebd2898baefc4640fed7b73229ef113da7a795a1`.
+The fixed failure marker is absent from both outputs. No retry, provider write,
+chat send, replacement or cleanup of the earlier failed capture occurred.
+
+This receipt accepts only the fresh ordinary inert-enabled append-off current-
+branch path described by this ADR. It does not widen the decision below.
 
 ## Nonclaims
 
