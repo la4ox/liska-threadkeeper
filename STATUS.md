@@ -35,6 +35,56 @@ so exact mechanical verification was completed locally. No live vault write or
 third-party processor execution was performed. The source claim is deliberately
 limited to language-specific fenced-code dispatch.
 
+### Certified large ordinary reading batches — 2026-12-03 local candidate
+
+A fresh current-main installed regression on the known ChatGPT test conversation
+proved the raw-first boundary and exposed a later reading-view defect. Liska
+durably wrote a 13,046,607-byte raw response, 16,432-byte manifest and
+29,340,867-byte canonical companion into one separate capture. File and the
+Obsidian reading note then both stopped with the exact fixed code
+`inert-code-block-finalization-failed`; no File artifact or partial reading note
+was published.
+
+The repository-safe reproduction projects 5,959 renderable messages into a
+5,273,350-character / 8,564,140-byte live-settings body (`blockquote`, inert on,
+append off). Six sparse tagged blocks forced the old whole-document path through
+the 4 Mi UTF-16 parser-unit ceiling even though the 32 MiB output boundary
+admitted the view. Raising the parser cap or splitting blindly at message markers
+was rejected: a marker may remain inside an unterminated fence, and document-wide
+reference/math state cannot be reset per message.
+
+[ADR-103](docs/adr/103-certified-inert-message-batches.md) keeps the conservative
+whole-view active-resource fallback. For oversized fresh ordinary renders only,
+the composer may preserve the first `>` that it—not provider text—emitted on a
+candidate-bearing quote line. The final destination body is then packed into
+bounded units around 512 KiB. A cut is accepted only when the actual following
+message marker is the exact last root-level mdast HTML node before and after
+edits. Hidden/forged/stale guards extend the same parser state under one sticky
+view ledger or fail; every parser unit remains capped at 4 MiB and final output
+at 32 MiB.
+
+The opt-in is an out-of-band fresh-render hint emitted for every eligible
+ordinary note so destination expansion cannot cross the threshold without
+ownership. The sink independently requires append mode off. Markerless Deep
+Research, the separate canonical selected-presentation renderer, existing-note
+append, giant single atoms and uncertifiable seams keep their prior fail-closed
+limits. Ordinary legacy current and explicitly selected branch notes share this
+certified sink. Raw/canonical/HTML/Text outputs are unchanged.
+
+The final focused matrix passes 435/435 tests after independent review repaired
+one destination threshold-crossing P2 and added an append-forgery defense. The
+implementation worker's broader matrices pass 536/536 focused and 107/107
+integration tests; focused coverage is 95.97% statements, 92.10% branches, 100%
+functions and 98.19% lines. TypeScript, production build/service-worker runtime,
+lint with zero errors and no new warnings, formatting and diff checks pass.
+
+A read-only replay of the exact saved canonical companion produced byte-identical
+File/Obsidian reading strings: 8,564,530 bytes, SHA-256
+`cca3279090a399cd6b9d95aa90338569f59ea861c7ee22bf3eb30accdb43a22b`.
+This is local rendering evidence only. The repaired build has not yet been
+installed and the original provider/destination export remains to be repeated
+once after exact-head repository review.
+
 ## Claude/DeepSeek aggregate provider budget — merged
 
 PR 107 merged reviewed head `dbab233` as `acccd3b` and addresses the current-main

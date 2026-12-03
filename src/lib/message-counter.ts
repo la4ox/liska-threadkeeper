@@ -14,6 +14,9 @@ export const MESSAGE_BOUNDARY_FORMAT_MARKER = '<!-- liska-message-boundaries:v1 
 /** Exact, content-free sentinel written immediately before one complete message group. */
 export const MESSAGE_BOUNDARY_MARKER = '<!-- liska-message:v1 -->';
 
+/** Maximum v1 sentinels admitted for large reading-body finalization, not an archive cap. */
+export const MAX_INERT_MESSAGE_MARKERS = 65_536;
+
 const INERT_FORMAT_MARKER = '<!-- liska-message-boundaries&#58;v1 -->';
 const INERT_MESSAGE_MARKER = '<!-- liska-message&#58;v1 -->';
 

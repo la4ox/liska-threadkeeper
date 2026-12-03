@@ -112,6 +112,7 @@ import {
 } from '../lib/constants';
 import { jsonUtf8ByteLength, utf8ByteLength } from '../lib/byte-size';
 import { generateNoteContent } from '../lib/note-generator';
+import { ordinaryReadingTemplate } from './ordinary-reading-template';
 import { sha256Hex } from '../lib/sha256';
 import { flattenLargeCallouts } from '../lib/callout-flatten';
 import { stripImagePlaceholders } from '../lib/image-output';
@@ -831,7 +832,7 @@ async function persistExtractedNote(
   extractionWarnings: string[] | undefined,
   isOperationCurrent?: () => boolean
 ): Promise<void> {
-  const note = conversationToNote(data, settings.templateOptions);
+  const note = conversationToNote(data, ordinaryReadingTemplate(settings));
   const expectedSyncSettingsSnapshot = archiveCompanion
     ? serializeSyncSettingsSnapshot(settings)
     : undefined;
@@ -1347,7 +1348,7 @@ export async function persistAllBranchesBundle(
   const summary = await persistAllBranchesPresentation(
     plan,
     companion,
-    settings.templateOptions,
+    ordinaryReadingTemplate(settings),
     settings.enableToolContent,
     outputs,
     createAllBranchesBootstrapDependencies({
@@ -1574,7 +1575,7 @@ async function localizedNoteForDestination(
     if (data === presentation.data) return original;
     const localized = conversationToNote(
       data,
-      presentation.settings.templateOptions,
+      ordinaryReadingTemplate(presentation.settings),
       presentation.renderedAt
     );
     return localized.fileName === original.fileName &&
@@ -1838,7 +1839,7 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
       const preparedAllBranches = prepareAllBranchesPersistence(
         result.allBranches,
         result.archiveCompanion,
-        settings.templateOptions,
+        ordinaryReadingTemplate(settings),
         settings.enableToolContent,
         enabledOutputs,
         false,
@@ -1946,7 +1947,7 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
     }
     if (canExportChatGptAttachments(result, settings, enabledOutputs)) {
       const renderedAt = new Date();
-      const note = conversationToNote(result.data, settings.templateOptions, renderedAt);
+      const note = conversationToNote(result.data, ordinaryReadingTemplate(settings), renderedAt);
       stage = 'saving the original ChatGPT raw archive companion';
       const attachmentExport = await persistChatGptDestinationHonestAttachments(
         result.chatGptAssetExportContext,
@@ -2003,7 +2004,7 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
       return;
     }
     if (claudeAttachments) {
-      const note = conversationToNote(result.data, settings.templateOptions);
+      const note = conversationToNote(result.data, ordinaryReadingTemplate(settings));
       const { claudeAssetExportContext, archiveCompanion } = result;
       const isConversationCurrent = () =>
         window.location.href === sourceRoute &&
@@ -2040,7 +2041,7 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
       return;
     }
     if (canExportDeepSeekAttachments(result, settings, enabledOutputs)) {
-      const note = conversationToNote(result.data, settings.templateOptions);
+      const note = conversationToNote(result.data, ordinaryReadingTemplate(settings));
       stage = 'saving the original DeepSeek raw archive companion';
       const attachmentExport = await persistDeepSeekDestinationHonestAttachments(
         result.deepSeekAssetExportContext,

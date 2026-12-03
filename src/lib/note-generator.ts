@@ -8,6 +8,7 @@
 import { escapeYamlValue } from './yaml-utils';
 import { LISKA_LOSS_DIAGNOSTICS_SCHEMA, normalizeLiskaLossDiagnostics } from './loss-diagnostics';
 import { makeTaggedCodeBlocksInert } from './inert-code-blocks';
+import { finalizeOrdinaryInertBody } from './inert-message-batches';
 import type { ObsidianNote, ExtensionSettings, NoteFrontmatter } from './types';
 
 /** Evidence fields are always emitted, independent from optional note fields. */
@@ -91,7 +92,15 @@ export function generateNoteContent(note: ObsidianNote, settings: ExtensionSetti
   lines.push('');
 
   // Add body
-  lines.push(settings.enableInertCodeBlocks ? makeTaggedCodeBlocksInert(note.body) : note.body);
+  if (!settings.enableInertCodeBlocks) lines.push(note.body);
+  else if (
+    settings.enableAppendMode === false &&
+    note.messageBoundaryFormat === 'v1' &&
+    note.frontmatter.type !== 'deep-research' &&
+    note.frontmatter.presentation_mode !== 'all-branches-index'
+  ) {
+    lines.push(finalizeOrdinaryInertBody(note.body, note.frontmatter.message_count));
+  } else lines.push(makeTaggedCodeBlocksInert(note.body));
 
   return lines.join('\n');
 }

@@ -7,7 +7,13 @@
  * - markdown-formatting.ts — Message formatting templates
  */
 
-import { formatMessage, formatToolContent } from './markdown-formatting';
+import {
+  formatMessage,
+  formatToolContent,
+  type GeneratedQuoteSpan,
+  type RecordQuoteSpan,
+} from './markdown-formatting';
+import { isFreshInertRender, type OrdinaryReadingTemplate } from './ordinary-reading-template';
 import { neutralizeActiveProviderMarkdown, type TrustedHtmlRange } from './markdown-safety';
 import { convertDeepResearchContent } from './markdown-deep-research';
 import { generateHash } from '../lib/hash';
@@ -19,14 +25,12 @@ import type {
   ObsidianNote,
   NoteFrontmatter,
   ConversationPresentationMetadata,
-  TemplateOptions,
   FilenameScheme,
-  ConversationMessage,
-  AIPlatform,
 } from '../lib/types';
 import { formatDateWithTimezone } from '../lib/date-utils';
 import { getDateVariables } from '../lib/path-utils';
 import {
+  MAX_INERT_MESSAGE_MARKERS,
   MESSAGE_BOUNDARY_FORMAT_MARKER,
   MESSAGE_BOUNDARY_MARKER,
   neutralizeMessageBoundaryMarkers,
@@ -166,7 +170,7 @@ function presentationFileName(
  */
 export function conversationToNote(
   data: ConversationData,
-  options: TemplateOptions,
+  options: OrdinaryReadingTemplate,
   renderedAt: Date = new Date()
 ): ObsidianNote {
   const timezone = options.timezone ?? 'UTC';
@@ -209,6 +213,9 @@ export function conversationToNote(
     frontmatter,
     body,
     contentHash,
+    ...(isFreshInertRender(options) &&
+      data.type !== 'deep-research' &&
+      data.presentation?.mode !== 'all-branches-index' && { messageBoundaryFormat: 'v1' }),
     ...(data.domHistoryLoad !== undefined && { domHistoryLoad: data.domHistoryLoad }),
     images: data.images ?? [],
   };
@@ -230,23 +237,10 @@ function deepResearchBody(data: ConversationData): string {
   );
 }
 
-function formatConversationMessage(
-  message: ConversationMessage,
-  options: TemplateOptions,
-  source: AIPlatform,
-  budget: MarkdownWorkBudget
+function ordinaryConversationBody(
+  data: ConversationData,
+  options: OrdinaryReadingTemplate
 ): string {
-  return formatMessage(
-    message.content,
-    message.role,
-    options,
-    source,
-    message.contentFormat,
-    budget
-  );
-}
-
-function ordinaryConversationBody(data: ConversationData, options: TemplateOptions): string {
   const budget = new MarkdownWorkBudget();
   const chunks = [`${MESSAGE_BOUNDARY_FORMAT_MARKER}\n\n`];
   let sourceLength = chunks[0].length;
@@ -257,22 +251,46 @@ function ordinaryConversationBody(data: ConversationData, options: TemplateOptio
   const trustedHtmlRanges: TrustedHtmlRange[] = [
     { start: 0, end: MESSAGE_BOUNDARY_FORMAT_MARKER.length },
   ];
+  const quoteSpans: GeneratedQuoteSpan[] = [];
+  const record: RecordQuoteSpan | undefined = recordLargeQuotes(data, options)
+    ? span => quoteSpans.push({ start: sourceLength + span.start, end: sourceLength + span.end })
+    : undefined;
   data.messages.forEach((message, index) => {
     if (index > 0) append('\n\n');
     const markerStart = sourceLength;
     append(MESSAGE_BOUNDARY_MARKER);
     trustedHtmlRanges.push({ start: markerStart, end: sourceLength });
 
-    const messageParts: string[] = [];
-    // Render tool content as a separate collapsible callout before the assistant message.
-    if (message.toolContent) messageParts.push(formatToolContent(message.toolContent, options));
-    messageParts.push(formatConversationMessage(message, options, data.source, budget));
-    append(`\n\n${messageParts.join('\n\n')}`);
+    append('\n\n');
+    if (message.toolContent) {
+      append(formatToolContent(message.toolContent, options, record));
+      append('\n\n');
+    }
+    append(
+      formatMessage(
+        message.content,
+        message.role,
+        options,
+        data.source,
+        message.contentFormat,
+        budget,
+        record
+      )
+    );
   });
   return neutralizeActiveProviderMarkdown(
     chunks.join(''),
     readingTrustedDestinations(data),
     trustedHtmlRanges,
-    budget
+    budget,
+    quoteSpans
+  );
+}
+
+function recordLargeQuotes(data: ConversationData, options: OrdinaryReadingTemplate): boolean {
+  return (
+    isFreshInertRender(options) &&
+    data.messages.length <= MAX_INERT_MESSAGE_MARKERS &&
+    data.presentation?.mode !== 'all-branches-index'
   );
 }
