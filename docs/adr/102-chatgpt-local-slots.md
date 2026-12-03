@@ -1,6 +1,6 @@
 # ADR-102: User-managed ChatGPT local slots
 
-Status: implemented locally; installed native-storage acceptance remains open.
+Status: accepted through installed native no-create/create/reopen/rename evidence.
 
 ## Decision
 
@@ -20,3 +20,19 @@ No conversation collection, provider request, ChatGPT account discovery, identit
 Rollback removes the Settings block and the three dedicated routes, ignoring the sibling database. It does not delete, migrate, or reinterpret the stored records. Re-enabling this version can read those records again.
 
 This decision neither accepts nor implements the separate ADR-097 live-observation work. Any optional future scope binding needs its own reviewed evidence, storage contract, and explicit user authorization. A local label or ID is not that evidence.
+
+## Installed evidence
+
+PR #180's reviewed head `687a486` passed current-head CI, Code Review and
+Security Review and merged as `2507ddb`; reviewed-head ancestry was verified.
+The exact 70-file installed inventory matched its source at SHA-256
+`f88f5f7bdaaa3d9b29d909d2449cf2435a53450d7744c36809a0faaa94c26426`,
+with the previous tree retained separately.
+
+Opening Settings first returned an empty unselected inventory. Extension-origin
+`indexedDB.databases()` still omitted the sibling domain, proving list did not
+create it. An explicit Create then retained `ChatGPT — основной`, ID suffix
+`0d20c8`, revision zero across Reload. Explicit revision-CAS Renames produced
+revision one with a temporary label and revision two after restoring the final
+label, preserving the same ID across both Reloads. No provider tab/request,
+conversation, catalog, export, destination, operation or scheduler participated.
