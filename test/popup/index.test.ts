@@ -134,6 +134,12 @@ function buildPopupDom(): void {
   ).join('\n');
 
   document.body.innerHTML = `
+    <select id="chatgptLocalSlot"></select>
+    <div id="chatgptLocalSlotEditor"><input id="chatgptLocalSlotLabel" /></div>
+    <button id="chatgptLocalSlotCreate" type="button"></button>
+    <button id="chatgptLocalSlotRename" type="button"></button>
+    <button id="chatgptLocalSlotRefresh" type="button"></button>
+    <div id="chatgptLocalSlotStatus"></div>
     <button id="probeChatGptScopeSchemaBtn" type="button"></button>
     <div id="chatGptScopeSchemaEvidence" hidden></div>
     <button id="probeChatGptRequestGrammarBtn" type="button"></button>
@@ -499,6 +505,14 @@ describe('canonical HTML popup setting markup', () => {
 describe('popup/app', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(chrome.runtime.sendMessage).mockImplementation(
+      (_message, callback) =>
+        (callback as (response: unknown) => void)?.({
+          schema: 'liska-chatgpt-local-slot-inventory/1',
+          code: 'listed',
+          slots: [],
+        }) as never
+    );
     vi.mocked(chrome.i18n.getMessage).mockImplementation(key => key);
     vi.mocked(sendMessage).mockImplementation(
       async message =>
@@ -509,6 +523,26 @@ describe('popup/app', () => {
   });
 
   describe('initPopup', () => {
+    it('initializes Claude and general Settings while the ChatGPT inventory is pending and after its failure', async () => {
+      buildPopupDom();
+      vi.mocked(getSettingsOrThrow).mockResolvedValue(storedSettings);
+      let reply: ((value: unknown) => void) | undefined;
+      vi.mocked(chrome.runtime.sendMessage).mockImplementation((_message, callback) => {
+        reply = callback as typeof reply;
+        return undefined as never;
+      });
+      await initPopup();
+      expect(sendMessage).toHaveBeenCalledWith({ action: 'listAccountCatalogSlots' });
+      expect(el<HTMLSelectElement>('claudeCatalogSlot').disabled).toBe(false);
+      expect(el<HTMLButtonElement>('saveBtn').disabled).toBe(false);
+      expect(el('chatgptLocalSlotStatus').textContent).toContain('Checking local slots');
+      expect(reply).toBeTypeOf('function');
+      reply?.({ malformed: true });
+      await Promise.resolve();
+      expect(el('chatgptLocalSlotStatus').textContent).toContain('could not be read');
+      expect(el<HTMLSelectElement>('claudeCatalogSlot').disabled).toBe(false);
+      expect(el<HTMLButtonElement>('saveBtn').disabled).toBe(false);
+    });
     it('retains Settings Test, Dots and Reconcile in a fallback-window URL', async () => {
       const previous = window.location.href;
       window.history.replaceState(null, '', '?surface=11111111-1111-4111-8111-111111111111');

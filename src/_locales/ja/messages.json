@@ -1,4 +1,49 @@
 {
+  "chatgptSlotsHeading": { "message": "ChatGPT ローカルスロット" },
+  "chatgptSlotsHelp": {
+    "message": "この端末内の整理専用です。ChatGPT アカウントとの連携や照合は行いません。会話も収集しません。"
+  },
+  "chatgptSlotsPicker": { "message": "ローカルスロット" },
+  "chatgptSlotsChoose": { "message": "ローカルスロットを選択…" },
+  "chatgptSlotsNew": { "message": "新しいローカルスロット…" },
+  "chatgptSlotsLabel": { "message": "ラベル" },
+  "chatgptSlotsLabelHelp": { "message": "前後に空白のない短いラベルを入力してください。" },
+  "chatgptSlotsCreate": { "message": "作成" },
+  "chatgptSlotsRename": { "message": "名前を変更" },
+  "chatgptSlotsRefresh": { "message": "再読み込み" },
+  "chatgptSlotsLoading": { "message": "ローカルスロットを確認しています…" },
+  "chatgptSlotsReady": { "message": "スロットを選択するか、新しく作成してください。" },
+  "chatgptSlotsFull": { "message": "16 個のローカルスロットはすべて使用中です。" },
+  "chatgptSlotsUnavailable": {
+    "message": "ローカルスロットを読み込めませんでした。再読み込みで確認してください。"
+  },
+  "chatgptSlotsUnsupported": {
+    "message": "このローカルスロットの保存形式には対応していません。データは初期化していません。"
+  },
+  "chatgptSlotsCorrupt": {
+    "message": "ローカルスロットのデータを検証できませんでした。データは初期化していません。"
+  },
+  "chatgptSlotsWorking": { "message": "ローカルスロットを保存しています…" },
+  "chatgptSlotsSaved": { "message": "ローカルスロットを保存しました。" },
+  "chatgptSlotsUnchanged": { "message": "ローカルスロットにはすでに同じラベルが付いています。" },
+  "chatgptSlotsConflict": {
+    "message": "ローカルスロットが変更されたか、同じ ID が使用中です。続ける前に再読み込みしてください。"
+  },
+  "chatgptSlotsStopped": {
+    "message": "ローカルスロットの変更を完了できませんでした。続ける前に再読み込みしてください。"
+  },
+  "chatgptSlotsRevisionLimit": {
+    "message": "このローカルスロットは名前の変更回数の上限に達しました。"
+  },
+  "chatgptSlotsUnknown": {
+    "message": "結果を確認できませんでした。もう一度操作する前に、再読み込みで確認してください。"
+  },
+  "chatgptSlotsReadbackMatch": {
+    "message": "ローカルスロットは指定した変更内容と一致しています。"
+  },
+  "chatgptSlotsReadbackMismatch": {
+    "message": "ローカルスロットは指定した変更内容と一致していません。"
+  },
   "settings_recordCandidate": { "message": "候補だけを記録" },
   "settings_recordCandidateHelp": {
     "message": "新たに確認した候補が1件のとき、判断だけをローカルに保存できます。会話は保存しません。送信後に閉じると、保存済みでも結果を確認できないことがあります。自動再試行やエクスポートは行いません。"

@@ -7,6 +7,7 @@
  */
 
 import { AccountCatalog } from './account-catalog';
+import { ChatGptLocalSlots } from './chatgpt-local-slots';
 import { getSettingsOrThrow } from '../lib/storage';
 import type {
   ExtensionSettings,
@@ -96,6 +97,21 @@ function queryAccountCatalogElements() {
     label: getElement<HTMLInputElement>('claudeCatalogLabel'),
     inventory: getElement<HTMLElement>('claudeCatalogInventory'),
   };
+}
+
+function setupChatGptLocalSlots(): void {
+  const slots = new ChatGptLocalSlots({
+    slot: getElement<HTMLSelectElement>('chatgptLocalSlot'),
+    editor: getElement<HTMLElement>('chatgptLocalSlotEditor'),
+    label: getElement<HTMLInputElement>('chatgptLocalSlotLabel'),
+    create: getElement<HTMLButtonElement>('chatgptLocalSlotCreate'),
+    rename: getElement<HTMLButtonElement>('chatgptLocalSlotRename'),
+    refresh: getElement<HTMLButtonElement>('chatgptLocalSlotRefresh'),
+    status: getElement<HTMLElement>('chatgptLocalSlotStatus'),
+  });
+  slots.setup();
+  // Its read failure or delayed reply cannot hold the Claude or general Settings gates.
+  void slots.refresh();
 }
 
 // DOM Elements — queried inside initPopup() (not at module scope) so that
@@ -228,6 +244,7 @@ export async function initPopup(): Promise<void> {
       getElement<HTMLButtonElement>('probeChatGptRequestGrammarBtn'),
       getElement<HTMLElement>('chatGptRequestGrammarEvidence')
     );
+    setupChatGptLocalSlots();
     await accountCatalog.refresh();
     setupArchiveToolListeners();
     archiveToolsReady = true;

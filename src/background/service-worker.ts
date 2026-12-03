@@ -4,6 +4,7 @@
  */
 
 import { routeAccountCatalogMessage } from './account-catalog-routes';
+import { routeChatGptLocalSlots } from './chatgpt-local-slots-route';
 import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeClaudeCandidate } from './claude-candidate-route';
 import { routeSlotPreview } from './slot-preview-route';
@@ -370,6 +371,8 @@ chrome.runtime.onMessage.addListener(
     // Entry admission for these closed routes shares one own action descriptor.
     // Collectors must see the original envelope, including any invalid extra fields.
     const entryAction = readOwnPropertyDescriptor(message, 'action');
+    const localSlots = routeChatGptLocalSlots(message, entryAction, sender, sendResponse);
+    if (localSlots !== undefined) return localSlots;
     const slotPreview = routeSlotPreview(message, entryAction, sender, sendResponse);
     if (slotPreview !== undefined) return slotPreview;
     if (entryAction?.value === 'probeChatGptScopeSchema') {
