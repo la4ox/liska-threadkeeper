@@ -195,6 +195,7 @@ describe('unwired pure Claude baseline catalog boundary', () => {
         'src/background/claude-account-collector.ts',
         'src/background/claude-update-check.ts',
         'src/claude-candidate-decision/codec.ts',
+        'src/lib/claude-response-scope.ts',
         `${ownerPath}/codec.ts`,
       ].sort()
     );

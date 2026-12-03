@@ -484,6 +484,34 @@ select {
   flex: 1 1 130px;
 }
 
+.manual-baseline {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.manual-baseline h4 {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.manual-baseline > .btn {
+  width: 100%;
+}
+
+.catalog-tool .manual-baseline-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.manual-baseline-confirmation input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--accent-primary);
+}
+
 .claude-list-evidence {
   margin-top: 6px;
   padding: 8px 10px;

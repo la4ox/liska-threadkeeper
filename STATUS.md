@@ -159,6 +159,72 @@ the exact Claude case passed 1/1. A final serial all-files run on the completed
 diff passed 435 test files with 1 skipped and 13,982 tests with 3 skipped in
 1,945.70 seconds. Exact-head CI coverage remains the repository gate.
 
+## One-target resumable Claude baseline — local vertical implementation
+
+[ADR-104](docs/adr/104-claude-manual-baseline-attempt.md) connects the accepted
+slot/catalog/paused-seed/candidate boundaries to one actual manual operation
+without widening the historical provider owner or ADR-099/101 records. The new
+separate execution database is the only mutable authority. Batch size is one;
+one outstanding attempt is allowed; every reopen is paused. Current
+`12 holds / 12 same` remains a strict zero-work no-op and does not create the
+operation database.
+
+A plain unresolved seed target is eligible only without a candidate. An exact
+retained ADR-101 candidate may authorize a distinct later observation for a
+held or new conversation without changing or lifting the historical hold;
+`incomparable` is not claimed to prove a provider version change. Simultaneous
+unresolved plus candidate evidence is ambiguous and stops. Another slot,
+scope, collection, seed or conversation cannot lend authority.
+
+Before a lifetime charge, a generation-specific Arm proves the exact popup,
+worker, foreground tab and pinned content document in both message directions,
+with current permissions and visible source. A separate one-use JIT grant after
+lazy module loading rechecks those facts immediately before the only structured
+Claude detail request. Local visibility loss is sticky. Missing Chromium sender
+metadata, popup/source loss, a replaced document or a losing reservation CAS
+causes zero database creation/charge/provider/sink effects.
+
+The request is capability, not workspace proof. Its own response must contain
+the exact organization/workspace pair matching the immutable scope before body
+acceptance or staging. Mismatch or absence records one charged, fenced attempt
+and zero destination writes. No DOM fallback, navigation, autoscroll,
+pagination, attachment acquisition, isolated Artifact, retry or automatic next
+target is admitted.
+
+Obsidian is the only v1 destination. Artifacts are precommitted and written in
+raw → manifest → canonical order; success requires exact readback length and
+SHA-256. A proved empty detail confirms raw+manifest only and invents no
+canonical/Markdown. Large raw above 16 MiB and canonical above 32 MiB use a
+separate attempt/document/descriptor-bound manual stage route; ordinary export
+tokens cannot authorize it. Partial, scope-stopped and unknown outcomes retain
+only factual verified prefixes and are never silently eligible again.
+
+Reserved work resumes only from a fresh exact-source Inspect, fresh assertion
+and the same operation/attempt/capture IDs without a second charge. In-flight
+loss becomes unknown. Source-read and Recover-CAS failures preserve already
+observed charge/artifact lower bounds without adopting a lease; a vanished row
+cannot be recreated. Closing or reopening the popup reads only and never
+redispatches.
+
+The final parent high-signal matrix passes 93 files with one skipped and 2,557
+tests with two skipped. Core coverage is 95.94% statements, 94.10% branches,
+98.68% functions and 98.49% lines; content/stage coverage is 98.35% / 98.14% /
+98.11% / 99.33%; popup coverage is 98.12% / 94.59% / 100% / 98.58%.
+Production build and full service-worker closure pass, preserving separate
+Claude API/manual dynamic chunks. Independent Sol and senior Astra rechecks
+report no remaining P0-P2 finding.
+
+An isolated headless Chrome harness passes nine physical IndexedDB checks with
+one lifetime charge, unknown recovery, six rejected mutation attempts, zero
+page/scenario network API calls and zero residual rows. Its loopback DevTools
+control websocket is declared separately and is not counted as a page-network
+call. The harness used a network-disabled `file://` origin because headless
+Chrome blocked the extension page. It proves browser IndexedDB lifecycle/CAS,
+not MV3 sender parity. No installed extension, live Claude detail or real vault
+write has occurred. Installed acceptance must first prove the real all-held
+no-op; positive provider/readback evidence waits for a naturally eligible
+target and a separate explicit click.
+
 ## Claude/DeepSeek aggregate provider budget — merged
 
 PR 107 merged reviewed head `dbab233` as `acccd3b` and addresses the current-main

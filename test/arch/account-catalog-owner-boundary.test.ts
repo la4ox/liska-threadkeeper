@@ -132,6 +132,7 @@ describe('multi-account catalog storage boundary', () => {
           'src/background/claude-update-check.ts',
           'src/background/claude-selected-baseline.ts',
           'src/background/claude-candidate-save.ts',
+          'src/claude-manual-attempt/source.ts',
         ].includes(file)
       ) {
         expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([

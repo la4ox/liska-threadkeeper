@@ -7,6 +7,7 @@
  */
 
 import { AccountCatalog } from './account-catalog';
+import { ClaudeManualBaseline } from './claude-manual-baseline';
 import { ChatGptLocalSlots } from './chatgpt-local-slots';
 import { getSettingsOrThrow } from '../lib/storage';
 import type {
@@ -100,6 +101,16 @@ function queryAccountCatalogElements() {
   };
 }
 
+function queryManualBaselineElements() {
+  return {
+    inspect: getElement<HTMLButtonElement>('inspectClaudeManualBaselineBtn'),
+    start: getElement<HTMLButtonElement>('startClaudeManualBaselineBtn'),
+    recover: getElement<HTMLButtonElement>('recoverClaudeManualBaselineBtn'),
+    confirmation: getElement<HTMLInputElement>('claudeManualBaselineConfirmation'),
+    status: getElement<HTMLElement>('claudeManualBaselineStatus'),
+  };
+}
+
 function setupChatGptLocalSlots(): void {
   const slots = new ChatGptLocalSlots({
     slot: getElement<HTMLSelectElement>('chatgptLocalSlot'),
@@ -127,6 +138,7 @@ function queryElements() {
     probeDotsSchemaBtn: getElement<HTMLButtonElement>('probeDotsSchemaBtn'),
     probeClaudeListsBtn: getElement<HTMLButtonElement>('probeClaudeListsBtn'),
     catalog: queryAccountCatalogElements(),
+    manualBaseline: queryManualBaselineElements(),
     claudeListEvidence: getElement<HTMLElement>('claudeListEvidence'),
     obsidianSettings: getElement<HTMLElement>('obsidianSettings'),
     // Obsidian settings
@@ -172,6 +184,7 @@ type PopupElements = ReturnType<typeof queryElements>;
 // Assigned by initPopup() before any UI handler can run
 let elements: PopupElements;
 let accountCatalog: AccountCatalog;
+let manualBaseline: ClaudeManualBaseline;
 let outputSaveChain: Promise<void> = Promise.resolve();
 let settingsActionInFlight = false;
 let dotsSchemaProbeInFlight = false;
@@ -197,6 +210,7 @@ function renderActionLocks(): void {
   elements.probeDotsSchemaBtn.disabled = disabled || !archiveToolsReady;
   elements.probeClaudeListsBtn.disabled = disabled || !archiveToolsReady;
   accountCatalog.setDisabled(disabled || !archiveToolsReady);
+  manualBaseline.setDisabled(disabled || !archiveToolsReady);
 }
 function isOpaqueReplaySettingActive(settings: ExtensionSettings): boolean {
   return settings.enableChatGptOpaqueReplay === true && settings.enableChatGptOpaqueProbe !== true;
@@ -232,6 +246,11 @@ export async function initPopup(): Promise<void> {
     isLocked: settingsBusy,
     clearEvidence: clearClaudeListEvidence,
     showStatus,
+  });
+  manualBaseline = new ClaudeManualBaseline(elements.manualBaseline, {
+    selectedSlot: () => accountCatalog.selectedExistingSlotId(),
+    begin: beginSettingsAction,
+    end: endSettingsAction,
   });
   settingsReady = false;
   archiveToolsReady = false;
@@ -409,6 +428,7 @@ function setupArchiveToolListeners(): void {
   });
 
   accountCatalog.setupListeners();
+  manualBaseline.setupListeners(elements.catalog.slot);
 }
 
 /** A page script cannot turn a synthetic popup click into a provider probe. */

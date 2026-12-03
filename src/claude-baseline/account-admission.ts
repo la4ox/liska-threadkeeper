@@ -109,6 +109,23 @@ async function deriveKey(
   }
 }
 
+/** Hash only a real, freshly observed pair. No catalog, attestation or provider authority is granted. */
+export async function deriveClaudeResponseScopeKey(
+  organization: string | null,
+  workspace: string | null,
+  sha256: ClaudeAccountScopeSha256
+): Promise<string | null> {
+  try {
+    const pair = headerPair(
+      { [organizationHeader]: organization, [workspaceHeader]: workspace },
+      resolveLimits(undefined)
+    );
+    return await deriveKey(pair, sha256);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Snapshot all output-bearing data before awaiting the injected hash. The returned
  * pair is only a temporary input to that dependency, never an output field.

@@ -83,6 +83,7 @@ describe('pure Claude terminal list observation boundary', () => {
       'src/background/claude-update-check.ts',
       'src/background/claude-candidate-witness.ts',
       'src/claude-candidate-decision/codec.ts',
+      'src/claude-manual-attempt/source.ts',
     ];
     for (const file of files('src').filter(file => !file.startsWith(modulePath + '/'))) {
       const source = readFileSync(path.join(root, file), 'utf8');

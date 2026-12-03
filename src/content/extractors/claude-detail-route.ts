@@ -82,3 +82,9 @@ export function resolveClaudeOrganizationId(conversationId: string): string | nu
     organizationFromStorage()
   );
 }
+
+/** Manual detail uses route hints only: no rendered page or transcript access. */
+export function resolveClaudeManualOrganizationId(conversationId: string): string | null {
+  if (!CLAUDE_UUID_PATTERN.test(conversationId)) return null;
+  return organizationFromResources(conversationId) ?? organizationFromStorage();
+}
