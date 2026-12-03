@@ -8021,3 +8021,53 @@ reserve capture work, mutate the archive or start a scheduler. The next
 provider-specific discovery gap remains ChatGPT owner binding; a future Claude
 changed/new candidate also needs a separate durable candidate-to-capture
 decision before any ordinary producer request.
+
+## Claude durable candidate decision — 2026-12-03
+
+[ADR-101](docs/adr/101-claude-candidate-decision.md) adds a fresh rollback-
+isolated `liska-claude-slot-candidate-decisions-v1` database with one unindexed
+append-only store. Existing account owner, paused slot owner and provider-owner
+domains remain byte- and schema-unchanged. The new domain records one immutable
+candidate decision per exact owner / seed / conversation key; it is historical
+evidence, not a queue, reservation, authorization or promise to export.
+
+The existing **Check updates** action remains the same two-request read-only
+observation. Only one fresh comparison candidate with reason `changed`, `new`
+or comparison-`incomparable` may receive one short-lived opaque worker handle.
+Historical seed disposition `unresolved` is retained as source context but is
+never itself a reason; `same` and `not observed` are always no-ops. Zero or
+multiple eligible candidates produce no handle and do not open the new
+database.
+
+A separate trusted **Record candidate only** click consumes the handle once,
+rechecks the popup, selected slot, tab/window/URL, exact top document and full
+canonical owner/paused bytes, then freezes and hashes one target-only decision.
+The popup supplies no owner, target, marker, digest, reason or authority. Save
+performs zero provider/list/detail/export/download/archive/destination/scheduler
+effects. Worker restart, expiry, popup/slot/source change or observable
+navigation/focus loss invalidates an unsaved handle.
+
+The storage transaction uses strict durability and exact add/reconcile: equal
+canonical bytes return `already-recorded`, different bytes conflict, and only
+an absent key checks the 64-record / 16-KiB-record limits before `add`. There is
+no put, delete, replacement, eviction, migration, adoption, repair or
+supersession. Terminal completion confirms an append; lost terminal evidence is
+unknown and fences the connection. Post-write context validity is reported
+separately, so a committed decision is never relabelled “not saved.”
+
+The final focused matrix passes 202/202 tests plus 72/72 architecture checks.
+Targeted coverage reaches 97.94% statements, 91.42% branches, 100% functions and
+99.55% lines. Exact stable full coverage passes 422/423 files with one expected
+skip and 13,694/13,697 tests with three expected skips: statements 95.07%
+(`43,368 / 45,614`), branches 91.66%, functions 98.28% and lines 97.34%.
+TypeScript, production build/runtime, all three emitted-page gates, popup
+privacy closure, formatting, lint with zero errors and `git diff --check` pass.
+Independent review found no material defect, including the final IndexedDB
+request-error/terminal-event repair.
+
+No code was installed and no provider/browser action followed in this
+implementation slice. Positive record persistence and fault behavior are
+synthetic evidence only. After exact-head repository gates, the required live
+acceptance is the real 12/12/12 same scenario: exactly two list pages, no offer,
+disabled record action, no candidate database creation and zero downstream
+effects. A positive live change must not be manufactured.

@@ -71,6 +71,7 @@ describe('architecture: message actions have live senders', () => {
       'probeClaudeLists',
       'collectClaudeAccountCatalog',
       'checkClaudeUpdates',
+      'recordClaudeCandidateOnly',
       'adoptLegacyClaudeCatalog',
       'listAccountCatalogSlots',
       'abortStagedArchiveArtifact',

@@ -50,6 +50,9 @@ function topFrameObservation(items: unknown): { item: object; id: string } | und
 /** One clock, one sticky cancellation, one lock held through settlement of outstanding effects. */
 export class CollectorSession {
   private pin?: string;
+  get documentId(): string | undefined {
+    return this.pin;
+  }
   private lock = false;
   private armed = false;
   private listening = false;

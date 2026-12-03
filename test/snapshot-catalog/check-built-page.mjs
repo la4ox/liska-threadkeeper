@@ -40,6 +40,40 @@ function resolveLocal(dist, from, reference) {
   return target;
 }
 
+function checkCandidatePopup(dist, privateMarkers) {
+  const page = path.join(dist, 'src/popup/index.html'),
+    html = fs.readFileSync(page, 'utf8');
+  const button = html.match(/<button\b[^>]*\bid="recordClaudeCandidateBtn"[^>]*>/u)?.[0];
+  assert(
+    button &&
+      /\bdisabled\b/u.test(button) &&
+      button.includes('aria-describedby="claudeCandidateHelp"'),
+    'candidate-popup-button'
+  );
+  const pending = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gu)].map(m =>
+    resolveLocal(dist, page, m[1])
+  );
+  const seen = new Set();
+  let combined = '';
+  while (pending.length) {
+    const file = pending.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const js = fs.readFileSync(file, 'utf8');
+    combined += js;
+    for (const ref of ts.preProcessFile(js).importedFiles)
+      pending.push(resolveLocal(dist, file, ref.fileName));
+  }
+  for (const marker of privateMarkers) assert(!combined.includes(marker), 'private-owner-in-popup');
+  for (const marker of [
+    'recordClaudeCandidateOnly',
+    'liska-claude-slot-candidate-receipt/1',
+    'status_candidateUnknown',
+  ])
+    assert(combined.includes(marker), 'missing-popup-candidate-protocol');
+  return seen.size;
+}
+
 function member(node) {
   if (ts.isIdentifier(node)) return node.text;
   if (ts.isPropertyAccessExpression(node)) return `${member(node.expression)}.${node.name.text}`;
@@ -152,7 +186,7 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
     'missing-slot-preview'
   );
   assert(
-    !/liska-claude-slot-(?:execution-owner|target-seed)|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|checkClaudeUpdates|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
+    !/liska-claude-slot-(?:execution-owner|target-seed|candidate-decision)|liska-account-catalog-owner\/1|liska-(?:provider-baseline-owner|baseline-owner|journal)|collectClaudeAccountCatalog|adoptLegacyClaudeCatalog|listAccountCatalogSlots|checkClaudeUpdates|recordClaudeCandidateOnly|captureChatGptConversation|saveToOutputs|executeScript|createPausedClaude/u.test(
       combined
     ),
     'private-owner-or-dispatch-in-catalog-page'
@@ -168,6 +202,9 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
     'liska-claude-slot-execution-owner/1',
     'liska-claude-slot-execution-owner-v1',
     'liska-claude-slot-target-seed/1',
+    'liska-claude-slot-candidate-decision/1',
+    'liska-claude-slot-candidate-decisions-v1',
+    'manual-owner-bound-terminal-list-pair/1',
   ];
   const found = new Set();
   for (const file of fs.readdirSync(dist, { recursive: true, encoding: 'utf8' })) {
@@ -188,6 +225,7 @@ export function checkBuiltCatalogPage(dist = DEFAULT_DIST) {
   assert(found.size === privateMarkers.length, 'missing-worker-slot-owner');
   return {
     page: relative(page),
+    candidatePopupChunks: checkCandidatePopup(dist, privateMarkers),
     chunks: [...visited].map(relative).sort(),
     sharedPureChunks: shared.sort(),
     styles: styles.map(relative),

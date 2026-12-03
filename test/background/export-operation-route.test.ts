@@ -285,6 +285,55 @@ describe('export authority at actual worker dispatch', () => {
       );
     }
   );
+  it('admits only the exact popup save envelope before transport stripping; no prior observation means no authority', async () => {
+    const msg = {
+      action: 'recordClaudeCandidateOnly',
+      source: collectorSource,
+      slotId: slot.slotId,
+      handle: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    };
+    expect(validateMessageContent(msg)).toBe(true);
+    for (const key of [
+      'target',
+      'seed',
+      'reason',
+      'ownerDigest',
+      'exportOperationId',
+      'textPreviewCaptureId',
+    ]) {
+      const forged = { ...msg, [key]: 'private' };
+      expect(validateMessageContent(forged)).toBe(false);
+      expect(await dispatch(forged, popup())).toMatchObject({
+        status: 'stopped',
+        code: 'invalid-message',
+        providerRequests: 0,
+        recorded: 0,
+      });
+    }
+    for (const wrong of [
+      sender(),
+      { ...popup(), url: popup().url + '#x' },
+      { ...popup(), frameId: 1 },
+      { ...popup(), documentLifecycle: 'cached' },
+    ])
+      expect(await dispatch(msg, wrong)).toMatchObject({
+        status: 'stopped',
+        code: 'invalid-sender',
+      });
+    expect(await dispatch(msg, popup())).toMatchObject({
+      status: 'stopped',
+      code: 'handle-unavailable',
+    });
+    for (const sink of [
+      mocks.collector,
+      mocks.copy,
+      mocks.capture,
+      mocks.output,
+      mocks.archive,
+      mocks.binary,
+    ])
+      expect(sink).not.toHaveBeenCalled();
+  });
   it('routes only the exact update click before generation stripping; no create/export/capture paths', async () => {
     const message = { action: 'checkClaudeUpdates', source: collectorSource, slotId: slot.slotId };
     expect(validateMessageContent(message)).toBe(true);

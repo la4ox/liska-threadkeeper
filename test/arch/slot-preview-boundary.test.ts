@@ -123,12 +123,15 @@ describe('slot-bound preview production boundary', () => {
         /(?:from |import\()[^\n]*['"][^'"]*slot-execution-owner/u.test(read('src/' + f))
     );
     expect(consumers.sort()).toEqual([
+      'background/claude-candidate-save.ts',
+      'background/claude-selected-baseline.ts',
       'background/claude-update-check.ts',
       'background/slot-preview-route.ts',
     ]);
-    expect(
-      read('src/background/claude-update-check.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
-    ).toEqual(["from '../slot-execution-owner/reader'"]);
+    for (const name of ['claude-update-check', 'claude-selected-baseline', 'claude-candidate-save'])
+      expect(
+        read('src/background/' + name + '.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
+      ).toEqual(["from '../slot-execution-owner/reader'"]);
     const storage = files
       .filter(f => f.startsWith('slot-execution-owner/'))
       .map(f => read('src/' + f))

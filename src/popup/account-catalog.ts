@@ -14,10 +14,13 @@ import type { AdoptionReceipt, PickerSlot, SlotTarget } from '../lib/account-slo
 import { getMessage } from '../lib/i18n';
 import { sendMessage } from '../lib/messaging';
 import { snapshotUpdateReceipt, updateReceipt } from '../lib/claude-update-check-contract';
+import { snapshotUpdateReply, snapshotCandidateReceipt } from '../lib/claude-candidate-contract';
+import { CandidateSelection } from './candidate-selection';
 
 export interface AccountCatalogElements {
   collect: HTMLButtonElement;
   check: HTMLButtonElement;
+  record: HTMLButtonElement;
   copy: HTMLButtonElement;
   slot: HTMLSelectElement;
   newSlot: HTMLElement;
@@ -67,17 +70,34 @@ function collectorStatusKey(summary: CollectorSummary): string {
   if (summary.retention === 'owner-committed') return 'status_collectorCommittedStop';
   return 'status_collectorStopped';
 }
+function sourceMatches(
+  source: CollectorSource | undefined,
+  expected: CollectorSource
+): source is CollectorSource {
+  return (
+    !!source &&
+    source.tabId === expected.tabId &&
+    source.windowId === expected.windowId &&
+    source.url === expected.url
+  );
+}
 
 export class AccountCatalog {
   private ready = false;
   private slots: readonly PickerSlot[] = [];
+  private readonly candidate: CandidateSelection;
+  private disabled = false;
 
   constructor(
     private readonly elements: AccountCatalogElements,
     private readonly actions: AccountCatalogActions
-  ) {}
+  ) {
+    this.candidate = new CandidateSelection(elements.record);
+  }
 
   setDisabled(disabled: boolean): void {
+    if (disabled && !this.disabled) this.candidate.clear();
+    this.disabled = disabled;
     const slot = this.elements.slot.value;
     const isNew = slot === 'new';
     const validNew = isNew && validSlotLabel(this.elements.label.value);
@@ -88,13 +108,20 @@ export class AccountCatalog {
     this.elements.collect.disabled = disabled || !this.ready || !(validNew || validExisting);
     this.elements.copy.disabled = disabled || !this.ready || !validNew;
     this.elements.check.disabled = disabled || !this.ready || !validExisting;
+    this.elements.record.disabled =
+      this.elements.check.disabled || this.candidate.offer?.slotId !== slot;
   }
 
   setupListeners(): void {
+    document.getElementById('exportTab')?.addEventListener('click', this.candidate.clear);
     this.elements.collect.addEventListener('click', event => void this.handleCollectorClick(event));
     this.elements.copy.addEventListener('click', event => void this.handleAdoptionClick(event));
     this.elements.check.addEventListener('click', event => void this.handleUpdateClick(event));
-    const update = () => this.setDisabled(this.actions.isLocked());
+    this.elements.record.addEventListener('click', event => void this.handleCandidateClick(event));
+    const update = () => {
+      this.candidate.clear();
+      this.setDisabled(this.actions.isLocked());
+    };
     this.elements.slot.addEventListener('change', update);
     this.elements.label.addEventListener('input', update);
   }
@@ -125,6 +152,7 @@ export class AccountCatalog {
 
   /** Inventory is the only automatic operation, and never retries a collection. */
   async refresh(isAlive: () => boolean = () => true): Promise<void> {
+    this.candidate.clear();
     this.ready = false;
     this.slots = [];
     this.renderSlotOptions();
@@ -228,10 +256,10 @@ export class AccountCatalog {
 
   async handleUpdateClick(event: Event): Promise<void> {
     if (event.isTrusted !== true || !this.actions.begin()) return;
-    let alive = true;
-    const leaving = () => {
-      alive = false;
-    };
+    this.candidate.clear();
+    const epoch = this.candidate.generation;
+    const current = () => this.candidate.generation === epoch;
+    const leaving = () => this.candidate.clear();
     window.addEventListener('pagehide', leaving, { once: true });
     try {
       const slotId = this.elements.slot.value;
@@ -241,18 +269,88 @@ export class AccountCatalog {
       const { source, failure } = selectedSource(
         await chrome.tabs.query({ active: true, currentWindow: true })
       );
-      if (!alive) return;
+      if (!current()) return;
+      const watched = source && this.candidate.watch(source);
       const result = source
-        ? snapshotUpdateReceipt(await sendMessage({ action: 'checkClaudeUpdates', source, slotId }))
+        ? snapshotUpdateReply(await sendMessage({ action: 'checkClaudeUpdates', source, slotId }))
         : updateReceipt(failure);
-      if (!alive) return;
-      this.showUpdateReceipt(result);
+      if (!current() || slotId !== this.elements.slot.value) return;
+      if (result && 'receipt' in result) {
+        if (watched && source) this.candidate.offer = { handle: result.handle, source, slotId };
+        this.showUpdateReceipt(result.receipt);
+      } else this.showUpdateReceipt(result);
     } catch {
-      if (alive) this.actions.showStatus(getMessage('status_updateCheckUnavailable'), 'warning');
+      if (current())
+        this.actions.showStatus(getMessage('status_updateCheckUnavailable'), 'warning');
     } finally {
+      if (current() && !this.candidate.offer) this.candidate.clear();
       window.removeEventListener('pagehide', leaving);
       this.actions.end();
     }
+  }
+
+  async handleCandidateClick(event: Event): Promise<void> {
+    const offer = this.candidate.offer;
+    if (
+      event.isTrusted !== true ||
+      !offer ||
+      offer.slotId !== this.elements.slot.value ||
+      !this.ready ||
+      !this.actions.begin()
+    )
+      return;
+    this.candidate.clear();
+    const epoch = this.candidate.generation;
+    const current = () =>
+      epoch === this.candidate.generation && this.elements.slot.value === offer.slotId;
+    let dispatched = false;
+    try {
+      if (!this.candidate.watch(offer.source)) {
+        this.actions.showStatus(getMessage('status_catalogBeforeDispatch'), 'warning');
+        return;
+      }
+      const { source } = selectedSource(
+        await chrome.tabs.query({ active: true, currentWindow: true })
+      );
+      if (!current()) return;
+      if (!sourceMatches(source, offer.source)) {
+        this.actions.showStatus(getMessage('status_candidateStopped'), 'warning');
+        return;
+      }
+      dispatched = true;
+      const result = snapshotCandidateReceipt(
+        await sendMessage({
+          action: 'recordClaudeCandidateOnly',
+          source,
+          slotId: offer.slotId,
+          handle: offer.handle,
+        })
+      );
+      if (!current()) return;
+      this.showCandidateReceipt(result);
+    } catch {
+      if (current())
+        this.actions.showStatus(
+          getMessage(dispatched ? 'status_candidateUnknown' : 'status_catalogBeforeDispatch'),
+          'warning'
+        );
+    } finally {
+      if (current()) this.candidate.clear();
+      this.actions.end();
+    }
+  }
+  private showCandidateReceipt(result: ReturnType<typeof snapshotCandidateReceipt>) {
+    if (!result || result.status === 'unknown')
+      this.actions.showStatus(getMessage('status_candidateUnknown'), 'warning');
+    else if (result.status === 'saved')
+      this.actions.showStatus(
+        getMessage(
+          result.contextValid ? 'status_candidateSaved' : 'status_candidateSavedContextChanged',
+          [result.code]
+        ),
+        result.contextValid ? 'success' : 'warning'
+      );
+    else this.actions.showStatus(getMessage('status_candidateStopped', [result.code]), 'warning');
   }
 
   private showUpdateReceipt(result: ReturnType<typeof snapshotUpdateReceipt>): void {
