@@ -3226,6 +3226,62 @@ Trigger: the reviewed implementation head is merged and the separately bounded
 installed action is still authorized; implementation success alone is not a
 live receipt.
 
+### E112 — One manual Claude attempt now crosses owner, producer and sink
+
+ADR-104 adds a separate slot/scope/collection-bound execution domain rather
+than widening provider owner/2 or the immutable ADR-099/101 records. One trusted
+Start can reserve one unresolved target or one exact distinct retained
+observation, preserve stable operation/attempt/capture IDs before effects, issue
+one structured detail request from the exact pinned foreground Claude document
+and write factual raw-first artifacts to Obsidian. Current twelve holds/twelve
+same remains a no-create/no-request/no-write result.
+
+The pre-charge Arm proves popup, worker and content compatibility in both
+directions. Visibility loss is sticky and a one-use JIT grant rechecks source,
+document and permissions after the lazy import. The same detail response must
+match immutable organization/workspace scope before body/stage/write. Large
+raw/canonical artifacts use a separate manual stage authority that rejects
+ordinary export tokens. Obsidian confirmation requires exact length/SHA-256
+readback; exact empty confirms raw+manifest only.
+
+Reserved resume uses the same IDs and charge after a fresh exact-source Inspect
+and assertion. In-flight, partial, scope-stopped and unknown facts never become
+untouched. Source/read/recovery receipt loss preserves known lower bounds and
+cannot recreate a disappeared reservation. Synthetic connected producer/writer
+tests, registered service-worker staging thresholds, physical browser-IDB
+evidence, production build and independent review are clean. Installed MV3,
+real detail headers and real vault readback remain unproved.
+
+### D67 — Keep manual execution single-target and account-bound
+
+Admit at most one explicit target and one outstanding attempt in its own local
+authority. Historical holds block replay of their seed snapshot, while an exact
+retained candidate can describe a separate later observation without proving a
+version change or mutating the hold. Never reinterpret same/not-observed as
+work, choose between simultaneous unresolved/candidate evidence, borrow
+provider-owner/ordinary-export tokens, retry unknown effects or continue to the
+next target automatically.
+
+Evidence: E68, E97, E100, E102, E105, E112
+
+### T59 — Accept the installed all-held no-op before any positive attempt
+
+After exact-head repository gates and merge, install the hash-matched build with
+rollback. On the real existing slot and current Claude context, Inspect must
+report zero eligible work for the accepted twelve holds/twelve same state and
+must create no operation database, reservation, detail request or Obsidian
+write. Also verify the target Chromium popup/worker/content sender and context
+shape through the no-provider Arm path.
+
+A positive installed attempt waits for a naturally eligible target and its own
+fresh explicit click. It may issue one detail request; scope mismatch must write
+nothing, while success requires exact real-vault readback. Do not lift a hold,
+fabricate a candidate or retry a negative/unknown outcome for acceptance.
+
+Trigger: the reviewed implementation head is merged and the installed no-work
+action is explicitly authorized. Repository success alone does not authorize a
+provider request.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3473,6 +3529,9 @@ live receipt.
 - [evidence] E111: the accepted request-scope action keeps digest and success out of active leases, exposes a digest-free public view and retains owner identity as unresolved #code
 - [decision] D66: treat request-scope pseudonym equality only as client-side consistency evidence, never account or response-owner identity
 - [tail] T58: after exact-head gates and merge, accept at most one installed request-scope receipt without retry or slot/catalog binding
+- [evidence] E112: one explicit Claude target now crosses a separate durable attempt, exact structured producer and Obsidian readback path without widening old owners #code
+- [decision] D67: keep manual execution account-bound, batch-one, no-retry and distinct from historical holds and ordinary export authority
+- [tail] T59: accept the installed twelve-hold no-op and sender compatibility before any naturally eligible positive provider attempt
 
 ## Relations
 
@@ -3625,3 +3684,5 @@ live receipt.
 - S139 — [PR #182](https://github.com/la4ox/liska-threadkeeper/pull/182), exact replacement head `4c518ff`, merged main `8ffb299`; current-head CI/Code/Security Review clean, zero unresolved threads and reviewed-head ancestry verified
 - S140 — local receipt `LISKA-CERTIFIED-INERT-BATCHES-INSTALLED-20261203`; visibility: local-only; installed inventory digest, current-branch/message count, raw/manifest/canonical byte counts, equal destination length/SHA-256, absent fixed failure marker and no-retry fact only
 - S141 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-V1-IMPLEMENTATION-20261203`; visibility: local-only; accepted weak provenance boundary, action identities, focused/all-files test and coverage aggregates, cleanup-order repair, reviewer verdicts and zero installed/provider/catalog/scheduler authority only
+- S142 — [ADR-104: One manually admitted Claude snapshot with paused recovery](../adr/104-claude-manual-baseline-attempt.md), base main `f4ae79c99fa4e880a6a2a8bd1b4534c855e9afd6`
+- S143 — local receipt `LISKA-CLAUDE-MANUAL-ATTEMPT-V1-IMPLEMENTATION-20261203`; visibility: local-only; batch-one authority, synthetic request/stage/readback aggregates, resume/recovery lower bounds, native file-origin IDB scope, reviewer verdicts and zero installed/live-provider authority only

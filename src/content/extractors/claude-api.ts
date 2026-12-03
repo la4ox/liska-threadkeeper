@@ -206,9 +206,10 @@ function resolveOrganizationId(
 }
 
 /** The deadline covers both fetch and bounded exact-byte acquisition, including a stalled body. */
-async function captureClaudeDetail(
+export async function captureClaudeDetail(
   conversationId: string,
-  organizationId: string
+  organizationId: string,
+  admitResponse?: (headers: Headers) => Promise<boolean>
 ): Promise<RawCaptureBundle['artifacts'][number]> {
   const controller = new AbortController();
   let response: Response | undefined;
@@ -236,6 +237,7 @@ async function captureClaudeDetail(
       void cancelResponseBody(response, 'Claude detail capture deadline exceeded');
       throw new ClaudeStructuredCaptureError('request-timeout');
     }
+    if (admitResponse) await assertDetailAdmission(response, controller.signal, admitResponse);
     return captureDetailResponse(response);
   };
   try {
@@ -245,6 +247,22 @@ async function captureClaudeDetail(
     throw new ClaudeStructuredCaptureError('request-failed');
   } finally {
     if (timeout !== undefined) clearTimeout(timeout);
+  }
+}
+
+async function assertDetailAdmission(
+  response: Response,
+  signal: AbortSignal,
+  admitResponse: (headers: Headers) => Promise<boolean>
+): Promise<void> {
+  try {
+    const admitted = await admitResponse(response.headers);
+    // A header hash can finish after the request deadline.
+    if (signal.aborted) throw new ClaudeStructuredCaptureError('request-timeout');
+    if (!admitted) throw new ClaudeStructuredCaptureError('scope-stopped');
+  } catch (error) {
+    void cancelResponseBody(response, 'Claude detail scope was not admitted');
+    throw error;
   }
 }
 
@@ -281,7 +299,7 @@ async function captureDetailResponse(
   }
 }
 
-function preflightDetail(
+export function preflightDetail(
   bytes: Uint8Array,
   conversationId: string,
   contentBudget: ProviderBlockWorkBudget

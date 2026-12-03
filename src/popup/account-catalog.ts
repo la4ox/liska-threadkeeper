@@ -50,7 +50,7 @@ function slotDisplayLabel(slot: PickerSlot, slots: readonly PickerSlot[]): strin
   return `${slot.label} · ${hex.slice(-length)}`;
 }
 
-function selectedSource(tabs: chrome.tabs.Tab[]): {
+export function selectedSource(tabs: chrome.tabs.Tab[]): {
   source: CollectorSource | undefined;
   failure: 'claude-route-required' | 'active-tab-required';
 } {
@@ -93,6 +93,12 @@ export class AccountCatalog {
     private readonly actions: AccountCatalogActions
   ) {
     this.candidate = new CandidateSelection(elements.record);
+  }
+
+  /** Only an explicitly selected, existing slot is available to manual work. */
+  selectedExistingSlotId(): string | undefined {
+    const slotId = this.elements.slot.value;
+    return this.ready && this.slots.some(slot => slot.slotId === slotId) ? slotId : undefined;
   }
 
   setDisabled(disabled: boolean): void {

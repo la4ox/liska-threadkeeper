@@ -1112,6 +1112,71 @@
   "settings_catalogInventoryHelp": {
     "message": "設定を開くとローカルのスロットを確認し、空のローカルデータベースを初期化する場合があります。"
   },
+  "manualBaselineHeading": { "message": "手動ベースライン" },
+  "manualBaselineHelp": {
+    "message": "一度に処理する対象は 1 件です。既存のスロットを選び、現在の個人用 Claude チャットを確認してください。自動では開始しません。"
+  },
+  "manualBaselineDisclosure": {
+    "message": "開始すると、構造化された Claude の詳細リクエストを 1 回送信し、後でスコープ確認により停止した場合でも 1 回分の読み取り枠を消費することがあります。レスポンスヘッダーを受け取った後、本文の読み取り・一時保存・書き込みの前にワークスペースを確認します。スコープが一致した場合、raw と manifest、場合により canonical データを設定済みの Obsidian 保管庫に書き込み、読み戻して検証することがあります。添付ファイルは取得せず、Markdown や File 出力は作成しません。"
+  },
+  "manualBaselineInspect": { "message": "確認" },
+  "manualBaselineConfirm": { "message": "表示中の個人用 Claude が同じコンテキストです" },
+  "manualBaselineStart": { "message": "1 件を開始" },
+  "manualBaselineRecover": { "message": "復旧 / 確認" },
+  "manualBaselineRecoveryHelp": {
+    "message": "復旧は処理が取り残されていないか確認し、必要に応じて隔離します。再試行はしません。応答が失われても処理済みの場合があります。"
+  },
+  "manualBaselineUninspected": { "message": "スロットを選び、開始前に確認してください。" },
+  "manualBaselineWorking": { "message": "選択したコンテキストを確認中…" },
+  "manualBaselineSourceRequired": {
+    "message": "個人用 Claude チャットをアクティブにして、もう一度確認してください。操作は送信されていません。"
+  },
+  "manualBaselineSourceChanged": {
+    "message": "アクティブな Claude のコンテキストが変わりました。確認したコンテキストに戻り、開始前にもう一度確認してください。操作は送信されていません。"
+  },
+  "manualBaselineContextInvalidated": {
+    "message": "Claude のコンテキストが変わりました。開始または復旧する前にもう一度確認してください。自動では再開しません。"
+  },
+  "manualBaselineWatchUnavailable": {
+    "message": "Claude タブの変更を監視できないため、開始と復旧は利用できません。"
+  },
+  "manualBaselineUnavailable": {
+    "message": "手動ベースラインの状態を確認できません。自動再試行はしません。"
+  },
+  "manualBaselineLost": {
+    "message": "応答を確認できません。処理済みの可能性があります。確認または復旧してください。自動再試行はしません。"
+  },
+  "manualBaselineStateNone": {
+    "message": "このコンテキストの処理可能な対象: 0 件。処理は開始されませんでした。"
+  },
+  "manualBaselineStateEligible": { "message": "このコンテキストの処理可能な対象: 1 件。" },
+  "manualBaselineStateReserved": {
+    "message": "処理が予約されています。明示的に確認し、改めて同意した後にのみ再開できます。自動では再開しません。"
+  },
+  "manualBaselineStateInFlight": {
+    "message": "処理中です。確認または復旧してください。再度開始しないでください。"
+  },
+  "manualBaselineStateConfirmed": { "message": "対象を確認できました。" },
+  "manualBaselineStateConfirmedEmpty": {
+    "message": "空の対象を確認できました。必要な 2 件の成果物はどちらも検証済みです。"
+  },
+  "manualBaselineStatePartial": {
+    "message": "対象は部分的に処理されました。自動再試行はしません。"
+  },
+  "manualBaselineStateScopeStopped": {
+    "message": "コンテキストの境界で処理が停止しました。自動再試行はしません。"
+  },
+  "manualBaselineStateUnknown": {
+    "message": "結果は不明です。確認または復旧してください。再度開始しないでください。"
+  },
+  "manualBaselineStateStopped": { "message": "処理が停止しました。自動再試行はしません。" },
+  "manualBaselineReceipt": {
+    "message": "操作の間は一時停止しています。アカウント全体の完了状況は不明です。使用済みリクエスト枠: 1 件中 $CHARGED$ 件、検証済み成果物: $ARTIFACTS$ 件。",
+    "placeholders": {
+      "charged": { "content": "$1" },
+      "artifacts": { "content": "$2" }
+    }
+  },
   "settings_catalogSlot": { "message": "ローカルスロット" },
   "settings_catalogChoose": { "message": "スロットを選択" },
   "settings_catalogNew": { "message": "新しいローカルスロット" },

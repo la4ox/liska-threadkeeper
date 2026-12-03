@@ -1223,6 +1223,69 @@
   "settings_catalogInventoryHelp": {
     "message": "Opening settings checks local slots and may initialize an empty local database."
   },
+  "manualBaselineHeading": { "message": "Manual baseline" },
+  "manualBaselineHelp": {
+    "message": "Batch size: one. Choose an existing slot and inspect the active personal Claude chat. Nothing starts automatically."
+  },
+  "manualBaselineDisclosure": {
+    "message": "Start can send one structured Claude detail request and charge one read, even if the scope check later stops it. After the response headers arrive, the workspace is checked before the body is read, staged, or written. After a matching scope, raw and manifest, and possibly canonical data, may be written to the configured Obsidian vault and verified by readback. No attachments are fetched, and no Markdown or File output is made."
+  },
+  "manualBaselineInspect": { "message": "Inspect" },
+  "manualBaselineConfirm": { "message": "This is the same visible personal Claude context" },
+  "manualBaselineStart": { "message": "Start one target" },
+  "manualBaselineRecover": { "message": "Recover / inspect" },
+  "manualBaselineRecoveryHelp": {
+    "message": "Recover inspects and fences orphaned work; it never retries it. A lost response may mean work already happened."
+  },
+  "manualBaselineUninspected": { "message": "Choose a slot and inspect before starting." },
+  "manualBaselineWorking": { "message": "Checking the selected context…" },
+  "manualBaselineSourceRequired": {
+    "message": "Select an active personal Claude chat, then inspect again. No action was sent."
+  },
+  "manualBaselineSourceChanged": {
+    "message": "The active Claude context changed. Return to the inspected context; inspect again before starting. No action was sent."
+  },
+  "manualBaselineContextInvalidated": {
+    "message": "The Claude context changed. Inspect again before starting or recovering. Nothing restarts automatically."
+  },
+  "manualBaselineWatchUnavailable": {
+    "message": "Changes to the Claude tab cannot be monitored; Start and Recover are unavailable."
+  },
+  "manualBaselineUnavailable": {
+    "message": "The manual baseline status is unavailable. Nothing is retried automatically."
+  },
+  "manualBaselineLost": {
+    "message": "The response is unavailable and work may have happened. Inspect or recover; nothing is retried automatically."
+  },
+  "manualBaselineStateNone": {
+    "message": "Eligible targets in this context: 0. No work started."
+  },
+  "manualBaselineStateEligible": { "message": "Eligible targets in this context: 1." },
+  "manualBaselineStateReserved": {
+    "message": "Work is reserved. Resume only after an explicit inspection and fresh confirmation. Nothing restarts automatically."
+  },
+  "manualBaselineStateInFlight": {
+    "message": "Work is in flight. Inspect or recover; do not start again."
+  },
+  "manualBaselineStateConfirmed": { "message": "The target is confirmed." },
+  "manualBaselineStateConfirmedEmpty": {
+    "message": "The empty target is confirmed: both required artifacts are verified."
+  },
+  "manualBaselineStatePartial": { "message": "The target is partial; no automatic retry." },
+  "manualBaselineStateScopeStopped": {
+    "message": "Work stopped at the context boundary; no automatic retry."
+  },
+  "manualBaselineStateUnknown": {
+    "message": "The outcome is unknown. Inspect or recover; do not start again."
+  },
+  "manualBaselineStateStopped": { "message": "Work stopped; no automatic retry." },
+  "manualBaselineReceipt": {
+    "message": "Between actions the run is paused; account completeness is unknown. Request budget charged: $CHARGED$ of 1; verified artifacts: $ARTIFACTS$.",
+    "placeholders": {
+      "charged": { "content": "$1" },
+      "artifacts": { "content": "$2" }
+    }
+  },
   "settings_catalogSlot": { "message": "Local slot" },
   "settings_catalogChoose": { "message": "Choose a slot" },
   "settings_catalogNew": { "message": "New local slot" },

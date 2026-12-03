@@ -218,6 +218,11 @@ function buildPopupDom(): void {
     <select id="claudeCatalogSlot"><option value="" disabled selected></option></select>
     <div id="claudeCatalogNewSlot" hidden><input id="claudeCatalogLabel" /></div>
     <p id="claudeCatalogInventory"></p>
+    <button id="inspectClaudeManualBaselineBtn" disabled></button>
+    <input id="claudeManualBaselineConfirmation" type="checkbox" disabled />
+    <button id="startClaudeManualBaselineBtn" disabled></button>
+    <button id="recoverClaudeManualBaselineBtn" disabled></button>
+    <p id="claudeManualBaselineStatus"></p>
     <div id="claudeListEvidence" hidden></div>
     <div id="status" class="status"></div>
   `;
@@ -529,6 +534,25 @@ describe('popup/app', () => {
   });
 
   describe('initPopup', () => {
+    it('wires manual inspection to an explicitly selected existing catalog slot without automatic work', async () => {
+      vi.mocked(sendMessage).mockResolvedValueOnce(
+        slotInventory('listed', [{ provider: 'claude', slotId: SLOT_A, label: 'Local' }])
+      );
+      await initWithDefaults();
+      expect(sendMessage).not.toHaveBeenCalled();
+      expect(el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').disabled).toBe(true);
+      const slot = el<HTMLSelectElement>('claudeCatalogSlot');
+      slot.value = SLOT_A;
+      slot.dispatchEvent(new Event('change'));
+      expect(el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').disabled).toBe(false);
+      expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(true);
+      el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').click();
+      expect(sendMessage).not.toHaveBeenCalled();
+      slot.value = 'new';
+      slot.dispatchEvent(new Event('change'));
+      expect(el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').disabled).toBe(true);
+    });
+
     it('initializes Claude and general Settings while the ChatGPT inventory is pending and after its failure', async () => {
       buildPopupDom();
       vi.mocked(getSettingsOrThrow).mockResolvedValue(storedSettings);

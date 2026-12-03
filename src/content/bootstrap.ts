@@ -54,6 +54,7 @@ import {
 } from './claude-asset-export';
 import { classifyClaudeArchiveChatUrl } from '../lib/claude-artifact-route';
 import { CLAUDE_ASSETS_NOT_ATTEMPTED_WARNING } from './extractors/claude-detail-contract';
+import { installClaudeManualChannel } from './claude-manual-channel';
 import type {
   FinalizedFileArchivePresentationEvidence,
   FinalizedFilePresentationEvidence,
@@ -331,6 +332,7 @@ export function getExtractor(): IConversationExtractor | null {
 export function startContentScript(): void {
   installExportOperationClient(handleSync);
   installTextPreviewClient(handleTextPreviewCapture);
+  installClaudeManualChannel();
   const startInit = () => {
     initialize().catch(error => {
       console.error('[G2O] Content script initialization failed:', error);

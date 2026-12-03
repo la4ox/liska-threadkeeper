@@ -325,6 +325,87 @@
               conversation. Closing after dispatch may lose the receipt even if saved. No retry or
               export.
             </p>
+            <section class="manual-baseline" aria-labelledby="claudeManualBaselineHeading">
+              <h4 id="claudeManualBaselineHeading" data-i18n="manualBaselineHeading">
+                Manual baseline
+              </h4>
+              <p class="help" id="claudeManualBaselineHelp" data-i18n="manualBaselineHelp">
+                Batch size: one. Choose an existing slot and inspect the active personal Claude
+                chat. Nothing starts automatically.
+              </p>
+              <button
+                id="inspectClaudeManualBaselineBtn"
+                class="btn secondary"
+                type="button"
+                aria-describedby="claudeManualBaselineHelp claudeManualBaselineStatus"
+                data-i18n="manualBaselineInspect"
+                disabled
+              >
+                Inspect
+              </button>
+              <p
+                class="help"
+                id="claudeManualBaselineDisclosure"
+                data-i18n="manualBaselineDisclosure"
+              >
+                Start can send one structured Claude detail request and charge one read, even if the
+                scope check later stops it. After the response headers arrive, the workspace is
+                checked before the body is read, staged, or written. After a matching scope, raw and
+                manifest, and possibly canonical data, may be written to the configured Obsidian
+                vault and verified by readback. No attachments are fetched, and no Markdown or File
+                output is made.
+              </p>
+              <label class="manual-baseline-confirmation" for="claudeManualBaselineConfirmation">
+                <input
+                  id="claudeManualBaselineConfirmation"
+                  type="checkbox"
+                  aria-describedby="claudeManualBaselineHelp claudeManualBaselineDisclosure claudeManualBaselineStatus"
+                  disabled
+                />
+                <span data-i18n="manualBaselineConfirm">
+                  This is the same visible personal Claude context
+                </span>
+              </label>
+              <div class="catalog-actions">
+                <button
+                  id="startClaudeManualBaselineBtn"
+                  class="btn secondary"
+                  type="button"
+                  aria-describedby="claudeManualBaselineHelp claudeManualBaselineDisclosure claudeManualBaselineStatus"
+                  data-i18n="manualBaselineStart"
+                  disabled
+                >
+                  Start one target
+                </button>
+                <button
+                  id="recoverClaudeManualBaselineBtn"
+                  class="btn secondary"
+                  type="button"
+                  aria-describedby="claudeManualBaselineRecoveryHelp claudeManualBaselineStatus"
+                  data-i18n="manualBaselineRecover"
+                  disabled
+                >
+                  Recover / inspect
+                </button>
+              </div>
+              <p
+                class="help"
+                id="claudeManualBaselineRecoveryHelp"
+                data-i18n="manualBaselineRecoveryHelp"
+              >
+                Recover inspects and fences orphaned work; it never retries it. A lost response may
+                mean work already happened.
+              </p>
+              <p
+                class="help"
+                id="claudeManualBaselineStatus"
+                role="status"
+                aria-live="polite"
+                data-i18n="manualBaselineUninspected"
+              >
+                Choose a slot and inspect before starting.
+              </p>
+            </section>
           </div>
           <button id="probeClaudeListsBtn" class="tool-action" type="button">
             <span class="toggle-icon" aria-hidden="true">🔎</span>

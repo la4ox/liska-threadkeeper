@@ -36,6 +36,7 @@ it('allows the candidate writer only behind the distinct exact popup route, and 
     'claude-candidate-decision/codec': [
       'background/claude-candidate-save',
       'claude-candidate-decision/storage',
+      'claude-manual-attempt/source',
     ],
   };
   for (const [target, consumers] of Object.entries(allowed)) {
