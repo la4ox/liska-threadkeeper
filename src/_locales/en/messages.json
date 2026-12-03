@@ -1,4 +1,43 @@
 {
+  "chatgptSlotsHeading": { "message": "ChatGPT local slots" },
+  "chatgptSlotsHelp": {
+    "message": "For local organization only. These slots are not connected to or verified against a ChatGPT account. No conversations are collected."
+  },
+  "chatgptSlotsPicker": { "message": "Local slot" },
+  "chatgptSlotsChoose": { "message": "Choose a local slot…" },
+  "chatgptSlotsNew": { "message": "New local slot…" },
+  "chatgptSlotsLabel": { "message": "Label" },
+  "chatgptSlotsLabelHelp": { "message": "Use a short label with no spaces at the start or end." },
+  "chatgptSlotsCreate": { "message": "Create" },
+  "chatgptSlotsRename": { "message": "Rename" },
+  "chatgptSlotsRefresh": { "message": "Refresh" },
+  "chatgptSlotsLoading": { "message": "Checking local slots…" },
+  "chatgptSlotsReady": { "message": "Choose a slot or create one." },
+  "chatgptSlotsFull": { "message": "All 16 local slots are in use." },
+  "chatgptSlotsUnavailable": {
+    "message": "Local slots could not be read. Use Refresh to check again."
+  },
+  "chatgptSlotsUnsupported": {
+    "message": "This local slot storage format is not supported. Nothing was reset."
+  },
+  "chatgptSlotsCorrupt": { "message": "Local slot data could not be verified. Nothing was reset." },
+  "chatgptSlotsWorking": { "message": "Saving the local slot…" },
+  "chatgptSlotsSaved": { "message": "Local slot saved." },
+  "chatgptSlotsUnchanged": { "message": "The local slot already has this label." },
+  "chatgptSlotsConflict": {
+    "message": "The local slot changed or the ID is in use. Refresh before continuing."
+  },
+  "chatgptSlotsStopped": {
+    "message": "The local slot change did not complete. Refresh before continuing."
+  },
+  "chatgptSlotsRevisionLimit": { "message": "This local slot has reached its rename limit." },
+  "chatgptSlotsUnknown": {
+    "message": "The result could not be confirmed. Use Refresh to check before trying again."
+  },
+  "chatgptSlotsReadbackMatch": { "message": "The local slot now matches the requested change." },
+  "chatgptSlotsReadbackMismatch": {
+    "message": "The local slot does not match the requested change."
+  },
   "settings_recordCandidate": { "message": "Record candidate only" },
   "settings_recordCandidateHelp": {
     "message": "One fresh candidate can be recorded locally. This saves a decision, not the conversation. Closing after dispatch may lose the receipt even if saved. No retry or export."

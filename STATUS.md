@@ -8097,3 +8097,43 @@ and fault behavior remain synthetic evidence only; a live change must not be
 manufactured. Before any scheduler, the next product decision remains ChatGPT
 owner binding, while a positive Claude candidate can wait for an organic
 changed/new/incomparable observation.
+
+## User-managed ChatGPT local slots — local candidate
+
+[ADR-102](docs/adr/102-chatgpt-local-slots.md) adds the rollback-isolated
+`liska-chatgpt-local-slots-v1` database with one out-of-line `slots` store.
+It retains only canonical local records containing schema, provider `chatgpt`,
+a random `chatgpt-local-slot/1:` ID, a display label and a revision. It stores
+no provider scope, account identifier, collection, owner, timestamp, default,
+authentication state or execution capability.
+
+Automatic Settings inventory is existing-only: an absent database returns an
+empty list without creating storage. A separate trusted **Create** click freezes
+one ID and label before dispatch, then adds revision zero or reconciles exact
+bytes. A separate **Rename** click performs an atomic expected-revision CAS;
+same label/revision is unchanged, stale state conflicts and a changed label
+increments once. Lost terminal evidence is reported as unknown and never
+retried automatically. Capacity is 16 records / 512 canonical UTF-8 bytes per
+record. There is no delete, archive or persisted current/default selection.
+
+The Settings block begins unselected after every refresh, permits duplicate
+labels with ID-suffix disambiguation and says explicitly that slots are local
+organization only, are not connected to or verified against a ChatGPT account,
+and collect no conversations. Its asynchronous read cannot gate the existing
+Claude catalog or general Settings readiness.
+
+The final implementation matrix passed 2,025 tests across 78 files with two
+expected skips. Focused coverage passes 93/93 tests at 99.32% statements,
+95.34% branches and 100% functions/lines. TypeScript, formatting, platform
+consistency 7/7, production build/runtime, service-worker checks, lint with zero
+errors and no new-module warnings, and `git diff --check` pass. A separate parent
+run passed 176 focused storage/route/popup/architecture tests plus TypeScript.
+Independent review found no material P0–P2 defect. The manifest and ADR-097 are
+unchanged, and the new runtime closure has no provider/tab/network/capture/
+export/destination/scheduler authority or dependency on Claude owner storage.
+
+No extension install, browser/provider action or real IndexedDB write has
+followed this implementation slice. After exact-head repository gates, the
+installed acceptance is local only: prove absent-list no-create, then explicit
+create, extension reload/reopen, exact list, explicit rename and second reopen,
+while the Claude domains and provider traffic remain untouched.

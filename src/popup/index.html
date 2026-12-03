@@ -152,6 +152,70 @@
           </div>
         </section>
 
+        <section class="section" id="chatgptLocalSlots" aria-labelledby="chatgptLocalSlotsHeading">
+          <h2 id="chatgptLocalSlotsHeading" data-i18n="chatgptSlotsHeading">ChatGPT local slots</h2>
+          <div class="chatgpt-slots-tool">
+            <p class="help" id="chatgptLocalSlotsHelp" data-i18n="chatgptSlotsHelp">
+              For local organization only. These slots are not connected to or verified against a
+              ChatGPT account. No conversations are collected.
+            </p>
+            <label for="chatgptLocalSlot" data-i18n="chatgptSlotsPicker">Local slot</label>
+            <select id="chatgptLocalSlot" aria-describedby="chatgptLocalSlotsHelp" disabled>
+              <option value="" selected disabled data-i18n="chatgptSlotsChoose">
+                Choose a local slot…
+              </option>
+            </select>
+            <div id="chatgptLocalSlotEditor" hidden>
+              <label for="chatgptLocalSlotLabel" data-i18n="chatgptSlotsLabel">Label</label>
+              <input
+                id="chatgptLocalSlotLabel"
+                type="text"
+                maxlength="160"
+                autocomplete="off"
+                aria-describedby="chatgptLocalSlotLabelHelp"
+                disabled
+              />
+              <p class="help" id="chatgptLocalSlotLabelHelp" data-i18n="chatgptSlotsLabelHelp">
+                Use a short label with no spaces at the start or end.
+              </p>
+              <div class="catalog-actions">
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalSlotCreate"
+                  type="button"
+                  data-i18n="chatgptSlotsCreate"
+                  disabled
+                  hidden
+                >
+                  Create
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalSlotRename"
+                  type="button"
+                  data-i18n="chatgptSlotsRename"
+                  disabled
+                  hidden
+                >
+                  Rename
+                </button>
+              </div>
+            </div>
+            <div class="catalog-actions">
+              <button
+                class="btn btn-secondary"
+                id="chatgptLocalSlotRefresh"
+                type="button"
+                data-i18n="chatgptSlotsRefresh"
+                disabled
+              >
+                Refresh
+              </button>
+            </div>
+            <p class="help" id="chatgptLocalSlotStatus" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
         <section class="section archive-tools">
           <h2 data-i18n="settings_archiveTools">Archive Tools</h2>
           <button id="openReconciliationBtn" class="tool-action" type="button">

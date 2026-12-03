@@ -448,7 +448,8 @@ select {
   margin-top: 6px;
 }
 
-.catalog-tool {
+.catalog-tool,
+.chatgpt-slots-tool {
   margin-top: 6px;
   padding: 10px;
   border: 1px solid var(--border);
@@ -461,11 +462,13 @@ select {
   font-size: 13px;
 }
 
-.catalog-tool .help {
+.catalog-tool .help,
+.chatgpt-slots-tool .help {
   margin: 6px 0;
 }
 
-.catalog-tool label {
+.catalog-tool label,
+.chatgpt-slots-tool label {
   display: block;
   margin-top: 8px;
 }

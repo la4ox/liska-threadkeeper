@@ -3025,6 +3025,44 @@ Trigger: one explicit product decision selects ChatGPT same-invocation
 request-scope provenance or strict manual owner slots, or one genuine Claude
 candidate appears under the accepted update check.
 
+### E106 — A rollback-isolated ChatGPT local-slot registry is implemented
+
+ADR-102 adds one ChatGPT-only sibling database containing only local labels,
+stable random IDs and revisions. Existing-only list cannot create storage;
+explicit create is add/reconcile; explicit rename is revision-CAS. The picker
+starts unselected after refresh and stores no current/default account. No new
+route has provider, tab, network, catalog, export, destination, operation or
+scheduler authority, and the Claude owner domains remain untouched.
+
+The implementation matrix passes 2,025 tests across 78 files with two expected
+skips. Focused coverage is 99.32% statements, 95.34% branches and 100%
+functions/lines. TypeScript, format, lint, platform, build/runtime and
+service-worker checks pass; a separate focused parent run passes 176 tests plus
+TypeScript. Independent review finds no material P0–P2 defect. Installed
+native-IDB and rendered-popup acceptance remain open.
+
+### D62 — Keep ChatGPT human intent separate from provider evidence
+
+Use the sibling registry only for human-named local destinations. Do not widen
+Claude `/1`, invent a placeholder scope, persist a default/current account or
+interpret a label as identity. A future optional ADR-097 witness may guard one
+explicitly selected slot, but equality must not select or merge slots and the
+live-evidence guarantee still requires the user's separate acceptance.
+
+Evidence: E95, E106
+
+### T55 — Accept installed local-slot persistence before scope binding
+
+After exact-head repository gates, install the reviewed build. First prove that
+opening Settings with an absent sibling DB lists zero slots without creating it.
+Then explicitly create `ChatGPT — основной`, reload the extension, verify the
+same ID/label/revision, explicitly rename it, reload again and verify revision
+one. The run must issue no provider request and leave every Claude DB unchanged.
+
+Trigger: one installed create/reopen/rename/reopen receipt closes local storage;
+scope evidence, catalog admission, persisted selection and scheduling remain
+separate later decisions.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3256,6 +3294,9 @@ candidate appears under the accepted update check.
 - [evidence] E105: one installed 12/12 same check retained exact 2/2 transport, zero downstream effects, a disabled record action and no candidate database in the extension-origin database enumeration #live
 - [decision] D61: accept the all-same candidate build as a strict storage no-op and never manufacture a positive live change
 - [tail] T54: choose the ChatGPT owner-binding path or wait for one organic Claude candidate before designing an operation bridge; keep the scheduler blocked
+- [evidence] E106: one sibling ChatGPT label registry passes storage, route, popup, architecture, build and independent review gates without provider authority #code
+- [decision] D62: keep human slot intent separate from provider scope evidence and persist no current/default account
+- [tail] T55: accept absent-list no-create plus installed create/reopen/rename/reopen before any scope binding
 
 ## Relations
 
@@ -3398,3 +3439,5 @@ candidate appears under the accepted update check.
 - S129 — local receipt `LISKA-CLAUDE-CANDIDATE-DECISION-IMPLEMENTATION-20261203`; visibility: local-only; 202/202 focused, 72/72 architecture, 13,694-test stable coverage pass and zero provider/export/operation authority only
 - S130 — [PR #178](https://github.com/la4ox/liska-threadkeeper/pull/178), exact reviewed head `2bf9140`, merged main `f44c199`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
 - S131 — local receipt `LISKA-CLAUDE-CANDIDATE-NOOP-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport, disabled record action, absent candidate database and zero detail/export/download effects
+- S132 — [ADR-102: User-managed ChatGPT local slots](../adr/102-chatgpt-local-slots.md), base main `3375376292f714dafcb99ea00ab8e49c5c4777eb`
+- S133 — local receipt `LISKA-CHATGPT-LOCAL-SLOTS-IMPLEMENTATION-20261203`; visibility: local-only; 2,025-test implementation matrix, 93-test focused coverage and 176-test independent focused pass, exact schema/action boundaries and zero browser/provider authority only
