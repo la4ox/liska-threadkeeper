@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-02
+last_turn: 2026-12-03
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -2983,6 +2983,48 @@ Trigger: one installed no-op receipt proves candidate storage remains absent;
 only then may a separate synthetic/native storage harness or future genuine
 changed target accept positive persistence.
 
+### E104 — The candidate-decision implementation passed repository gates
+
+PR #178's exact reviewed head passed current-head CI, Code Review and Security
+Review without findings, merged into `main`, and retained reviewed-head ancestry.
+The accepted code still grants no provider, export, operation or scheduler
+authority; its positive storage evidence remains synthetic.
+
+### E105 — The installed all-same canary created no candidate domain
+
+The reviewed 70-file build was installed with a verified tree digest and one
+explicit Liska reload. One **Check updates** click against the existing personal
+Claude slot returned baseline/observed/same 12, exact requests/pages `2/2`, zero
+other comparison classes, zero detail/export/download effects and a disabled
+**Record candidate only** action.
+
+Chromium's read-only `indexedDB.databases()` enumeration then ran inside the
+exact installed extension origin. It returned only the four pre-existing
+owner/journal databases; `liska-claude-slot-candidate-decisions-v1` was absent.
+This neither opened nor created the missing database and establishes the
+no-create invariant more strongly than the earlier raw LevelDB byte scan.
+
+### D61 — Accept the installed candidate build as a strict no-op
+
+The all-same installed path is complete for its intended boundary: it offers no
+candidate, persists nothing in the sibling decision domain and starts no
+downstream work. Do not fabricate a provider change to exercise the positive
+path. A real positive installed acceptance waits for an organic changed, new or
+comparison-incomparable observation.
+
+Evidence: E103, E104, E105
+
+### T54 — Choose the next provider-specific bridge without unblocking scheduling
+
+Resolve the still-explicit ChatGPT owner-binding choice before catalog
+integration, or wait for one organic Claude candidate before designing the
+separate operation owner and producer bridge. Neither path grants the daily
+scheduler authority.
+
+Trigger: one explicit product decision selects ChatGPT same-invocation
+request-scope provenance or strict manual owner slots, or one genuine Claude
+candidate appears under the accepted update check.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3210,6 +3252,10 @@ changed target accept positive persistence.
 - [evidence] E103: one sibling decision domain persists only an explicitly offered fresh candidate and passes focused, architecture, full-coverage and review gates #code
 - [decision] D60: keep immutable candidate evidence separate from operation ownership and execution authority
 - [tail] T53: accept the real installed 12/12 same no-op with no offer or candidate database creation
+- [evidence] E104: PR #178 merged the exact reviewed candidate-decision head with current-head CI, Code Review and Security Review clean #code
+- [evidence] E105: one installed 12/12 same check retained exact 2/2 transport, zero downstream effects, a disabled record action and no candidate database in the extension-origin database enumeration #live
+- [decision] D61: accept the all-same candidate build as a strict storage no-op and never manufacture a positive live change
+- [tail] T54: choose the ChatGPT owner-binding path or wait for one organic Claude candidate before designing an operation bridge; keep the scheduler blocked
 
 ## Relations
 
@@ -3350,3 +3396,5 @@ changed target accept positive persistence.
 - S127 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport and zero detail/export/download effects
 - S128 — [ADR-101: Record one Claude update candidate, without dispatch](../adr/101-claude-candidate-decision.md), base main `88e8e7971fb9e0e1be627f7355efcedee807d70a`
 - S129 — local receipt `LISKA-CLAUDE-CANDIDATE-DECISION-IMPLEMENTATION-20261203`; visibility: local-only; 202/202 focused, 72/72 architecture, 13,694-test stable coverage pass and zero provider/export/operation authority only
+- S130 — [PR #178](https://github.com/la4ox/liska-threadkeeper/pull/178), exact reviewed head `2bf9140`, merged main `f44c199`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
+- S131 — local receipt `LISKA-CLAUDE-CANDIDATE-NOOP-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport, disabled record action, absent candidate database and zero detail/export/download effects
