@@ -1,5 +1,12 @@
 /** Synchronous projection of caller-supplied offline data. No page, transport or crypto access. */
 export const CHATGPT_REQUEST_SCOPE_HEADER = 'chatgpt-account-id';
+export const CHATGPT_REQUEST_SCOPE_SCHEMA = 'liska-chatgpt-request-scope/1';
+export const CHATGPT_REQUEST_SCOPE_ORIGIN = 'https://chatgpt.com';
+
+/** Only the selected primitive is serialized, never an object/array with a possible toJSON. */
+export function requestScopePreimage(serializedValue: string): string {
+  return `["${CHATGPT_REQUEST_SCOPE_SCHEMA}","${CHATGPT_REQUEST_SCOPE_ORIGIN}","${CHATGPT_REQUEST_SCOPE_HEADER}",${serializedValue}]`;
+}
 const UPPER_HEADER = 'CHATGPT-ACCOUNT-ID';
 const PUNCTUATION = "!#$%&'*+-.^_`|~";
 const INVALID = 'invalid-carrier';

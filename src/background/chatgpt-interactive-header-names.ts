@@ -35,6 +35,7 @@ import {
   type HeaderNamesRun,
 } from './chatgpt-interactive-header-names-probe';
 import { interactiveGrammarLeaseClear } from './chatgpt-interactive-grammar';
+import { requestScopeLeaseClear } from './chatgpt-interactive-request-scope-session';
 import {
   bounded,
   DEADLINE,
@@ -326,11 +327,12 @@ function executeDetached(
 }
 
 async function foreignLeasesClear(store: HeaderNamesSession): Promise<boolean> {
-  const [grammar, legacyHeaders] = await Promise.all([
+  const [grammar, legacyHeaders, requestScope] = await Promise.all([
     interactiveGrammarLeaseClear(),
     store.legacyLeaseClear(),
+    requestScopeLeaseClear(),
   ]);
-  return grammar && legacyHeaders;
+  return grammar && legacyHeaders && requestScope;
 }
 
 export async function startInteractiveHeaderNames(

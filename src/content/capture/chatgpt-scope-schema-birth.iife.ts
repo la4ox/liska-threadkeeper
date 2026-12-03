@@ -18,6 +18,11 @@
       'liska-chatgpt-interactive-header-names-birth/2:',
       /^https:\/\/chatgpt\.com\/#liska-chatgpt-interactive-header-names-v2=([a-z0-9-]{16,128})(?![\s\S])/,
     ],
+    [
+      '__liskaChatGptInteractiveRequestScopeBirth',
+      'liska-chatgpt-interactive-request-scope-birth/1:',
+      /^https:\/\/chatgpt\.com\/#liska-chatgpt-interactive-request-scope-v1=([a-z0-9-]{16,128}\.[1-9][0-9]{0,12})(?![\s\S])/,
+    ],
   ]) {
     if (typeof key !== 'string' || typeof prefix !== 'string' || !(marker instanceof RegExp))
       continue;

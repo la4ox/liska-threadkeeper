@@ -1417,6 +1417,42 @@
     "message": "ヘッダー名の結果を取得できません: $REASON$。",
     "placeholders": { "reason": { "content": "$1" } }
   },
+  "chatGptInteractiveRequestScopeAction": {
+    "message": "ChatGPT のリクエストの対象範囲を観測"
+  },
+  "chatGptInteractiveRequestScopeHelp": {
+    "message": "ChatGPT から開始してください。Liska が一時的な ChatGPT タブを 1 つ選択するまでお待ちください。そのタブが表示され、Show more があれば 1 回クリックできます。先にリクエストが発生することもあります。Liska はリクエストを送信せず、仮名化した識別子を表示したり、レスポンスの所有者を特定したりしません。"
+  },
+  "chatGptInteractiveRequestScopeRefresh": {
+    "message": "リクエストの対象範囲の観測結果を更新"
+  },
+  "chatGptInteractiveRequestScopePreparing": {
+    "message": "一時タブを準備中です。Liska が切り替えるまで待つか、このポップアップを開き直して結果を確認してください。"
+  },
+  "chatGptInteractiveRequestScopeReady": {
+    "message": "観測の準備ができました。Liska が一時タブを選択し、Show more が表示されていれば 1 回クリックできます。"
+  },
+  "chatGptInteractiveRequestScopeFinishing": {
+    "message": "一時タブが閉じたことを確認中です。結果を更新して確認してください。"
+  },
+  "chatGptInteractiveRequestScopeObserved": {
+    "message": "リクエストの対象範囲を観測しました。仮名化した識別子は非表示です。レスポンスの所有者は未確定です。"
+  },
+  "chatGptInteractiveRequestScopeStopped": {
+    "message": "観測を停止しました：$REASON$（後処理：$CLEANUP$）。仮名化した識別子は保持していません。",
+    "placeholders": { "reason": { "content": "$1" }, "cleanup": { "content": "$2" } }
+  },
+  "chatGptInteractiveRequestScopeInterrupted": {
+    "message": "観測が中断されました（後処理：$CLEANUP$）。仮名化した識別子は保持していません。",
+    "placeholders": { "cleanup": { "content": "$1" } }
+  },
+  "chatGptInteractiveRequestScopeUncertain": {
+    "message": "後処理を確認できません。結果は表示されず、新しい観測は開始できません。Liska がすでに一時タブを選択していた場合のみ、そのタブを閉じて結果を更新してください。タブが記録されていない場合、拡張機能のセッションが終わるまで新しい観測は開始できません。"
+  },
+  "chatGptInteractiveRequestScopeError": {
+    "message": "リクエストの対象範囲の観測結果を取得できません：$REASON$。",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
   "settings_probeClaudeListsHelp": {
     "message": "会話内容を書き出さず、選択中の Claude チャットでアクティブ／アーカイブ済みリストの限定メタデータを確認します"
   },

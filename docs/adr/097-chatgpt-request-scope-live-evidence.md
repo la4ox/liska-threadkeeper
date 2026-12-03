@@ -1,9 +1,9 @@
-# ADR-097: Propose a ChatGPT request-scope live evidence action
+# ADR-097: ChatGPT request-scope live evidence action
 
-- Status: Proposed; design checkpoint only; no live action or installed receipt
-- Date: 2026-12-02
-- Base main: `bfa24c7898549f98bee9c1dd376bdb27f2d74a9f`
-- Scope: a proposed, separately versioned interactive request-scope evidence action after [ADR-096](096-chatgpt-request-scope-pseudonym-contract.md); no production adapter, provider observation, catalog, baseline, update-discovery or scheduler authority
+- Status: Accepted for implementation; installed/live evidence pending
+- Date: 2026-12-02; implementation accepted 2026-12-03
+- Base main for implementation: `9eb97f9499362881e7819f657f0824dc840492a1`
+- Scope: a separately versioned interactive request-scope evidence action after [ADR-096](096-chatgpt-request-scope-pseudonym-contract.md); no installed/provider run, catalog, baseline, update-discovery or scheduler authority
 
 ## Context
 
@@ -22,21 +22,16 @@ original promise passed the existing exact response gates. Such a receipt
 would join client-side request and response evidence for one invocation. It
 would remain weaker than native-wire evidence or provider-certified identity.
 
-This ADR records a proposed design checkpoint, not an implementation request
-or live authorization. The page MAIN world is not a confidential or
-tamper-proof environment. The design cannot unconditionally attest that the
-observed JavaScript objects are ordinary data, that the caller realm was
-honest at document start, or that Fetch/WebIDL later dispatches the same header
-on the network. The user has not accepted this weaker guarantee. Therefore no
-live adapter, marker, birth witness, wire, session key, popup action or
-worker/UI route is authorized or claimed to exist here; T46 remains open.
+The user accepted the weaker ordinary-data/trusted-at-birth guarantee and the
+Proxy, hostile-MAIN, downstream Fetch/WebIDL and same-original-promise limits
+below for implementation. This is not installed evidence or authorization
+to run the action. The page MAIN world is not confidential or tamper-proof.
 
-## Proposed decision
+## Decision
 
 ### Claim and evidence boundary
 
-If a future implementation is separately accepted and reviewed, its strongest
-success claim is:
+The strongest success claim is:
 
 > The first admitted list-request candidate that invoked Liska's captured
 > wrapper carried a supported `init.headers` projection containing exactly
@@ -57,7 +52,7 @@ linkable derivation contract.
 
 ### Candidate, supported carrier and first-stop rule
 
-The future observer considers only the first same-origin invocation of the
+The observer considers only the first same-origin invocation of the
 exact `GET https://chatgpt.com/backend-api/conversations` route. Its query must
 pass the existing ADR-093 single-occurrence grammar for `offset`, `limit`,
 `order`, `is_archived`, `is_starred`, `hide_snorlax`,
@@ -94,10 +89,10 @@ SHA-256 preimage, output format, or cross-run/cross-install linkability.
 
 ### Realm assumptions and pass-through
 
-The future observer may capture the needed `Object`, `Reflect`, `Array`,
-`Promise`, `URL`, `Request`, `Response`, `Headers` and Web Crypto entry points
-at marker-born document start. Capturing those intrinsics can reduce exposure
-to later page monkeypatching; it does not prove that they were pristine when
+The observer captures the needed `Object`, `Reflect`, `Array`, `Promise`,
+`URL`, `Request`, `Response`, `Headers`, clock/timer, primitive JSON serializer,
+text encoder and Web Crypto entry points at marker-born document start.
+Capturing those intrinsics can reduce exposure to later page monkeypatching; it does not prove that they were pristine when
 captured. Reflection on a transparent `Proxy` can invoke its traps, and
 standard JavaScript has no reliable general-purpose test that distinguishes a
 Proxy from its target. A hostile MAIN script can tamper with page state,
@@ -138,24 +133,25 @@ digest.
 If hashing fails, the promise rejects, any response gate fails, the page or
 worker deadline expires, navigation changes, or cleanup cannot be safely
 confirmed, the operation stops without a success receipt or retained
-pseudonym. Fixed stop codes must be an action-owned finite allowlist composed
-of the ADR-096 admission codes (`invalid-init`, `carrier-unavailable`,
-`unsupported-carrier`, `invalid-carrier`, `header-absent`,
-`duplicate-header`, `invalid-header-value`, `hash-unavailable`), the existing
-response stops (`fetch-rejected`, `response-url-mismatch`,
-`response-redirected`, `response-non-200`, `response-non-json`) and bounded
-lifecycle stops (`hook-unavailable`, `page-timeout`, `worker-timeout`,
-`navigation-changed`, `cleanup-uncertain`, `tab-unavailable`,
-`session-unavailable`, `operation-in-progress`). Never serialize exception
-text, raw objects or provider-controlled error details as a stop reason.
+pseudonym. The exact action-owned stop allowlist below is closed. Only codes
+marked MAIN are accepted from the page wire. Worker and preflight stops do
+not accept error details from page code, Chrome or another action.
 
-### Proposed action identities and private receipt
+| Boundary                           | Exact stop codes                                                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MAIN route and grammar             | `candidate-mismatch`, `grammar-invalid`                                                                                                                          |
+| MAIN scope projection and hash     | `invalid-init`, `carrier-unavailable`, `unsupported-carrier`, `invalid-carrier`, `header-absent`, `duplicate-header`, `invalid-header-value`, `hash-unavailable` |
+| MAIN original promise and response | `fetch-rejected`, `response-url-mismatch`, `response-redirected`, `response-non-200`, `response-non-json`                                                        |
+| MAIN and worker lifecycle          | `hook-unavailable`, `page-timeout`, `navigation-changed`                                                                                                         |
+| Worker lifecycle only              | `birth-unavailable`, `document-replaced`, `result-invalid`, `worker-timeout`, `cleanup-uncertain`, `tab-unavailable`, `session-unavailable`                      |
+| Worker preflight only              | `operation-in-progress`, `permission-unavailable`, `source-required`, `invalid-sender`, `invalid-message`                                                        |
 
-To prevent reinterpretation as names-v2 or another action, a future
-implementation should reserve these distinct identities. They are design
-targets only; none is asserted to exist at the base revision above.
+### Action identities and private receipt
 
-| Boundary              | Proposed identity                                                            |
+The protocol has these distinct identities and cannot be reinterpreted as
+names-v2 or another action:
+
+| Boundary              | Identity                                                                     |
 | --------------------- | ---------------------------------------------------------------------------- |
 | Action kind           | `interactive-request-scope`                                                  |
 | Action schema         | `liska-chatgpt-interactive-request-scope/1`                                  |
@@ -166,7 +162,10 @@ targets only; none is asserted to exist at the base revision above.
 | Start/read messages   | `startChatGptInteractiveRequestScope` / `readChatGptInteractiveRequestScope` |
 
 The marker, birth witness, session record, start/read action and `kind` must
-all be version-specific. Use a fresh nonce matching `[a-z0-9-]{16,128}`; cap
+all be version-specific. Use a fresh nonce matching `[a-z0-9-]{16,128}`.
+The marker suffix and corresponding birth proof use `nonce.pageDeadline`;
+the deadline is a canonical positive decimal UTC millisecond timestamp of
+at most 13 digits with no leading zero. Cap
 the complete primitive wire at 320 UTF-16 code units and parse it only against
 the exact nonce and protocol prefix. The wire carries only the fixed status,
 allowlisted stop code, supported carrier label when applicable, and the
@@ -175,37 +174,52 @@ raw selected value or serialized preimage. The raw value and preimage remain
 transient in MAIN; JavaScript cannot promise physical erasure or prevent
 runtime copies.
 
-Retain the pseudonym only in the exact action's private extension
-`storage.session` receipt after the response/hash join and owned-tab cleanup
-succeed. Do not write it to `storage.local`, synced storage, IndexedDB, logs,
-analytics, telemetry or any catalog. Do not pass it to popup/UI messages,
-clipboard, or another worker action. The popup may report only fixed wording
-such as “Request scope observed; pseudonym hidden; response owner unresolved”
-and the bounded lifecycle outcome. It must not display, export, copy, log or
-derive account/workspace labels from the pseudonym. Reopen reads or reconciles
-the exact session record only; it never restarts or retries the action.
+Only the worker may commit a private final `storage.session` receipt, after
+both the response/hash join and confirmation that the exact owned tab is
+absent. Every earlier session write contains lease/ownership information
+only: no digest, raw value, preimage or staged terminal evidence. The digest
+lives only in worker memory in this interval. After closure, validate the
+exact current generation again and allow an observed final write only before
+the worker deadline. A restarted worker reconciles the tab, never the
+observation: even closure before a final commit cannot reconstruct success.
+
+No durable or synced storage, IndexedDB, logs, analytics, telemetry, export,
+clipboard or catalog may receive the pseudonym. The strict popup view does not
+receive the private receipt, nonce, digest, carrier or provider route, and
+reports only fixed wording such as “Request scope observed; pseudonym hidden;
+response owner unresolved” and bounded lifecycle status. Reopening the popup
+reads or reconciles the exact lease without a retry.
 
 ### Lifecycle, leases and cleanup
 
-If separately authorized for implementation, reuse the narrow interactive
-lifecycle and ownership rules of ADR-092/093: trusted-click admission,
-selected-source freeze and revalidation, reserve-before-create, exact
-created-tab ownership, a marker-born `document_start` observer, birth proof,
-pinned MAIN document identity, readiness before activation, and deadlines
-anchored to run start (20 seconds in the page and 25 seconds in the worker;
-activation does not reset either). The user, not the extension, initiates the
-page's ordinary history/list action. Liska does not click, scroll, synthesize
-provider requests or cause pagination.
+Reuse the narrow interactive lifecycle and ownership rules of ADR-092/093:
+trusted click, source freeze and revalidation, reserve-before-create, exact
+created-tab ownership, marker-born `document_start`, birth proof, pinned MAIN
+document, and readiness before activation. The click sends only the selected
+tab/window identities; the worker verifies selection, freezes the exact source
+URL internally, and revalidates it before create. The path is never part of
+a popup message.
 
-The proposed action must participate in mutual admission with the existing
-interactive ChatGPT observation leases, including names-v2: do not run two
-competing probes at once, and do not reinterpret, migrate, delete or reconcile
-another action's record. A worker restart must validate the exact current
-lease before continuing. Cleanup may close only the exact still-owned
-temporary tab after safe tab, marker and document revalidation. Never close or
-modify the selected source tab, a replacement document, or a tab whose exact
-ownership is uncertain. If cleanup cannot be proven, keep the run blocked and
-report `cleanup-uncertain`; do not guess.
+The worker samples `Date.now()` at start, before preflight. The worker deadline
+is that sample plus 25 seconds; the absolute page deadline is the same sample
+plus 20 seconds, carried beside the nonce. Delayed birth has only the
+remaining time. Readiness, activation, candidate claim, digest and response
+do not reset the deadline. The user, not the extension, initiates any ordinary
+page action. Liska does not click, scroll, synthesize or paginate requests.
+
+This action shares one live in-worker flight with passive request grammar,
+interactive grammar and response header names. Each start reads other action
+leases only as admission evidence, including current and legacy names
+records. It never reinterprets, migrates, deletes or reconciles a foreign
+record; malformed foreign records block admission. Cleanup targets only the
+exact still-owned temporary tab after lease, marker/navigation and document
+revalidation. For a marker-born document, the birth proof, including an exact
+document ID match when pinned, is the last awaited ownership check before
+removal; do not target a selected source, a detected replacement, or a tab
+whose ownership is uncertain. Chrome removes by tab ID, so a replacement
+after that final proof cannot be ruled out atomically: confirming absence
+proves the tab ID is gone, not which document Chrome closed. If cleanup
+cannot be confirmed, keep the run blocked and report `cleanup-uncertain`.
 
 ## Non-goals
 
@@ -223,32 +237,24 @@ report `cleanup-uncertain`; do not guess.
   discovery, scheduler, or execution authority.
 - No second candidate, retry, fallback endpoint, XHR, service worker, generic
   transport traversal, top-level wrapper watcher or automatic page action.
-- No installed/provider run as part of this proposed design checkpoint.
+- No installed/provider run as part of implementation.
 
 ## Stage plan and authorization gates
 
-1. **Proposed design only (current state).** T46 remains open. No live action,
-   marker, wire, birth witness, session key, popup control or worker route is
-   implemented or authorized by this ADR. The ADR-096 offline contract remains
-   the only accepted request-scope derivation contract.
-2. **Offline prerequisite.** A separately scoped injectable kernel may be
-   implemented and tested without a page, browser, provider request, live
-   marker or session/UI route. It must exercise the ADR-096 projection and
-   digest with synthetic inputs; success in that kernel proves no live
-   invocation or response relation.
-3. **User acceptance before any live adapter.** Do not build or install the
-   production live adapter until the user explicitly accepts the weaker
-   ordinary-data/trusted-at-birth guarantee and the stated Proxy, hostile-MAIN
-   and downstream-WebIDL limitations. Acceptance of code, a successful build,
-   or a green review is not this decision.
-4. **Code and live gates remain separate.** Any accepted implementation must
-   pass exact-head code, privacy, lifecycle and cleanup review and merge before
-   a live action. At most one installed evidence run may follow, and only after
-   explicit user acceptance of that weaker guarantee. Code acceptance or
-   merge alone does not authorize a live run. Do not retry or repeat the run;
-   another observation requires a new decision.
+1. **Offline prerequisite complete.** ADR-096 remains the offline derivation
+   contract. Its synthetic projection/hash tests prove no live invocation or
+   response relation.
+2. **Implementation accepted.** The user explicitly accepted the weaker
+   ordinary-data/trusted-at-birth guarantee and the stated Proxy, hostile-MAIN,
+   downstream-WebIDL and same-original-promise limits. This authorizes the
+   bounded evidence-only adapter, not deployment or provider observation.
+3. **Code and live gates remain separate.** The implementation must pass
+   exact-head code, privacy, lifecycle and cleanup review and merge before
+   any live action. At most one installed evidence run may follow separate
+   authorization. Code acceptance or merge alone does not authorize it; no
+   retry or repeat is part of that authorization.
 
-## Acceptance criteria for a future implementation
+## Implementation acceptance criteria
 
 - Offline tests preserve ADR-096's exact preimage, value envelope, linkability
   and failure behavior. Live projection tests accept only `init-record` and
@@ -285,8 +291,7 @@ report `cleanup-uncertain`; do not guess.
 
 ## Residual limits
 
-Even if the user accepts this design and a future implementation passes code
-review, its receipt is not unconditional provenance. A transparent Proxy can
+Even after review, the receipt is not unconditional provenance. A transparent Proxy can
 execute traps during reflection and can lie about its target's apparent
 properties. Captured intrinsics reduce only later monkeypatch exposure; they
 cannot attest that the realm was trustworthy at capture time. Hostile page
@@ -307,7 +312,6 @@ physical erasure or protect against a compromised extension context.
 
 ## Current implementation state
 
-No live adapter or action-specific protocol/UI/session route is implemented
-or authorized by this checkpoint. No installed evidence receipt exists.
-Only the offline request-scope contract of ADR-096 is accepted; T46 remains
-open pending explicit user acceptance of the weaker live-evidence guarantee.
+This slice implements the action-specific protocol, observer, worker lease and
+popup view. Its synthetic tests exercise those surfaces without a provider.
+No installed evidence receipt exists; the installed/live gate remains pending.

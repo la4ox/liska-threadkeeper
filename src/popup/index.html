@@ -462,6 +462,45 @@
             aria-live="polite"
             hidden
           ></div>
+          <button
+            id="startChatGptInteractiveRequestScopeBtn"
+            class="tool-action"
+            type="button"
+            aria-describedby="chatGptInteractiveRequestScopeHelp chatGptInteractiveRequestScopeEvidence"
+            disabled
+          >
+            <span class="toggle-icon" aria-hidden="true">🔎</span>
+            <span class="toggle-label">
+              <span data-i18n="chatGptInteractiveRequestScopeAction"
+                >Observe ChatGPT request scope</span
+              >
+              <span
+                id="chatGptInteractiveRequestScopeHelp"
+                class="toggle-sublabel"
+                data-i18n="chatGptInteractiveRequestScopeHelp"
+              >
+                Start from ChatGPT. If Liska selects its temporary tab and Show more is available,
+                you may click it once. A request can arrive first. This does not identify the
+                response owner.
+              </span>
+            </span>
+          </button>
+          <button
+            id="readChatGptInteractiveRequestScopeBtn"
+            class="tool-action"
+            type="button"
+            data-i18n="chatGptInteractiveRequestScopeRefresh"
+            disabled
+          >
+            Refresh request-scope evidence
+          </button>
+          <div
+            id="chatGptInteractiveRequestScopeEvidence"
+            class="claude-list-evidence"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
           <a
             class="tool-action"
             href="../snapshot-analysis/snapshot-analysis.html"

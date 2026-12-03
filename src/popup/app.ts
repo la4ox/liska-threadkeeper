@@ -32,6 +32,7 @@ import { setupChatGptScopeSchemaTool } from './chatgpt-scope-schema-tool';
 import { setupChatGptRequestGrammarTool } from './chatgpt-request-grammar-tool';
 import { setupChatGptInteractiveGrammarTool } from './chatgpt-interactive-grammar-tool';
 import { setupChatGptInteractiveHeaderNamesTool } from './chatgpt-interactive-header-names-tool';
+import { setupChatGptInteractiveRequestScopeTool } from './chatgpt-interactive-request-scope-tool';
 import type {
   ClaudeListProbePage,
   ClaudeListProbeResponse,
@@ -201,6 +202,24 @@ function isOpaqueReplaySettingActive(settings: ExtensionSettings): boolean {
   return settings.enableChatGptOpaqueReplay === true && settings.enableChatGptOpaqueProbe !== true;
 }
 
+function setupInteractiveChatGptTools(): void {
+  setupChatGptInteractiveGrammarTool(
+    getElement<HTMLButtonElement>('startChatGptInteractiveGrammarBtn'),
+    getElement<HTMLButtonElement>('readChatGptInteractiveGrammarBtn'),
+    getElement<HTMLElement>('chatGptInteractiveGrammarEvidence')
+  );
+  setupChatGptInteractiveHeaderNamesTool(
+    getElement<HTMLButtonElement>('startChatGptInteractiveHeaderNamesBtn'),
+    getElement<HTMLButtonElement>('readChatGptInteractiveHeaderNamesBtn'),
+    getElement<HTMLElement>('chatGptInteractiveHeaderNamesEvidence')
+  );
+  setupChatGptInteractiveRequestScopeTool(
+    getElement<HTMLButtonElement>('startChatGptInteractiveRequestScopeBtn'),
+    getElement<HTMLButtonElement>('readChatGptInteractiveRequestScopeBtn'),
+    getElement<HTMLElement>('chatGptInteractiveRequestScopeEvidence')
+  );
+}
+
 /**
  * Initialize popup — queries the DOM and wires the UI.
  * Called by the index.ts entry shim on DOMContentLoaded.
@@ -219,16 +238,7 @@ export async function initPopup(): Promise<void> {
   renderActionLocks();
   try {
     initializeI18n();
-    setupChatGptInteractiveGrammarTool(
-      getElement<HTMLButtonElement>('startChatGptInteractiveGrammarBtn'),
-      getElement<HTMLButtonElement>('readChatGptInteractiveGrammarBtn'),
-      getElement<HTMLElement>('chatGptInteractiveGrammarEvidence')
-    );
-    setupChatGptInteractiveHeaderNamesTool(
-      getElement<HTMLButtonElement>('startChatGptInteractiveHeaderNamesBtn'),
-      getElement<HTMLButtonElement>('readChatGptInteractiveHeaderNamesBtn'),
-      getElement<HTMLElement>('chatGptInteractiveHeaderNamesEvidence')
-    );
+    setupInteractiveChatGptTools();
     // Never populate an editable form with defaults after an unreadable store.
     const settings = await getSettingsOrThrow();
     populateForm(settings);

@@ -24,6 +24,7 @@ import {
   type OwnedGrammarTab,
 } from './chatgpt-interactive-grammar-session';
 import { headerNamesLeaseClear } from './chatgpt-interactive-header-names-session';
+import { requestScopeLeaseClear } from './chatgpt-interactive-request-scope-session';
 import {
   bounded,
   DEADLINE,
@@ -102,6 +103,10 @@ export async function interactiveGrammarLeaseClear(): Promise<boolean> {
     // An invalid lease must not authorize another tab.
   }
   return false;
+}
+
+async function otherObservationLeasesClear(): Promise<boolean> {
+  return (await Promise.all([headerNamesLeaseClear(), requestScopeLeaseClear()])).every(Boolean);
 }
 
 export async function readInteractiveGrammar(): Promise<InteractiveGrammarView> {
@@ -325,7 +330,7 @@ export async function startInteractiveGrammar(
       return { state: 'error', code: 'source-required' };
     const runId = crypto.randomUUID();
     if (previous?.runId === runId) return SESSION_UNAVAILABLE;
-    if (!(await bounded(headerNamesLeaseClear(), run.remaining())))
+    if (!(await bounded(otherObservationLeasesClear(), run.remaining())))
       return { state: 'error', code: 'operation-in-progress' };
     if (run.remaining() <= 0) throw DEADLINE;
     const identity = {

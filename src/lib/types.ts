@@ -735,6 +735,11 @@ type ExtensionActionMessage =
       target: import('./chatgpt-request-grammar-contract').ChatGptRequestGrammarTarget;
     }
   | { action: 'readChatGptInteractiveHeaderNames' }
+  | {
+      action: 'startChatGptInteractiveRequestScope';
+      source: import('./chatgpt-interactive-request-scope-contract').RequestScopeSource;
+    }
+  | { action: 'readChatGptInteractiveRequestScope' }
   | import('./account-slot-contract').SlotRequest
   | import('./claude-update-check-contract').UpdateCheckRequest
   | import('./claude-candidate-contract').CandidateRequest

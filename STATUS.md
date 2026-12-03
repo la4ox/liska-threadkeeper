@@ -106,6 +106,59 @@ preserved. This closes the exact installed current-branch File/Obsidian gate;
 ADR-103's append, markerless, all-branches and canonical-presentation nonclaims
 remain unchanged.
 
+## ChatGPT request-scope evidence action — implementation accepted; live pending
+
+The user explicitly accepted ADR-097's weaker ordinary-data/trusted-at-birth,
+transparent-Proxy, hostile-MAIN, downstream Fetch/WebIDL and same-original-
+promise limits. This authorizes one separately versioned evidence-only action;
+it does not identify an account, authenticate a response owner or grant catalog,
+baseline, update-discovery, export or scheduler authority.
+
+The action admits only the first exact same-origin `GET /backend-api/conversations`
+candidate with the existing closed query grammar. It projects only own-data
+`init.headers` records or dense tuple arrays through the unchanged ADR-096
+contract, calls the captured original Fetch implementation once and returns its
+identical promise or synchronous exception. The response join reads no body or
+clone and retains only the existing exact-URL, no-redirect, status-200 and
+boolean JSON gates. Page and worker deadlines share the action-start clock at
+20 and 25 seconds and cannot be reset by readiness, activation, candidate,
+digest or response.
+
+Every active session lease contains ownership/lifecycle facts only. The digest
+stays in worker memory until the exact owned tab is absent and the current
+generation is revalidated; a restart can reconcile cleanup but cannot recover
+success. The private final receipt keeps the digest with all owner claims
+unresolved. A separate strict public view exposes neither digest, nonce,
+carrier, route nor private record fields. Existing passive/interactive grammar,
+current/legacy header-name and request-scope leases mutually block one another
+without mutating foreign records.
+
+Senior review found one cleanup ordering gap: a same-URL replacement could
+arrive between the first document proof and a later URL-only sample. The final
+navigation sample now precedes a second exact birth-nonce/pinned-document proof,
+with removal dispatched immediately afterward. Two regressions failed before
+that repair and now keep the replacement open, the lease blocked and every
+final/digest write absent. Chrome still removes by tab ID rather than
+conditionally by document ID, so the final proof-to-remove interval remains an
+explicit non-atomic residual limit.
+
+The connected implementation matrix passes 1,243 tests across 38 files. After
+the cleanup repair, 350 tests across 7 suites pass and 212 focused coverage
+tests report 96.17% statements, 93.81% branches, 99.27% functions and 98.55%
+lines. A broader 4,064-test matrix, TypeScript, production build, 20-file worker
+runtime closure, formatting and diff checks pass; lint has zero errors and the
+existing 55 warnings. Independent Sol and senior Astra review both report no
+remaining P0-P2 finding after the repair. No extension install, provider action
+or live receipt has occurred.
+
+The first all-files coverage attempt passed 13,954 tests but exposed one real
+test-harness source pin drift plus resource-contended five-second lifecycle and
+30-second autoscroll timeouts. Only the LF-normalized `messaging.ts` denial pin
+was updated. The affected isolated harnesses then passed 18/18 and 65/65, and
+the exact Claude case passed 1/1. A final serial all-files run on the completed
+diff passed 435 test files with 1 skipped and 13,982 tests with 3 skipped in
+1,945.70 seconds. Exact-head CI coverage remains the repository gate.
+
 ## Claude/DeepSeek aggregate provider budget — merged
 
 PR 107 merged reviewed head `dbab233` as `acccd3b` and addresses the current-main
