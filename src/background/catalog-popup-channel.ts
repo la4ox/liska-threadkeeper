@@ -1,5 +1,3 @@
-import { isAuthorizedClaudeListProbeSender } from './claude-list-probe';
-
 export type Send = (value: unknown) => void;
 export function exactPopup(sender: chrome.runtime.MessageSender): boolean {
   return (
@@ -7,11 +5,9 @@ export function exactPopup(sender: chrome.runtime.MessageSender): boolean {
     (sender.origin === undefined || sender.origin === 'chrome-extension://' + chrome.runtime.id) &&
     (sender.frameId === undefined || sender.frameId === 0) &&
     (sender.documentLifecycle === undefined || sender.documentLifecycle === 'active') &&
-    isAuthorizedClaudeListProbeSender(
-      sender,
-      chrome.runtime.id,
-      chrome.runtime.getURL('src/popup/index.html')
-    )
+    sender.tab === undefined &&
+    sender.id === chrome.runtime.id &&
+    sender.url === chrome.runtime.getURL('src/popup/index.html')
   );
 }
 type Failure = 'invalid-sender' | 'invalid-message' | 'result-invalid';

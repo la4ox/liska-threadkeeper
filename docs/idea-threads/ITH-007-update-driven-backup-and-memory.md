@@ -2944,6 +2944,45 @@ Trigger: one reviewed next slice either proves ChatGPT owner-bound discovery or
 defines one durable non-dispatching Claude candidate decision; neither follows
 automatically from E102.
 
+### E103 — One non-dispatching Claude candidate domain is implemented locally
+
+ADR-101 adds a fresh append-only sibling database without changing the paused
+slot owner or provider owner. The unchanged update check may issue one opaque
+ephemeral offer only when exactly one fresh changed, new or comparison-
+incomparable target exists. Historical seed `unresolved` is not a reason;
+same/not-observed remains no-op. A separate trusted click revalidates the full
+source and may append or reconcile one deterministic target-only decision with
+execution authority false and no operations.
+
+Final focused checks pass 202/202 plus 72/72 architecture tests. Targeted
+coverage is 97.94% statements / 91.42% branches / 100% functions / 99.55%
+lines. Stable full coverage passes 422/423 files and 13,694/13,697 tests with
+the expected skips and 95.07% statements. Build/runtime, emitted-page privacy,
+format, lint and independent review are clean. Positive persistence remains
+synthetic-only.
+
+### D60 — Keep candidate evidence separate from execution ownership
+
+Candidate storage is immutable historical evidence under its own physical key.
+It does not mark the paused owner consumed, create an operation, reserve a
+capture ID, call the provider or schedule anything. A later operation owner
+must revalidate the decision and source inside its own transaction before any
+dispatch; cross-database consume-then-create is rejected.
+
+Evidence: E102, E103
+
+### T53 — Accept the real all-same no-op before any operation bridge
+
+After exact-head repository gates, install the reviewed build and repeat one
+current-personal **Check updates** action. Require baseline/observed/same 12,
+exact two-page transport, no opaque offer, disabled **Record candidate only**,
+no candidate database creation and zero downstream effects. Do not fabricate a
+changed target for a positive live write.
+
+Trigger: one installed no-op receipt proves candidate storage remains absent;
+only then may a separate synthetic/native storage harness or future genuine
+changed target accept positive persistence.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3168,6 +3207,9 @@ automatically from E102.
 - [evidence] E102: one installed owner-bound Claude check returned 12/12 same markers, exact 2/2 transport and zero detail/export/download effects #live
 - [decision] D59: accept the all-same Claude receipt as a no-op and create no capture work
 - [tail] T52: establish ChatGPT owner-bound discovery or one separate durable Claude candidate decision before any scheduler
+- [evidence] E103: one sibling decision domain persists only an explicitly offered fresh candidate and passes focused, architecture, full-coverage and review gates #code
+- [decision] D60: keep immutable candidate evidence separate from operation ownership and execution authority
+- [tail] T53: accept the real installed 12/12 same no-op with no offer or candidate database creation
 
 ## Relations
 
@@ -3306,3 +3348,5 @@ automatically from E102.
 - S125 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-IMPLEMENTATION-20261202`; visibility: local-only; 395/395 final targeted tests, stable 70-file build inventory, 13,623-test committed-head coverage pass and zero browser/provider/export authority only
 - S126 — [PR #176](https://github.com/la4ox/liska-threadkeeper/pull/176), exact reviewed head `377f5e9`, merged main `1a762be`; CI/Code/Security Review clean, zero review threads and reviewed-head ancestry verified
 - S127 — local receipt `LISKA-CLAUDE-MANUAL-UPDATE-CHECK-INSTALLED-20261203`; visibility: local-only; 12 baseline / 12 observed / 12 same, exact 2/2 list transport and zero detail/export/download effects
+- S128 — [ADR-101: Record one Claude update candidate, without dispatch](../adr/101-claude-candidate-decision.md), base main `88e8e7971fb9e0e1be627f7355efcedee807d70a`
+- S129 — local receipt `LISKA-CLAUDE-CANDIDATE-DECISION-IMPLEMENTATION-20261203`; visibility: local-only; 202/202 focused, 72/72 architecture, 13,694-test stable coverage pass and zero provider/export/operation authority only

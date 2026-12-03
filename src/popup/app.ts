@@ -89,6 +89,7 @@ function queryAccountCatalogElements() {
   return {
     collect: getElement<HTMLButtonElement>('collectClaudeAccountCatalogBtn'),
     check: getElement<HTMLButtonElement>('checkClaudeUpdatesBtn'),
+    record: getElement<HTMLButtonElement>('recordClaudeCandidateBtn'),
     copy: getElement<HTMLButtonElement>('adoptLegacyClaudeCatalogBtn'),
     slot: getElement<HTMLSelectElement>('claudeCatalogSlot'),
     newSlot: getElement<HTMLElement>('claudeCatalogNewSlot'),
@@ -401,6 +402,9 @@ export function handleCollectorClick(event: Event): Promise<void> {
 }
 export function handleUpdateClick(event: Event): Promise<void> {
   return accountCatalog.handleUpdateClick(event);
+}
+export function handleCandidateClick(event: Event): Promise<void> {
+  return accountCatalog.handleCandidateClick(event);
 }
 
 export function handleAdoptionClick(event: Event): Promise<void> {

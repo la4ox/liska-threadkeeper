@@ -77,12 +77,16 @@ describe('pure Claude terminal list observation boundary', () => {
       visit(tree);
     }
   });
-  it('admits one consumer for a manual comparison only', () => {
+  it('pins qualified observation, private witness type and explicit decision re-comparison only', () => {
     const consumers: string[] = [];
+    const allowed = [
+      'src/background/claude-update-check.ts',
+      'src/background/claude-candidate-witness.ts',
+      'src/claude-candidate-decision/codec.ts',
+    ];
     for (const file of files('src').filter(file => !file.startsWith(modulePath + '/'))) {
       const source = readFileSync(path.join(root, file), 'utf8');
-      if (file !== 'src/background/claude-update-check.ts')
-        expect(source).not.toContain('update-discovery/claude');
+      if (!allowed.includes(file)) expect(source).not.toContain('update-discovery/claude');
       const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
       for (const reference of references(tree)) {
         if (!reference.startsWith('.')) continue;
@@ -90,7 +94,12 @@ describe('pure Claude terminal list observation boundary', () => {
         if (target === modulePath || target.startsWith(modulePath + '/')) consumers.push(file);
       }
     }
-    expect(consumers).toEqual(['src/background/claude-update-check.ts']);
+    expect([...new Set(consumers)].sort()).toEqual(allowed.sort());
+    expect(
+      readFileSync(path.join(root, allowed.find(f => f.includes('witness'))!), 'utf8')
+    ).toContain(
+      "import type { ClaudeListObservedRecord } from '../update-discovery/claude/contracts'"
+    );
     for (const file of ['vite.config.ts', 'src/manifest.json', 'src/background/service-worker.ts'])
       expect(readFileSync(path.join(root, file), 'utf8')).not.toContain('update-discovery');
   });

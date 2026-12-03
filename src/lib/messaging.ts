@@ -47,7 +47,10 @@ interface MessageResponseMap {
   listAccountCatalogSlots: import('./account-slot-contract').SlotInventory;
   adoptLegacyClaudeCatalog: import('./account-slot-contract').AdoptionReceipt;
   collectClaudeAccountCatalog: import('./claude-account-collector-contract').CollectorSummary;
-  checkClaudeUpdates: import('./claude-update-check-contract').UpdateReceipt;
+  checkClaudeUpdates: import('./claude-candidate-contract').UpdateReply;
+  recordClaudeCandidateOnly: ReturnType<
+    typeof import('./claude-candidate-contract').candidateReceipt
+  >;
   saveToOutputs: MultiOutputResponse;
   persistArchiveCompanion: MultiOutputResponse;
   persistDerivedHtmlPresentation: MultiOutputResponse;

@@ -1,4 +1,22 @@
 {
+  "settings_recordCandidate": { "message": "Record candidate only" },
+  "settings_recordCandidateHelp": {
+    "message": "One fresh candidate can be recorded locally. This saves a decision, not the conversation. Closing after dispatch may lose the receipt even if saved. No retry or export."
+  },
+  "status_candidateUnknown": {
+    "message": "No confirmed result. The decision may already be saved. Nothing will retry automatically."
+  },
+  "status_candidateSaved": {
+    "message": "Local decision confirmed ($CODE$). No conversation was fetched or exported.",
+    "placeholders": { "code": { "content": "$1" } }
+  },
+  "status_candidateSavedContextChanged": {
+    "message": "Local decision confirmed ($CODE$); the current context could not be verified. No conversation was fetched or exported.",
+    "placeholders": { "code": { "content": "$1" } }
+  },
+  "status_candidateStopped": {
+    "message": "No decision recorded. Check updates again in the intended slot and tab."
+  },
   "catalog_baselineHelp": {
     "message": "Save keeps this paused baseline in the extension on this device. It does not change archive files or start a backup."
   },

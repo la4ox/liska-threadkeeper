@@ -219,6 +219,7 @@ export const VALID_MESSAGE_ACTIONS = [
   'probeClaudeLists',
   'collectClaudeAccountCatalog',
   'checkClaudeUpdates',
+  'recordClaudeCandidateOnly',
   'listAccountCatalogSlots',
   'adoptLegacyClaudeCatalog',
   'saveToOutputs',

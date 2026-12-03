@@ -30,9 +30,11 @@ import { sendMessage } from '../../src/lib/messaging';
 import { snapshotClaudeListProbeResult } from '../../src/lib/claude-list-probe-contract';
 import { collectorSummary } from '../../src/lib/claude-account-collector-contract';
 import { updateReceipt } from '../../src/lib/claude-update-check-contract';
+import { candidateReceipt } from '../../src/lib/claude-candidate-contract';
 import { adoptionReceipt, slotInventory } from '../../src/lib/account-slot-contract';
 import {
   handleAdoptionClick,
+  handleCandidateClick,
   handleUpdateClick,
   handleCollectorClick,
   handleTrustedClaudeListProbeClick,
@@ -198,6 +200,8 @@ function buildPopupDom(): void {
     <button id="probeClaudeListsBtn"></button>
     <button id="collectClaudeAccountCatalogBtn"></button>
     <button id="checkClaudeUpdatesBtn"></button>
+    <button id="recordClaudeCandidateBtn"></button>
+    <button id="exportTab"></button>
     <button id="adoptLegacyClaudeCatalogBtn"></button>
     <select id="claudeCatalogSlot"><option value="" disabled selected></option></select>
     <div id="claudeCatalogNewSlot" hidden><input id="claudeCatalogLabel" /></div>
@@ -720,6 +724,169 @@ describe('popup/app', () => {
       await pending;
       expect(sendMessage).toHaveBeenCalledTimes(1);
       expect(statusEl().textContent).toBe(status);
+    });
+    it.each([
+      'save',
+      'slot',
+      'focus',
+      'recheck',
+      'pagehide',
+      'surface',
+      'late-save',
+      'lost-receipt',
+      'source-mismatch',
+      'tab-updated',
+      'tab-activated',
+      'invalid-save',
+      'stopped-save',
+      'watch-unavailable',
+      'early-loss',
+      'failed-recheck',
+    ] as const)('one-off private candidate click: %s', async mode => {
+      vi.mocked(sendMessage).mockResolvedValueOnce(
+        slotInventory('listed', [{ provider: 'claude', slotId: SLOT_A, label: 'Local' }])
+      );
+      await initWithDefaults();
+      installCollectorTab();
+      const slot = el<HTMLSelectElement>('claudeCatalogSlot'),
+        button = el<HTMLButtonElement>('recordClaudeCandidateBtn');
+      slot.value = SLOT_A;
+      slot.dispatchEvent(new Event('change'));
+      expect(button.disabled).toBe(true);
+      const channel = () => {
+        const listeners = new Set<(...args: never[]) => void>();
+        return {
+          addListener: (f: (...args: never[]) => void) => listeners.add(f),
+          removeListener: (f: (...args: never[]) => void) => listeners.delete(f),
+          emit: (...args: never[]) => {
+            for (const f of listeners) f(...args);
+          },
+        };
+      };
+      const focus = channel(),
+        updated = channel(),
+        activated = channel();
+      Object.assign(chrome.tabs, { onUpdated: updated, onActivated: activated });
+      Object.assign(chrome, { windows: { onFocusChanged: focus } });
+      const handle = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        receipt = updateReceipt(
+          'compared',
+          { dispatch: 2, page: 2 },
+          {
+            baseline: 1,
+            observed: 1,
+            same: 0,
+            changed: 1,
+            new: 0,
+            incomparable: 0,
+            notObserved: 0,
+          }
+        );
+      vi.mocked(sendMessage).mockResolvedValueOnce({ receipt, available: true, handle } as never);
+      await handleUpdateClick({ isTrusted: true } as Event);
+      expect(button.disabled).toBe(false);
+      expect(sendMessage).toHaveBeenCalledTimes(1);
+      expect(document.body.innerHTML).not.toContain(handle);
+      button.click();
+      expect(sendMessage).toHaveBeenCalledTimes(1);
+      if (mode === 'focus') focus.emit(99 as never);
+      if (mode === 'tab-updated' || mode === 'tab-activated') {
+        updated.emit(99 as never, { status: 'loading' } as never);
+        updated.emit(17 as never, { title: 'ignored' } as never);
+        activated.emit({ windowId: 88, tabId: 42 } as never);
+        activated.emit({ windowId: 3, tabId: 17 } as never);
+        focus.emit(3 as never);
+        expect(button.disabled).toBe(false);
+        if (mode === 'tab-updated')
+          updated.emit(17 as never, { url: collectorClickSource.url } as never);
+        else activated.emit({ windowId: 3, tabId: 19 } as never);
+      }
+      if (mode === 'early-loss') {
+        let answer!: (tabs: unknown[]) => void;
+        chrome.tabs.query = vi.fn(
+          () =>
+            new Promise(resolve => {
+              answer = resolve;
+            })
+        ) as never;
+        const pending = handleCandidateClick({ isTrusted: true } as Event);
+        window.dispatchEvent(new Event('pagehide'));
+        answer([]);
+        await pending;
+        expect(sendMessage).toHaveBeenCalledTimes(1);
+      }
+      if (mode === 'source-mismatch' || mode === 'watch-unavailable') {
+        if (mode === 'source-mismatch') chrome.tabs.query = vi.fn(async () => []) as never;
+        else
+          vi.spyOn(focus, 'addListener').mockImplementationOnce(() => {
+            throw Error('private');
+          });
+        await handleCandidateClick({ isTrusted: true } as Event);
+        expect(sendMessage).toHaveBeenCalledTimes(1);
+        expect(statusEl().textContent).toBe(
+          mode === 'source-mismatch' ? 'status_candidateStopped' : 'status_catalogBeforeDispatch'
+        );
+      }
+      if (mode === 'stopped-save' || mode === 'invalid-save') {
+        vi.mocked(sendMessage).mockResolvedValueOnce(
+          mode === 'stopped-save' ? candidateReceipt('capacity') : ({ private: 'raw' } as never)
+        );
+        await handleCandidateClick({ isTrusted: true } as Event);
+        expect(statusEl().textContent).toBe(
+          mode === 'stopped-save' ? 'status_candidateStopped' : 'status_candidateUnknown'
+        );
+      }
+      if (mode === 'failed-recheck') {
+        vi.mocked(sendMessage).mockRejectedValueOnce(Error('private'));
+        await handleUpdateClick({ isTrusted: true } as Event);
+        expect(statusEl().textContent).toBe('status_updateCheckUnavailable');
+      }
+      if (mode === 'slot') {
+        selectNewSlot('Other');
+        slot.value = SLOT_A;
+        slot.dispatchEvent(new Event('change'));
+      }
+      if (mode === 'pagehide') window.dispatchEvent(new Event('pagehide'));
+      if (mode === 'surface') el<HTMLButtonElement>('exportTab').click();
+      if (mode === 'late-save') {
+        let reply!: (v: unknown) => void;
+        vi.mocked(sendMessage).mockReturnValueOnce(
+          new Promise(resolve => {
+            reply = resolve;
+          }) as never
+        );
+        const pending = handleCandidateClick({ isTrusted: true } as Event);
+        await vi.waitFor(() => expect(sendMessage).toHaveBeenCalledTimes(2));
+        const before = statusEl().textContent;
+        window.dispatchEvent(new Event('pagehide'));
+        reply(candidateReceipt('recorded', true));
+        await pending;
+        expect(statusEl().textContent).toBe(before);
+      }
+      if (mode === 'recheck') {
+        vi.mocked(sendMessage).mockResolvedValueOnce(updateReceipt('baseline-unavailable'));
+        await handleUpdateClick({ isTrusted: true } as Event);
+      }
+      if (mode === 'save' || mode === 'lost-receipt') {
+        if (mode === 'save')
+          vi.mocked(sendMessage).mockResolvedValueOnce(candidateReceipt('recorded', false));
+        else vi.mocked(sendMessage).mockRejectedValueOnce(Error('private'));
+        await handleCandidateClick({ isTrusted: true } as Event);
+        expect(sendMessage).toHaveBeenLastCalledWith({
+          action: 'recordClaudeCandidateOnly',
+          source: collectorClickSource,
+          slotId: SLOT_A,
+          handle,
+        });
+        expect(statusEl().textContent).toBe(
+          mode === 'save' ? 'status_candidateSavedContextChanged' : 'status_candidateUnknown'
+        );
+      }
+      const n = vi.mocked(sendMessage).mock.calls.length;
+      expect(button.disabled).toBe(true);
+      await handleCandidateClick({ isTrusted: true } as Event);
+      expect(sendMessage).toHaveBeenCalledTimes(n);
+      expect(document.body.innerHTML).not.toContain(handle);
     });
     it('shows only validated counts; no refresh, retry or stale tab handoff', async () => {
       vi.mocked(sendMessage).mockResolvedValueOnce(

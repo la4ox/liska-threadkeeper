@@ -1,3 +1,6 @@
+import { selected, bound } from './claude-selected-baseline';
+import type { CandidateWitness } from './claude-candidate-witness';
+import type { ClaudeListObservedRecord } from '../update-discovery/claude/contracts';
 import { openSelectedSlotReader } from '../account-catalog-owner/selected-reader';
 import { openPausedReader } from '../slot-execution-owner/reader';
 import { admitClaudeAccountCatalog } from '../claude-baseline/account-admission';
@@ -32,6 +35,7 @@ interface Dependencies extends Omit<UpdateCheckRequest, 'action'> {
   openCatalog?: typeof openSelectedSlotReader;
   openPaused?: typeof openPausedReader;
   sha256?: ClaudeAccountScopeSha256;
+  stageCandidate?: (witness: CandidateWitness) => void;
 }
 type Catalog = Awaited<ReturnType<typeof openSelectedSlotReader>>;
 type Paused = Awaited<ReturnType<typeof openPausedReader>>;
@@ -45,37 +49,6 @@ class CheckStop extends Error {
 const hashScope: ClaudeAccountScopeSha256 = async text =>
   new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 
-async function selected(reader: Catalog, slotId: string) {
-  const data = await reader.read(slotId);
-  if (
-    !data ||
-    data.slot.provider !== 'claude' ||
-    data.slot.slotId !== slotId ||
-    data.owners.length !== 1
-  )
-    return;
-  const owner = data.owners[0];
-  if (
-    owner.provider !== 'claude' ||
-    owner.slotId !== slotId ||
-    owner.revision !== 0 ||
-    owner.phase !== 'paused'
-  )
-    return;
-  const { provider, scopeKey, collectionId } = owner;
-  return { owner, ref: { provider, slotId, scopeKey, collectionId }, bytes: JSON.stringify(data) };
-}
-function bound(record: Record | null, row: NonNullable<Awaited<ReturnType<typeof selected>>>) {
-  // Both readers return detached, canonical native rows. Compare complete canonical
-  // serializations (the UTF-8 byte encoder used by both codecs is deterministic).
-  return (
-    record !== null &&
-    record.phase === 'paused' &&
-    record.revision === 0 &&
-    JSON.stringify(record.sourceOwner) === JSON.stringify(row.owner) &&
-    JSON.stringify(record.seed.owner) === JSON.stringify(row.ref)
-  );
-}
 function comparison(scopeKey: string, projection: Projection, record: Record) {
   const page = observeClaudeTerminalListPage({
     request: {
@@ -97,10 +70,12 @@ function comparison(scopeKey: string, projection: Projection, record: Record) {
     new: 0,
     notObserved: targets.size,
   };
+  let candidate: ClaudeListObservedRecord | undefined;
   for (const current of page.records) {
     const prior = targets.get(current.conversationId);
     if (!prior) {
       counts.new++;
+      candidate = current;
       continue;
     }
     counts.notObserved--;
@@ -113,10 +88,16 @@ function comparison(scopeKey: string, projection: Projection, record: Record) {
       { scopeKey: page.scopeKey, ...current }
     );
     if (result.kind === 'same_token') counts.same++;
-    else if (result.kind === 'different_token') counts.changed++;
-    else counts.incomparable++;
+    else {
+      candidate = current;
+      if (result.kind === 'different_token') counts.changed++;
+      else counts.incomparable++;
+    }
   }
-  return counts;
+  return {
+    counts,
+    candidate: counts.changed + counts.new + counts.incomparable === 1 ? candidate : undefined,
+  };
 }
 function stopCode(error: unknown, fallback: UpdateCode): UpdateCode {
   return (error instanceof CollectorStop || error instanceof CheckStop) && isUpdateCode(error.code)
@@ -201,7 +182,7 @@ export async function checkClaudeUpdates(deps: Dependencies) {
     const scope = admitted.catalog.scopeKey;
     if (scope !== before.owner.scopeKey || scope !== record.seed.owner.scopeKey)
       throw new CheckStop('scope-mismatch');
-    const counts = comparison(scope, projection, record);
+    const { counts, candidate } = comparison(scope, projection, record);
     fallback = 'baseline-changed';
     const after = await session.wait(() => selected(catalog!, request.slotId));
     if (!after || after.bytes !== before.bytes) throw new CheckStop(fallback);
@@ -209,6 +190,13 @@ export async function checkClaudeUpdates(deps: Dependencies) {
     if (!bound(final, after) || JSON.stringify(final) !== initial) throw new CheckStop(fallback);
     await session.wait(closeStores);
     await session.verify();
+    if (candidate && session.documentId)
+      deps.stageCandidate?.({
+        selectedBytes: before.bytes,
+        pausedBytes: initial,
+        observed: candidate,
+        documentId: session.documentId,
+      });
     result = updateReceipt('compared', progress, counts);
   } catch (error) {
     result = updateReceipt(stopCode(error, fallback), progress);

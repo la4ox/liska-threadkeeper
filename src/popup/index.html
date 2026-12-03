@@ -226,6 +226,16 @@
                 Check updates
               </button>
               <button
+                id="recordClaudeCandidateBtn"
+                class="btn secondary"
+                type="button"
+                disabled
+                aria-describedby="claudeCandidateHelp"
+                data-i18n="settings_recordCandidate"
+              >
+                Record candidate only
+              </button>
+              <button
                 id="adoptLegacyClaudeCatalogBtn"
                 class="btn secondary"
                 type="button"
@@ -245,6 +255,11 @@
               Check updates confirms this is your personal Claude context. It compares the saved
               paused baseline with the current lists once. Nothing is saved or exported. A different
               marker does not mean newer; not observed does not mean deleted.
+            </p>
+            <p class="help" id="claudeCandidateHelp" data-i18n="settings_recordCandidateHelp">
+              Only one fresh candidate can be recorded. This saves a local decision, not a
+              conversation. Closing after dispatch may lose the receipt even if saved. No retry or
+              export.
             </p>
           </div>
           <button id="probeClaudeListsBtn" class="tool-action" type="button">
