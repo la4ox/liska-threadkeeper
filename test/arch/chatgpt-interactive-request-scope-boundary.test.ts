@@ -68,13 +68,16 @@ describe('request-scope live-evidence authority boundary', () => {
     );
   });
 
-  it('documents the same finite allowlist, common deadline and still-pending installed evidence', () => {
+  it('documents the same finite allowlist, common deadline and accepted installed evidence', () => {
     const adr = read('../docs/adr/097-chatgpt-request-scope-live-evidence.md');
     const table = adr.slice(adr.indexOf('| Boundary'), adr.indexOf('### Action identities'));
     expect([...table.matchAll(/`([^\x60]+)`/g)].map(match => match[1]).sort()).toEqual(
       [...REQUEST_SCOPE_STOPS].sort()
     );
-    expect(adr).toContain('Accepted for implementation; installed/live evidence pending');
+    expect(adr).toContain(
+      'Status: Accepted; one installed evidence-only observation accepted 2026-12-04'
+    );
+    expect(adr).toContain('Request scope observed; pseudonym hidden; response owner unresolved.');
   });
 
   it('retains exclusive top-frame document-start manifest scope and no public birth resource', () => {

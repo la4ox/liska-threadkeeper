@@ -1,9 +1,9 @@
 # ADR-097: ChatGPT request-scope live evidence action
 
-- Status: Accepted for implementation; installed/live evidence pending
-- Date: 2026-12-02; implementation accepted 2026-12-03
+- Status: Accepted; one installed evidence-only observation accepted 2026-12-04
+- Date: 2026-12-02; implementation accepted 2026-12-03; installed observation accepted 2026-12-04
 - Base main for implementation: `9eb97f9499362881e7819f657f0824dc840492a1`
-- Scope: a separately versioned interactive request-scope evidence action after [ADR-096](096-chatgpt-request-scope-pseudonym-contract.md); no installed/provider run, catalog, baseline, update-discovery or scheduler authority
+- Scope: a separately versioned interactive request-scope evidence action after [ADR-096](096-chatgpt-request-scope-pseudonym-contract.md); one installed evidence run is accepted, with no catalog, baseline, update-discovery or scheduler authority
 
 ## Context
 
@@ -24,8 +24,10 @@ would remain weaker than native-wire evidence or provider-certified identity.
 
 The user accepted the weaker ordinary-data/trusted-at-birth guarantee and the
 Proxy, hostile-MAIN, downstream Fetch/WebIDL and same-original-promise limits
-below for implementation. This is not installed evidence or authorization
-to run the action. The page MAIN world is not confidential or tamper-proof.
+below for implementation. That decision was not itself installed evidence or
+authorization to run the action; a separate user authorization later admitted
+the one accepted run below. The page MAIN world is not confidential or
+tamper-proof.
 
 ## Decision
 
@@ -314,4 +316,18 @@ physical erasure or protect against a compromised extension context.
 
 This slice implements the action-specific protocol, observer, worker lease and
 popup view. Its synthetic tests exercise those surfaces without a provider.
-No installed evidence receipt exists; the installed/live gate remains pending.
+The reviewed implementation merged through PR #184. The exact current-main
+build and recoverable installation receipt are recorded in
+[STATUS.md](../../STATUS.md).
+
+On 2026-12-04, after reloading only Liska and refreshing the selected ChatGPT
+tab, the separately authorized action was clicked exactly once. One temporary
+tab was created and later absent from the complete tab list; no Show-more
+action or retry occurred. The exact digest-free public terminal receipt was:
+
+> Request scope observed; pseudonym hidden; response owner unresolved.
+
+No digest was read or exposed. This accepts only the installed action lifecycle
+and its bounded client-side request/response consistency evidence. Every
+identity, native-wire, response-owner, list-completeness, catalog, baseline,
+update-discovery and scheduler nonclaim above remains unchanged.
