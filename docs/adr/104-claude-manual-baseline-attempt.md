@@ -1,6 +1,6 @@
 # ADR-104: One manually admitted Claude snapshot with paused recovery
 
-Status: implemented locally. Synthetic positive acceptance is not an installed or live-provider result.
+Status: implemented; installed all-held Inspect no-op accepted 2026-12-04. Synthetic positive acceptance is not an installed or live-provider result.
 
 ## Decision and authority
 
@@ -55,4 +55,19 @@ The popup exposes only fixed states, confirmed charge/artifact counts and false 
 
 ## Acceptance
 
-Exercise [the local operation suite](../../test/claude-manual-attempt/operation.test.ts), [crash cuts](../../test/claude-manual-attempt/storage.test.ts), [real transaction receipt loss](../../test/claude-manual-attempt/faults.test.ts), [the connected producer/writer and reserved restart](../../test/claude-manual-attempt/connected.test.ts), the [registered staging route](../../test/claude-manual-attempt/transport.test.ts), and source/popup boundaries. The isolated native Chromium harness runs at a **file origin**, under a disposable profile: it proves physical IndexedDB lifecycle/CAS only, not an extension origin, installed sender metadata, live headers, vault or positive provider flow. Synthetic Chrome/HTTP and OPFS tests do not change those limits. Installed acceptance must keep the real all-held state a no-op. A live positive requires a genuinely eligible target, the user's separate explicit click and the configured destination; never perturb real data or lift a hold to obtain it.
+Exercise [the local operation suite](../../test/claude-manual-attempt/operation.test.ts), [crash cuts](../../test/claude-manual-attempt/storage.test.ts), [real transaction receipt loss](../../test/claude-manual-attempt/faults.test.ts), [the connected producer/writer and reserved restart](../../test/claude-manual-attempt/connected.test.ts), the [registered staging route](../../test/claude-manual-attempt/transport.test.ts), and source/popup boundaries. The isolated native Chromium harness runs at a **file origin**, under a disposable profile: it proves physical IndexedDB lifecycle/CAS only, not an extension origin, installed sender metadata, live headers, vault or positive provider flow. Synthetic Chrome/HTTP and OPFS tests do not change those limits.
+
+The exact reviewed current-main build and recoverable installation receipt are
+recorded in [STATUS.md](../../STATUS.md). On 2026-12-04, the existing primary
+Claude slot and visible personal chat were selected and **Inspect only** was
+clicked. The fixed receipt reported zero eligible targets, no work started,
+paused state, unknown account completeness, `0 of 1` request budget charged and
+zero verified artifacts. Start remained disabled and was not clicked. This
+accepts the installed popup/worker/local-source all-held no-op only. It is not
+an independent enumeration proving operation-database absence, and because the
+no-op does not Arm content it does not prove installed sender/content parity,
+provider response scope or real-vault producer/sink behavior.
+
+A live positive still requires a genuinely eligible target, the user's separate
+explicit click and the configured destination; never perturb real data or lift
+a hold to obtain it.

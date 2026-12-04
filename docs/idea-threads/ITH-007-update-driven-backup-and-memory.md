@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-03
+last_turn: 2026-12-04
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -3213,7 +3213,7 @@ baseline, candidate, capture, update-discovery or scheduler authority.
 
 Evidence: E91, E92, E93, E111
 
-### T58 — Accept one installed request-scope receipt without retry
+### T58 — One installed request-scope receipt accepted without retry
 
 After the implementation passes the exact-head full suite, CI, Code Review and
 Security Review and merges, install the exact hash-matched build with rollback.
@@ -3225,6 +3225,12 @@ negative outcome and do not bind the result to a slot or catalog in this tail.
 Trigger: the reviewed implementation head is merged and the separately bounded
 installed action is still authorized; implementation success alone is not a
 live receipt.
+
+Fulfilled 2026-12-04. The exact current-main build was installed with rollback,
+the action was clicked once, its temporary tab was later absent, and no retry
+occurred. The exact public receipt was `Request scope observed; pseudonym
+hidden; response owner unresolved.` It remains unbound to every local slot and
+catalog.
 
 ### E112 — One manual Claude attempt now crosses owner, producer and sink
 
@@ -3264,7 +3270,7 @@ next target automatically.
 
 Evidence: E68, E97, E100, E102, E105, E112
 
-### T59 — Accept the installed all-held no-op before any positive attempt
+### T59 — Installed all-held no-op accepted; positive attempt remains open
 
 After exact-head repository gates and merge, install the hash-matched build with
 rollback. On the real existing slot and current Claude context, Inspect must
@@ -3286,6 +3292,31 @@ provider/sink effects.
 Trigger: the reviewed implementation head is merged and the installed no-work
 action is explicitly authorized. Repository success alone does not authorize a
 provider request.
+
+The no-op portion was accepted on 2026-12-04. Inspect on the existing primary
+slot reported zero eligible work, no work started, paused state, unknown account
+completeness, charge `0 of 1` and zero verified artifacts. Start remained
+disabled and was not clicked. The naturally eligible positive and its first
+installed pre-charge sender/content compatibility gate remain open.
+
+### E113 — One installed ChatGPT request-scope observation reached a bounded success
+
+The exact reviewed current-main build was installed with source/target parity
+and rollback. One authorized request-scope action created a temporary tab, later
+cleaned it, and returned the digest-free public receipt `Request scope observed;
+pseudonym hidden; response owner unresolved.` No Show-more action or retry
+occurred. This is evidence for one accepted client-side request/response
+observation only, not account identity, response ownership, list completeness or
+slot/catalog binding.
+
+### E114 — The real Claude all-held state is an installed Inspect no-op
+
+On the same installed build, Inspect on the existing primary slot reported zero
+eligible targets, no work, paused state, unknown account completeness, charge
+`0 of 1` and zero verified artifacts. Start remained disabled. The path does not
+Arm content, so this proves installed popup/worker/local-source no-op behavior,
+not operation-database absence by independent enumeration, sender/content
+parity, provider detail scope or Obsidian readback.
 
 ## Observations
 
@@ -3533,10 +3564,12 @@ provider request.
 - [decision] D65: accept only the exact installed fresh ordinary current-branch boundary and preserve every ADR-103 nonclaim
 - [evidence] E111: the accepted request-scope action keeps digest and success out of active leases, exposes a digest-free public view and retains owner identity as unresolved #code
 - [decision] D66: treat request-scope pseudonym equality only as client-side consistency evidence, never account or response-owner identity
-- [tail] T58: after exact-head gates and merge, accept at most one installed request-scope receipt without retry or slot/catalog binding
+- [tail] T58: fulfilled by one installed request-scope receipt with cleanup, no retry and no slot/catalog binding
 - [evidence] E112: one explicit Claude target now crosses a separate durable attempt, exact structured producer and Obsidian readback path without widening old owners #code
 - [decision] D67: keep manual execution account-bound, batch-one, no-retry and distinct from historical holds and ordinary export authority
-- [tail] T59: accept the installed twelve-hold no-op and sender compatibility before any naturally eligible positive provider attempt
+- [tail] T59: installed twelve-hold Inspect no-op accepted; naturally eligible positive sender/content/producer/sink evidence remains open
+- [evidence] E113: one installed ChatGPT request-scope action returned the bounded observed receipt, cleaned its temporary tab and was not retried #live
+- [evidence] E114: installed Claude Inspect reported zero eligible/no work/zero charge/zero artifacts; positive sender/content and sink behavior remain unproved #live
 
 ## Relations
 
@@ -3691,3 +3724,5 @@ provider request.
 - S141 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-V1-IMPLEMENTATION-20261203`; visibility: local-only; accepted weak provenance boundary, action identities, focused/all-files test and coverage aggregates, cleanup-order repair, reviewer verdicts and zero installed/provider/catalog/scheduler authority only
 - S142 — [ADR-104: One manually admitted Claude snapshot with paused recovery](../adr/104-claude-manual-baseline-attempt.md), base main `f4ae79c99fa4e880a6a2a8bd1b4534c855e9afd6`
 - S143 — local receipt `LISKA-CLAUDE-MANUAL-ATTEMPT-V1-IMPLEMENTATION-20261203`; visibility: local-only; batch-one authority, synthetic request/stage/readback aggregates, resume/recovery lower bounds, native file-origin IDB scope, reviewer verdicts and zero installed/live-provider authority only
+- S144 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-INSTALLED-20261204`; visibility: local-only; exact current-main installation, one digest-free public observed receipt, temporary-tab cleanup, no retry and zero slot/catalog/identity authority only
+- S145 — local receipt `LISKA-CLAUDE-MANUAL-NOOP-INSTALLED-20261204`; visibility: local-only; existing-slot Inspect with zero eligible/no work/paused/unknown completeness/charge 0 of 1/zero verified artifacts, while positive sender/content/provider/sink evidence remains open

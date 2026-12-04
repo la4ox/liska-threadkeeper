@@ -106,7 +106,7 @@ preserved. This closes the exact installed current-branch File/Obsidian gate;
 ADR-103's append, markerless, all-branches and canonical-presentation nonclaims
 remain unchanged.
 
-## ChatGPT request-scope evidence action — implementation accepted; live pending
+## ChatGPT request-scope evidence action — installed one-shot accepted
 
 The user explicitly accepted ADR-097's weaker ordinary-data/trusted-at-birth,
 transparent-Proxy, hostile-MAIN, downstream Fetch/WebIDL and same-original-
@@ -148,8 +148,8 @@ tests report 96.17% statements, 93.81% branches, 99.27% functions and 98.55%
 lines. A broader 4,064-test matrix, TypeScript, production build, 20-file worker
 runtime closure, formatting and diff checks pass; lint has zero errors and the
 existing 55 warnings. Independent Sol and senior Astra review both report no
-remaining P0-P2 finding after the repair. No extension install, provider action
-or live receipt has occurred.
+remaining P0-P2 finding after the repair. At review time, no extension install,
+provider action or live receipt had occurred.
 
 The first all-files coverage attempt passed 13,954 tests but exposed one real
 test-harness source pin drift plus resource-contended five-second lifecycle and
@@ -159,7 +159,29 @@ the exact Claude case passed 1/1. A final serial all-files run on the completed
 diff passed 435 test files with 1 skipped and 13,982 tests with 3 skipped in
 1,945.70 seconds. Exact-head CI coverage remains the repository gate.
 
-## One-target resumable Claude baseline — local vertical implementation
+The reviewed implementation head `2640b7767ecff5e1a2d74014e78bd7e6bbf3a83f`
+merged through PR #184 as `f4ae79c99fa4e880a6a2a8bd1b4534c855e9afd6`.
+PR #185 then merged the connected Claude manual-attempt slice and PR #186
+corrected its installed-gate wording. The exact current-main build
+`c41c19c1fc07e2b0ec8f087d29b1cd63bf840bfc` was rebuilt and installed on
+2026-12-04: source and target each contain 72 files / 6,508,342 bytes with
+aggregate SHA-256
+`b33d70fd1e545cf55eced7996d1dfd0a9ace6021a36011446f0249270f13a602`;
+the manifest SHA-256 is
+`a6ca39e7049904ff46f4ef6c0113892d2c0294fe0b41660f5eb97f765173db5b`.
+Rollback `liska-rollback-20261204T014911879Z-44e0c907f3bd4f2aa64492bb86f245d9`
+retains the preceding installed tree.
+
+After reloading only Liska and refreshing the selected ChatGPT tab, the
+authorized request-scope action was clicked exactly once. One temporary tab was
+created and later absent from the complete tab list; no Show-more action or
+retry occurred. The exact public terminal receipt was `Request scope observed;
+pseudonym hidden; response owner unresolved.` No digest was read or exposed.
+This accepts only the bounded evidence action. It still does not identify an
+account or response owner and grants no slot, catalog, baseline,
+update-discovery, capture, export or scheduler authority.
+
+## One-target resumable Claude baseline — installed all-held no-op accepted
 
 [ADR-104](docs/adr/104-claude-manual-baseline-attempt.md) connects the accepted
 slot/catalog/paused-seed/candidate boundaries to one actual manual operation
@@ -220,10 +242,19 @@ page/scenario network API calls and zero residual rows. Its loopback DevTools
 control websocket is declared separately and is not counted as a page-network
 call. The harness used a network-disabled `file://` origin because headless
 Chrome blocked the extension page. It proves browser IndexedDB lifecycle/CAS,
-not MV3 sender parity. No installed extension, live Claude detail or real vault
-write has occurred. Installed acceptance must first prove the real all-held
-no-op; positive provider/readback evidence waits for a naturally eligible
-target and a separate explicit click.
+not MV3 sender parity.
+
+On the same exact installed 72-file build, the existing primary Claude slot and
+visible personal Claude chat were selected, and **Inspect only** was clicked.
+Its exact fixed receipt reported `Eligible targets in this context: 0`, no work
+started, paused between actions, account completeness unknown, request budget
+charged `0 of 1`, and verified artifacts `0`. Start remained disabled and was
+not clicked; no positive detail/readback path was invoked. This accepts the
+installed popup/worker/local-source all-held no-op only. Because that path does
+not Arm content, it does not establish popup/worker/content sender parity,
+provider response scope, operation-database absence by independent enumeration,
+or real-vault producer/sink behavior. Positive evidence still waits for a
+naturally eligible target and a separate explicit click.
 
 ## Claude/DeepSeek aggregate provider budget — merged
 
