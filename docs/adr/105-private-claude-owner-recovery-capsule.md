@@ -1,6 +1,6 @@
 # ADR-105: Export one pristine Claude owner recovery capsule
 
-- Status: Implemented and locally reviewed; installed export pending
+- Status: Accepted; installed export verified
 - Date: 2026-12-11
 - Base main: `8ea2ee16e45e2d65ec9dbd63dc3f64a33d5eddd7`
 - Scope: deterministic private export of one validated, quiescent paused Claude owner; no import, restore, provider, archive, execution or scheduler authority
@@ -109,6 +109,26 @@ browser-complete is not independent disk-byte verification. Listeners precede
 dispatch, Blob URLs are revoked safely and no unknown or failed outcome is
 retried automatically.
 
+## Installed acceptance
+
+PR #188's exact reviewed head passed CI, Code Review and Security Review without
+findings or review threads and merged into `main`. The reviewed 79-file build was
+installed byte-identically with rollback retained, then only Liska was reloaded.
+
+One explicit installed selection and acknowledgement prepared exactly three
+records. A separate Save As retained one 18,618-byte capsule. The chooser lasted
+past the page's 30-second observation window, so the page correctly reported an
+unknown outcome; the browser later reported completion and independent disk
+inspection verified the fixed schema/purpose/role order, envelope hash and all
+three record lengths and hashes.
+
+A second installed preparation after that save produced an 18,618-byte
+verification file that was byte-identical to the retained capsule. This proves
+the three canonical source records remained unchanged across export and the
+installed encoder was deterministic for that state. The temporary duplicate was
+removed after comparison. No provider request, archive write, import, restore or
+execution occurred.
+
 ## Nonclaims and rollback
 
 The capsule does not contain chat/archive bytes, credentials, destination
@@ -141,6 +161,7 @@ downloaded file.
   timeout and page closure retain honest download state without retry.
 - Runtime closure imports no provider, content-Arm, archive mutation,
   destination, manual-run/writer, scheduler or ChatGPT authority.
-- Installed acceptance requires one explicit export, independent capsule
-  byte/hash inspection and proof that source records remain unchanged. It does
-  not require or authorize an import test.
+- Installed acceptance includes one explicit retained export, independent
+  capsule byte/hash inspection and a byte-identical second preparation proving
+  the source records remained unchanged. It did not require or authorize an
+  import test.

@@ -283,9 +283,9 @@ decisions, operations and permissions were not reconstructed.
 [ADR-105](docs/adr/105-private-claude-owner-recovery-capsule.md) therefore
 prioritizes an export-only private capsule before durable ChatGPT scope binding.
 The capsule is limited to one validated pristine paused slot/owner/seed and has
-no import, provider, execution, archive-write or scheduler authority. Runtime
-implementation is now locally complete; installed private-file acceptance
-remains pending.
+no import, provider, execution, archive-write or scheduler authority. The
+implementation and installed private-file acceptance are now complete; import
+and every wider authority remain separate future gates.
 
 The private page prepares exactly three original canonical records through
 existing-only readonly storage, paired source/absence observations and the
@@ -306,7 +306,34 @@ The production build contains 79 files / 6,538,311 bytes; its private page keeps
 resources. The 2,914,544-byte ZIP has SHA-256
 `34cb4282d4d79aabc5db2a91961873b7e4d9a3d00b990b841d381dd6b4343a22`;
 all 79 ZIP entries match `dist` by path, length and SHA-256. No installed page,
-download or source-record mutation is claimed yet.
+download or source-record mutation was claimed by that pre-merge evidence.
+
+PR #188's exact reviewed head `f21000d` then passed CI, Code Review and Security
+Review without findings or review threads and merged as `2716022`. A fresh fetch
+proved the reviewed head is an ancestor of the new `origin/main`. The exact
+reviewed 79-file build was installed byte-identically at 6,538,311 bytes with
+aggregate SHA-256
+`e4af38e2ea01a7a3866bed391aeeacc6ecc6647e6ea4216b9676112997bfd173`;
+manifest SHA-256 is
+`b6b0974867abca20128e172b4255b1a8528ddd985bb45f4dccd2cf345753c235`.
+The preceding installed tree remains in a unique rollback.
+
+After reloading only Liska, the new private page was opened through its popup
+link. One explicit slot selection and acknowledgement prepared exactly three
+records and no file; a separate Save As retained one 18,618-byte capsule under
+the provider-level chat-export root. The page honestly reported `unknown` after
+the chooser exceeded its 30-second observation window, while the browser later
+reported the completed download and independent disk inspection verified the
+schema, purpose, fixed role order, envelope hash and all three payload hashes.
+Account completeness and execution authorization stayed false; candidate and
+manual-attempt counts stayed zero.
+
+A second private-page preparation after the first save produced another
+18,618-byte file that was byte-identical to the retained capsule. This proves
+the three canonical source records remained unchanged across the export and
+also exercises deterministic installed output. The temporary verification copy
+was removed after the exact comparison; the retained capsule remains private.
+No provider request, archive mutation, import, restore or execution occurred.
 
 ## Claude/DeepSeek aggregate provider budget — merged
 

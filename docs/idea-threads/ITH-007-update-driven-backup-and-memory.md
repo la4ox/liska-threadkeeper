@@ -3351,9 +3351,32 @@ prepared bytes. A separate trusted Save owns one neutral-named Blob and reports
 browser completion without claiming disk-byte verification.
 
 The local source, architecture, build and package gates are green after review
-repairs. This does not yet satisfy T60: the exact reviewed build still needs
-repository gates, installed explicit export, independent capsule byte/hash
-inspection and proof that source records stayed unchanged.
+repairs. E117 records the separate installed acceptance.
+
+### E117 — Installed export is deterministic and leaves its source unchanged
+
+PR #188's exact reviewed head passed CI, Code Review and Security Review without
+findings or threads, merged into `main` and was installed byte-identically with
+rollback retained. After reloading only Liska, the popup link opened the private
+page; one explicit selection and acknowledgement prepared three records and a
+separate Save As retained one 18,618-byte capsule.
+
+The chooser outlived the page's 30-second observer, so the page honestly
+reported an unknown outcome. The browser later reported completion and local
+inspection verified every record length/hash plus the envelope hash. A second
+post-save preparation produced another 18,618-byte file that was byte-identical
+to the retained capsule, proving the canonical source bytes did not change and
+the installed output was deterministic. The temporary duplicate was removed.
+No provider, archive-write, import, restore or execution path ran.
+
+### D69 — Accept the portable export boundary without admitting import
+
+The pristine Claude slot, owner and paused seed now have one verified portable
+private source outside browser storage. Treat T60 as completed. This acceptance
+does not make the capsule authenticated, fresh, complete or safe to restore; a
+future importer still requires quarantine, conflict policy and execution fences.
+
+Evidence: E116, E117
 
 ### T60 — Accept one private export-only pristine-owner capsule
 
@@ -3364,8 +3387,11 @@ save one neutral-named Blob with no automatic retry. Keep import, restore,
 provider traffic, archive mutation, execution, ChatGPT binding and scheduling
 out of this slice.
 
-Trigger: exact-head repository gates, installed explicit export, independent
-capsule byte/hash inspection and unchanged source-record evidence.
+Status: completed by E117 and D69. Import and execution remain outside this
+tail.
+
+Trigger: satisfied by exact-head repository gates, installed explicit export,
+independent capsule byte/hash inspection and unchanged source-record evidence.
 
 ## Observations
 
@@ -3621,8 +3647,10 @@ capsule byte/hash inspection and unchanged source-record evidence.
 - [evidence] E114: installed Claude Inspect reported zero eligible/no work/zero charge/zero artifacts; positive sender/content and sink behavior remain unproved #live
 - [evidence] E115: preserved Claude archives survived loss of prior browser control state; a new owner and 12-hold paused baseline were rebuilt and survived extension reload without operations #live
 - [evidence] E116: reviewed local recovery-capsule implementation preserves exactly three pristine canonical records behind exact-page, existing-only and no-import boundaries #code
+- [evidence] E117: installed export retained one verified three-record capsule and a byte-identical post-save preparation proved deterministic unchanged source bytes #live
 - [decision] D68: preserve exact owner/paused-seed inputs outside browser storage before adding durable ChatGPT binding or scheduling
-- [tail] T60: accept one private deterministic export-only pristine-owner capsule; import and execution remain separately gated
+- [decision] D69: accept the portable export boundary while keeping import, restore and execution separately gated
+- [tail] T60: completed private deterministic export-only pristine-owner capsule; import and execution remain separate
 
 ## Relations
 
@@ -3782,3 +3810,5 @@ capsule byte/hash inspection and unchanged source-record evidence.
 - S146 — local receipt `LISKA-CLAUDE-CONTROL-STATE-REBASELINE-20261211`; visibility: local-only; prior control DB absent, preserved 42-file/12-manifest archive, fresh 12-target owner, new 12-hold paused seed, two extension reloads and zero eligible/charge/artifacts only
 - S147 — [ADR-105: Export one pristine Claude owner recovery capsule](../adr/105-private-claude-owner-recovery-capsule.md), base main `8ea2ee16e45e2d65ec9dbd63dc3f64a33d5eddd7`
 - S148 — local receipt `LISKA-CLAUDE-OWNER-RECOVERY-IMPLEMENTATION-20261211`; visibility: local-only; exact three-record boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/import/execution authority only
+- S149 — [PR #188](https://github.com/la4ox/liska-threadkeeper/pull/188), exact reviewed head `f21000d`, merged main `2716022`; CI/Code/Security Review clean, zero threads and reviewed-head ancestry verified
+- S150 — local receipt `LISKA-CLAUDE-OWNER-RECOVERY-INSTALLED-20261211`; visibility: local-only; installed/rollback aggregate, explicit three-record save, independent hash booleans, byte-identical post-save preparation and zero provider/import/execution authority only
