@@ -2,6 +2,7 @@
 import { collectorFields, isSlotId, validSlotLabel } from './account-slot-read-contract';
 export {
   collectorFields,
+  slotDisplayLabel,
   validSlotLabel,
   slotInventory,
   snapshotSlotInventory,

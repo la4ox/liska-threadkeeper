@@ -256,6 +256,58 @@ provider response scope, operation-database absence by independent enumeration,
 or real-vault producer/sink behavior. Positive evidence still waits for a
 naturally eligible target and a separate explicit click.
 
+## Claude control-state recovery and portable-capsule boundary — 2026-12-11
+
+The installed extension opened under the same Comet profile and extension ID,
+but its prior account-catalog/control IndexedDB state was absent. The canonical
+Claude archive remained intact. The observation does not establish why storage
+disappeared or prove continuous browser-profile state.
+
+The normal Liska path created a **new explicitly named** local slot and fresh
+owner from the currently visible personal Claude context. The fixed receipt
+reported 2 requests / 2 pages, 12 targets / 12 markers, terminal active and
+terminal-empty archived lists, matching header pair, `owner-committed`, false
+account completeness/authorization and zero detail requests/downloads. After a
+real extension reload, the new slot remained present.
+
+The preserved archive selection independently matched 42 files / 2,187,461
+bytes and 12 manifests / 29,299 bytes. The manifest-only catalog retained 12
+unique entries and 9 unassociated files without changing selected bytes. An
+explicit slot selection and archive attestation previewed 12 observed targets,
+12 manual holds and zero unresolved/outside/invalid/repeat entries, then saved a
+new paused baseline with zero operations. A second real extension reload plus
+Inspect returned zero eligible work, zero charged reads and zero verified
+artifacts. This is a new baseline; lost historical slot/collection IDs, markers,
+decisions, operations and permissions were not reconstructed.
+
+[ADR-105](docs/adr/105-private-claude-owner-recovery-capsule.md) therefore
+prioritizes an export-only private capsule before durable ChatGPT scope binding.
+The capsule is limited to one validated pristine paused slot/owner/seed and has
+no import, provider, execution, archive-write or scheduler authority. Runtime
+implementation is now locally complete; installed private-file acceptance
+remains pending.
+
+The private page prepares exactly three original canonical records through
+existing-only readonly storage, paired source/absence observations and the
+existing Claude-operation exclusion. It requires an explicit collision-safe
+slot selection and acknowledgement, rejects query/fragment/top-frame variants
+before storage access, invalidates prepared bytes across navigation and leaves
+Save as a separate trusted Blob action with no automatic retry. The final
+source review found no material defect after those URL, duplicate-label and
+repository-private-label repairs.
+
+The focused final matrix passes 9 files / 70 tests plus clean TypeScript and
+format checks. The broad run passed 453 files / 14,253 tests with 3 skipped;
+two exact `dist`-integrity harnesses correctly rejected a concurrently running
+production build, then passed 77/77 when rerun serially against a quiescent
+tree. Lint has zero errors and the repository's existing warning-only notices.
+The production build contains 79 files / 6,538,311 bytes; its private page keeps
+`connect-src 'none'` and `form-action 'none'` and is absent from web-accessible
+resources. The 2,914,544-byte ZIP has SHA-256
+`34cb4282d4d79aabc5db2a91961873b7e4d9a3d00b990b841d381dd6b4343a22`;
+all 79 ZIP entries match `dist` by path, length and SHA-256. No installed page,
+download or source-record mutation is claimed yet.
+
 ## Claude/DeepSeek aggregate provider budget — merged
 
 PR 107 merged reviewed head `dbab233` as `acccd3b` and addresses the current-main

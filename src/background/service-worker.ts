@@ -8,6 +8,7 @@ import { routeChatGptLocalSlots } from './chatgpt-local-slots-route';
 import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeClaudeCandidate } from './claude-candidate-route';
 import { routeClaudeManual } from './claude-manual-route';
+import { routeClaudeOwnerRecovery } from './claude-owner-recovery-route';
 import { routeManualTransport } from './claude-manual-transport';
 import { routeSlotPreview } from './slot-preview-route';
 import { ExportOperationController } from './export-operation-controller';
@@ -374,6 +375,14 @@ chrome.runtime.onMessage.addListener(
     // Entry admission for these closed routes shares one own action descriptor.
     // Collectors must see the original envelope, including any invalid extra fields.
     const entryAction = readOwnPropertyDescriptor(message, 'action');
+    const recovery = routeClaudeOwnerRecovery(
+      message,
+      entryAction,
+      sender,
+      sendResponse,
+      claudeListOperations
+    );
+    if (recovery !== undefined) return recovery;
     const manualTransport = routeManualTransport(message, entryAction, sender, sendResponse);
     if (manualTransport !== undefined) return manualTransport;
     const localSlots = routeChatGptLocalSlots(message, entryAction, sender, sendResponse);

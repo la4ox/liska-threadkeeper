@@ -2019,5 +2019,53 @@
   },
   "export_outcome_branch_preparation_ended": {
     "message": "Branch preparation ended without an export choice. Nothing was saved."
+  },
+  "recovery_title": { "message": "Claude owner recovery capsule" },
+  "recovery_linkHelp": { "message": "Export private paused metadata for one existing Claude slot" },
+  "recovery_kicker": { "message": "Liska · Archive tools" },
+  "recovery_intro": {
+    "message": "Export the paused local metadata for one existing Claude slot. This does not read chat messages, contact Claude, change files or start a backup."
+  },
+  "recovery_select": { "message": "Select one existing slot" },
+  "recovery_label": { "message": "Local Claude slot" },
+  "recovery_choose": { "message": "Choose a slot…" },
+  "recovery_consent": {
+    "message": "I want to export private, unencrypted local recovery metadata for this slot. It contains the slot label, stable conversation identifiers, markers and archive fingerprints, but no chat messages. This version cannot restore the capsule or run anything from it. I will keep the file private."
+  },
+  "recovery_integrity": { "message": "Hashes check integrity, not authenticity." },
+  "recovery_prepare": { "message": "Prepare capsule" },
+  "recovery_save": { "message": "Save private capsule…" },
+  "recovery_noSlots": { "message": "No existing Claude slots." },
+  "recovery_inventoryUnavailable": { "message": "Local slot inventory is unavailable." },
+  "recovery_preparing": { "message": "Checking the selected owner’s local records…" },
+  "recovery_ready": {
+    "message": "Three recovery records prepared in memory. Nothing has been saved."
+  },
+  "recovery_stopped": { "message": "Preparation stopped. No capsule was saved." },
+  "recovery_busy": { "message": "Another Claude operation is active. No capsule was prepared." },
+  "recovery_ownerUnavailable": {
+    "message": "This slot does not have one matching paused owner. No capsule was prepared."
+  },
+  "recovery_retained": {
+    "message": "This owner has retained candidate or attempt records. This version cannot export it."
+  },
+  "recovery_changed": {
+    "message": "The observed local records changed during preparation. No capsule was prepared."
+  },
+  "recovery_timeout": { "message": "Preparation timed out. No capsule was saved." },
+  "recovery_downloadRequested": {
+    "message": "Save As requested. The file is not yet confirmed saved."
+  },
+  "recovery_downloadComplete": {
+    "message": "The browser reports completion. Disk bytes were not independently verified."
+  },
+  "recovery_downloadInterrupted": {
+    "message": "The browser interrupted the download. No retry was made."
+  },
+  "recovery_downloadFailed": {
+    "message": "The browser could not start the download. No retry was made."
+  },
+  "recovery_downloadUnknown": {
+    "message": "Download outcome is unknown. Check browser Downloads. No retry was made."
   }
 }

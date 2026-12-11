@@ -28,6 +28,7 @@ const imports: Record<string, readonly string[]> = {
     './errors',
   ],
   'inventory.ts': ['./codec', './errors', './transaction'],
+  'recovery-reader.ts': ['../lib/readonly-existing-idb', './codec', './inventory'],
   'selected-reader.ts': [
     '../lib/existing-only-idb',
     './codec',
@@ -144,10 +145,22 @@ describe('multi-account catalog storage boundary', () => {
           'src/slot-execution-owner/codec.ts',
           'src/slot-execution-owner/index.ts',
           'src/slot-execution-owner/reader.ts',
+          'src/slot-execution-owner/recovery-reader.ts',
+          'src/claude-owner-recovery/absence.ts',
+          'src/claude-owner-recovery/capsule.ts',
         ].includes(file)
       ) {
         expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
           "from '../account-catalog-owner/codec'",
+        ]);
+      } else if (file === 'src/claude-owner-recovery/prepare.ts') {
+        expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
+          "from '../account-catalog-owner/codec'",
+          "from '../account-catalog-owner/recovery-reader'",
+        ]);
+      } else if (file === 'src/claude-owner-recovery/app.ts') {
+        expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
+          "from '../account-catalog-owner/recovery-reader'",
         ]);
       } else {
         const source = read(file);

@@ -6,6 +6,7 @@ import {
 import type { CollectorSource, CollectorSummary } from '../lib/claude-account-collector-contract';
 import {
   newSlotId,
+  slotDisplayLabel,
   snapshotAdoptionReceipt,
   snapshotSlotInventory,
   validSlotLabel,
@@ -34,20 +35,6 @@ interface AccountCatalogActions {
   isLocked: () => boolean;
   clearEvidence: () => void;
   showStatus: (message: string, type: 'success' | 'error' | 'warning' | 'info') => void;
-}
-
-/** Give every label a short suffix, extending it until the displayed suffix is unique. */
-function slotDisplayLabel(slot: PickerSlot, slots: readonly PickerSlot[]): string {
-  const hex = slot.slotId.slice('account-slot/1:'.length);
-  let length = 6;
-  while (
-    length < hex.length &&
-    slots.some(
-      item => item.slotId !== slot.slotId && item.slotId.slice(-length) === hex.slice(-length)
-    )
-  )
-    length++;
-  return `${slot.label} · ${hex.slice(-length)}`;
 }
 
 export function selectedSource(tabs: chrome.tabs.Tab[]): {
