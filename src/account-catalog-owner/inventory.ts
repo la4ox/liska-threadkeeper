@@ -11,14 +11,20 @@ import {
 import { AccountCatalogError } from './errors';
 import type { CatalogTransaction } from './transaction';
 
+type InventoryStore = Pick<IDBObjectStore, 'get' | 'openKeyCursor'>;
+type ReadContext<Output> = Pick<CatalogTransaction<Output>, 'request' | 'finish'> & {
+  slots: InventoryStore;
+  owners: InventoryStore;
+};
+
 interface Inventory {
   readonly slots: readonly string[];
   readonly owners: readonly AccountCatalogOwnerLocator[];
 }
 
 function scan<Output, Entry>(
-  context: CatalogTransaction<Output>,
-  store: IDBObjectStore,
+  context: ReadContext<Output>,
+  store: InventoryStore,
   limit: number,
   parse: (key: IDBValidKey) => Entry,
   use: (entries: readonly Entry[]) => void
@@ -34,7 +40,7 @@ function scan<Output, Entry>(
 
 /** Check the whole bounded key inventory before any value read; no unbounded getAll(). */
 export function inventory<Output>(
-  context: CatalogTransaction<Output>,
+  context: ReadContext<Output>,
   use: (entries: Inventory) => void
 ): void {
   scan(
@@ -70,7 +76,7 @@ export function findOwner(entries: Inventory, wanted: AccountCatalogOwnerLocator
 }
 
 export function loadSlot<Output>(
-  context: CatalogTransaction<Output>,
+  context: ReadContext<Output>,
   slotId: string,
   use: (entry: ReturnType<typeof decodeSlot>) => void
 ): void {
@@ -78,7 +84,7 @@ export function loadSlot<Output>(
 }
 
 export function loadOwner<Output>(
-  context: CatalogTransaction<Output>,
+  context: ReadContext<Output>,
   owner: AccountCatalogOwnerLocator,
   use: (entry: ReturnType<typeof decodeOwner>) => void
 ): void {

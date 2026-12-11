@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  max-inline-size: 41rem;
+  margin: clamp(1rem, 6vw, 4rem) auto;
+  padding-inline: 1rem;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+section {
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  border: 1px solid GrayText;
+  border-radius: 0.65rem;
+}
+
+select,
+button {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+}
+
+select {
+  display: block;
+  margin-block-start: 0.25rem;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.consent input {
+  margin-block-start: 0.38em;
+}
+
+.note {
+  font-size: 0.9rem;
+}
+
+[role='status']:empty {
+  min-block-size: 0.5rem;
+}

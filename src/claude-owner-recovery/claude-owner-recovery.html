@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="recovery_title">Claude owner recovery capsule</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p data-i18n="recovery_kicker">Liska · Archive tools</p>
+        <h1 data-i18n="recovery_title">Claude owner recovery capsule</h1>
+        <p data-i18n="recovery_intro">
+          Export the paused local metadata for one existing Claude slot. This does not read chat
+          messages, contact Claude, change files or start a backup.
+        </p>
+      </header>
+      <section aria-labelledby="recovery-select-heading">
+        <h2 id="recovery-select-heading" data-i18n="recovery_select">Select one existing slot</h2>
+        <label for="recovery-slot" data-i18n="recovery_label">Local Claude slot</label>
+        <select id="recovery-slot" aria-describedby="recovery-inventory" disabled>
+          <option value="" selected data-i18n="recovery_choose">Choose a slot…</option>
+        </select>
+        <p id="recovery-inventory" role="status"></p>
+        <label class="consent">
+          <input id="recovery-consent" type="checkbox" autocomplete="off" disabled />
+          <span data-i18n="recovery_consent">
+            I want to export private, unencrypted local recovery metadata for this slot. It contains
+            the slot label, stable conversation identifiers, markers and archive fingerprints, but
+            no chat messages. This version cannot restore the capsule or run anything from it. I
+            will keep the file private.
+          </span>
+        </label>
+        <p class="note" data-i18n="recovery_integrity">Hashes check integrity, not authenticity.</p>
+        <button id="recovery-prepare" type="button" data-i18n="recovery_prepare" disabled>
+          Prepare capsule
+        </button>
+        <p id="recovery-preparation" role="status"></p>
+        <button id="recovery-save" type="button" data-i18n="recovery_save" disabled>
+          Save private capsule…
+        </button>
+        <p id="recovery-download" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="entry.ts"></script>
+  </body>
+</html>

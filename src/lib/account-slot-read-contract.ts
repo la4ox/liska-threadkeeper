@@ -27,8 +27,22 @@ export interface PickerSlot {
   readonly slotId: string;
   readonly label: string;
 }
+const SLOT_PREFIX = 'account-slot/1:';
 export function isSlotId(v: unknown): v is string {
   return typeof v === 'string' && /^account-slot\/1:[0-9a-f]{32}$/u.test(v);
+}
+/** Give every label a short suffix, extending it until the displayed suffix is unique. */
+export function slotDisplayLabel(slot: PickerSlot, slots: readonly PickerSlot[]): string {
+  const hex = slot.slotId.slice(SLOT_PREFIX.length);
+  let length = 6;
+  while (
+    length < hex.length &&
+    slots.some(
+      item => item.slotId !== slot.slotId && item.slotId.slice(-length) === hex.slice(-length)
+    )
+  )
+    length++;
+  return `${slot.label} · ${hex.slice(-length)}`;
 }
 export function validSlotLabel(v: unknown): v is string {
   return (

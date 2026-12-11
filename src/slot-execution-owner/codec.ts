@@ -80,7 +80,7 @@ export function canonicalByteView(raw: unknown): raw is Uint8Array {
 /** Reconstruct every field against the physical key and canonical source owner.
  * A disposition is preserved evidence, not re-attestation of the old archive.
  * We retain no archive report or out-of-slot identities. */
-export async function decodeRecord(raw: unknown, key: ReturnType<typeof ownerKey>) {
+export async function decodeRecordSnapshot(raw: unknown, key: ReturnType<typeof ownerKey>) {
   try {
     if (!canonicalByteView(raw)) throw new Error();
     const bytes = raw.slice();
@@ -118,9 +118,13 @@ export async function decodeRecord(raw: unknown, key: ReturnType<typeof ownerKey
     const seed = await sealSlotSeed(source, catalogDigest, Object.freeze(placed), sha256Hex);
     const record = pausedRecord(source.value, seed);
     if (!sameBytes(bytes, recordBytes(record))) throw new Error();
-    return record;
+    return { value: record, bytes };
   } catch (error) {
     if (error instanceof SlotOwnerError && error.code === 'unsupported') throw error;
     throw new SlotOwnerError('corrupt');
   }
+}
+
+export async function decodeRecord(raw: unknown, key: ReturnType<typeof ownerKey>) {
+  return (await decodeRecordSnapshot(raw, key)).value;
 }

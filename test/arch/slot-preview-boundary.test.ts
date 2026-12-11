@@ -128,7 +128,18 @@ describe('slot-bound preview production boundary', () => {
       'background/claude-update-check.ts',
       'background/slot-preview-route.ts',
       'claude-manual-attempt/source.ts',
+      'claude-owner-recovery/absence.ts',
+      'claude-owner-recovery/capsule.ts',
+      'claude-owner-recovery/prepare.ts',
     ]);
+    for (const name of ['absence', 'capsule', 'prepare'])
+      expect(
+        read('src/claude-owner-recovery/' + name + '.ts').match(
+          /from '[^']*slot-execution-owner[^']*'/gu
+        )
+      ).toEqual([
+        `from '../slot-execution-owner/${name === 'prepare' ? 'recovery-reader' : 'codec'}'`,
+      ]);
     expect(
       read('src/claude-manual-attempt/source.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
     ).toEqual(["from '../slot-execution-owner/reader'"]);

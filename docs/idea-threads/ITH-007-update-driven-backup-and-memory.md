@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-04
+last_turn: 2026-12-11
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -3318,6 +3318,55 @@ Arm content, so this proves installed popup/worker/local-source no-op behavior,
 not operation-database absence by independent enumeration, sender/content
 parity, provider detail scope or Obsidian readback.
 
+### E115 — Archive evidence survived while browser control state did not
+
+The same browser profile and extension ID no longer exposed the previously
+accepted Claude slot/owner databases, while the canonical 12-snapshot archive
+remained intact. The normal workflow created a new current-account owner,
+re-attested the preserved archive, saved a new 12-hold paused baseline and
+reopened it after a real extension reload. Inspect again reported zero eligible
+work, zero charged reads and zero verified artifacts. This proves a clean new
+baseline, not reconstruction of the lost slot, collection, markers, decisions,
+operations or permissions.
+
+### D68 — Preserve control inputs outside the browser before adding another binding
+
+Treat extension IndexedDB as a recoverable projection only for facts that have
+a separate portable source. Keep chat/archive evidence independent, but export
+the exact canonical slot, account owner and pristine paused seed before adding
+durable ChatGPT scope association or scheduling. The portable source must not
+turn historical empty candidate/attempt observations into future execution
+authority.
+
+Evidence: E68, E97, E100, E102, E105, E112, E114, E115, E116
+
+### E116 — The pristine-owner capsule has a reviewed export-only implementation
+
+ADR-105 now has one extension-private page that reads only existing canonical
+slot, owner and paused-seed bytes, brackets them with repeated source and
+selected-owner absence observations, then prepares a deterministic three-record
+capsule in memory. Duplicate labels use collision-extending local suffixes;
+query, fragment and non-top-frame variants cannot read inventory or reuse
+prepared bytes. A separate trusted Save owns one neutral-named Blob and reports
+browser completion without claiming disk-byte verification.
+
+The local source, architecture, build and package gates are green after review
+repairs. This does not yet satisfy T60: the exact reviewed build still needs
+repository gates, installed explicit export, independent capsule byte/hash
+inspection and proof that source records stayed unchanged.
+
+### T60 — Accept one private export-only pristine-owner capsule
+
+Implement ADR-105 as a dedicated extension-private page with explicit slot
+selection and acknowledgement. Prepare deterministic canonical bytes only after
+matching existing-only rereads and selected-owner candidate/attempt absence;
+save one neutral-named Blob with no automatic retry. Keep import, restore,
+provider traffic, archive mutation, execution, ChatGPT binding and scheduling
+out of this slice.
+
+Trigger: exact-head repository gates, installed explicit export, independent
+capsule byte/hash inspection and unchanged source-record evidence.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3570,6 +3619,10 @@ parity, provider detail scope or Obsidian readback.
 - [tail] T59: installed twelve-hold Inspect no-op accepted; naturally eligible positive sender/content/producer/sink evidence remains open
 - [evidence] E113: one installed ChatGPT request-scope action returned the bounded observed receipt, cleaned its temporary tab and was not retried #live
 - [evidence] E114: installed Claude Inspect reported zero eligible/no work/zero charge/zero artifacts; positive sender/content and sink behavior remain unproved #live
+- [evidence] E115: preserved Claude archives survived loss of prior browser control state; a new owner and 12-hold paused baseline were rebuilt and survived extension reload without operations #live
+- [evidence] E116: reviewed local recovery-capsule implementation preserves exactly three pristine canonical records behind exact-page, existing-only and no-import boundaries #code
+- [decision] D68: preserve exact owner/paused-seed inputs outside browser storage before adding durable ChatGPT binding or scheduling
+- [tail] T60: accept one private deterministic export-only pristine-owner capsule; import and execution remain separately gated
 
 ## Relations
 
@@ -3726,3 +3779,6 @@ parity, provider detail scope or Obsidian readback.
 - S143 — local receipt `LISKA-CLAUDE-MANUAL-ATTEMPT-V1-IMPLEMENTATION-20261203`; visibility: local-only; batch-one authority, synthetic request/stage/readback aggregates, resume/recovery lower bounds, native file-origin IDB scope, reviewer verdicts and zero installed/live-provider authority only
 - S144 — local receipt `LISKA-CHATGPT-REQUEST-SCOPE-INSTALLED-20261204`; visibility: local-only; exact current-main installation, one digest-free public observed receipt, temporary-tab cleanup, no retry and zero slot/catalog/identity authority only
 - S145 — local receipt `LISKA-CLAUDE-MANUAL-NOOP-INSTALLED-20261204`; visibility: local-only; existing-slot Inspect with zero eligible/no work/paused/unknown completeness/charge 0 of 1/zero verified artifacts, while positive sender/content/provider/sink evidence remains open
+- S146 — local receipt `LISKA-CLAUDE-CONTROL-STATE-REBASELINE-20261211`; visibility: local-only; prior control DB absent, preserved 42-file/12-manifest archive, fresh 12-target owner, new 12-hold paused seed, two extension reloads and zero eligible/charge/artifacts only
+- S147 — [ADR-105: Export one pristine Claude owner recovery capsule](../adr/105-private-claude-owner-recovery-capsule.md), base main `8ea2ee16e45e2d65ec9dbd63dc3f64a33d5eddd7`
+- S148 — local receipt `LISKA-CLAUDE-OWNER-RECOVERY-IMPLEMENTATION-20261211`; visibility: local-only; exact three-record boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/import/execution authority only

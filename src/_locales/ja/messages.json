@@ -1912,5 +1912,55 @@
   },
   "export_outcome_branch_preparation_ended": {
     "message": "エクスポート対象を選ばないままブランチの準備が終了しました。何も保存されていません。"
+  },
+  "recovery_title": { "message": "Claude オーナーの復旧カプセル" },
+  "recovery_linkHelp": {
+    "message": "既存の Claude スロット 1 件から、停止中の非公開メタデータを書き出す"
+  },
+  "recovery_kicker": { "message": "Liska · アーカイブツール" },
+  "recovery_intro": {
+    "message": "既存の Claude スロット 1 件について、停止中のローカルメタデータを書き出します。チャットメッセージの読み取り、Claude への通信、ファイルの変更、バックアップの開始は行いません。"
+  },
+  "recovery_select": { "message": "既存のスロットを 1 件選択" },
+  "recovery_label": { "message": "ローカルの Claude スロット" },
+  "recovery_choose": { "message": "スロットを選択…" },
+  "recovery_consent": {
+    "message": "このスロットの非公開かつ暗号化されていないローカル復旧メタデータを書き出します。スロット名、会話の固定識別子、マーカー、アーカイブのフィンガープリントが含まれますが、チャットメッセージは含まれません。このバージョンではカプセルからの復元や処理の実行はできません。ファイルは公開しません。"
+  },
+  "recovery_integrity": { "message": "ハッシュは整合性の確認に使われます。真正性は保証しません。" },
+  "recovery_prepare": { "message": "カプセルを準備" },
+  "recovery_save": { "message": "非公開カプセルを保存…" },
+  "recovery_noSlots": { "message": "既存の Claude スロットがありません。" },
+  "recovery_inventoryUnavailable": { "message": "ローカルのスロット一覧を取得できません。" },
+  "recovery_preparing": { "message": "選択したオーナーのローカル記録を確認中…" },
+  "recovery_ready": {
+    "message": "復旧用の記録 3 件をメモリ内に準備しました。まだ保存されていません。"
+  },
+  "recovery_stopped": { "message": "準備を停止しました。カプセルは保存されていません。" },
+  "recovery_busy": { "message": "別の Claude 操作が進行中です。カプセルは準備されませんでした。" },
+  "recovery_ownerUnavailable": {
+    "message": "このスロットには、条件を満たす停止中のオーナーが 1 件だけ存在する必要があります。カプセルは準備されませんでした。"
+  },
+  "recovery_retained": {
+    "message": "このオーナーには候補または試行の記録が残っています。このバージョンでは書き出せません。"
+  },
+  "recovery_changed": {
+    "message": "準備中にローカル記録が変化しました。カプセルは準備されませんでした。"
+  },
+  "recovery_timeout": { "message": "準備がタイムアウトしました。カプセルは保存されていません。" },
+  "recovery_downloadRequested": {
+    "message": "「名前を付けて保存」を要求しました。保存完了はまだ確認できていません。"
+  },
+  "recovery_downloadComplete": {
+    "message": "ブラウザーが完了を報告しました。ディスク上のバイト列は検証していません。"
+  },
+  "recovery_downloadInterrupted": {
+    "message": "ブラウザーがダウンロードを中断しました。再試行は行っていません。"
+  },
+  "recovery_downloadFailed": {
+    "message": "ブラウザーがダウンロードを開始できませんでした。再試行は行っていません。"
+  },
+  "recovery_downloadUnknown": {
+    "message": "ダウンロード結果が不明です。ブラウザーのダウンロード一覧を確認してください。再試行は行っていません。"
   }
 }
