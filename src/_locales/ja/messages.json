@@ -44,6 +44,55 @@
   "chatgptSlotsReadbackMismatch": {
     "message": "ローカルスロットは指定した変更内容と一致していません。"
   },
+  "chatgptBindingHeading": { "message": "リクエストスコープのローカル関連付け" },
+  "chatgptBindingHelp": {
+    "message": "保存すると、観測した1件の ChatGPT リクエストから得た仮名識別子がこの端末に残ります。同じ入力は、実行やインストールをまたいで照合できます。保存された仮名識別子を入手した人は、入力の候補をオフラインで検証できます。生のヘッダー値は保持しません。スコープとの結び付き、アカウントや主体、応答の所有者はいずれも未確認です。同期、更新の検出、自動バックアップは行いません。"
+  },
+  "chatgptBindingInspect": { "message": "関連付けを確認" },
+  "chatgptBindingForget": { "message": "関連付けを削除" },
+  "chatgptBindingForgetHelp": {
+    "message": "この端末の関連付けだけを削除します。スロットとアーカイブは変更しません。"
+  },
+  "chatgptBindingAcknowledge": {
+    "message": "照合できることを理解したうえで、この仮名識別子を端末に保存します。"
+  },
+  "chatgptBindingPrepareHelp": {
+    "message": "関連付けを確認し、同意にチェックを入れて、既存の観測結果の保存を準備します。準備だけでは保存も観測の開始も行いません。"
+  },
+  "chatgptBindingPrepare": { "message": "保存を準備" },
+  "chatgptBindingRetain": { "message": "この端末に保存" },
+  "chatgptBindingWorking": { "message": "ローカル関連付けを確認しています…" },
+  "chatgptBindingInspectFirst": {
+    "message": "保存の準備や削除を行う前に、このスロットの関連付けを確認してください。"
+  },
+  "chatgptBindingAbsent": { "message": "このスロットにローカル関連付けはありません。" },
+  "chatgptBindingPresent": {
+    "message": "ローカル関連付けが保存されています。仮名識別子は表示しません。"
+  },
+  "chatgptBindingPrepared": { "message": "この観測結果を一度だけ保存できる状態になりました。" },
+  "chatgptBindingRetained": { "message": "ローカル関連付けを保存しました。" },
+  "chatgptBindingUnchanged": { "message": "同じローカル関連付けがすでに保存されています。" },
+  "chatgptBindingForgotten": {
+    "message": "ローカル関連付けを削除しました。スロットとアーカイブは変更していません。"
+  },
+  "chatgptBindingConflict": {
+    "message": "このスロットには別の関連付けが保存されています。上書きはしていません。"
+  },
+  "chatgptBindingEvidenceUnavailable": {
+    "message": "このワーカーには、保存の対象になる完了済みの観測結果がありません。"
+  },
+  "chatgptBindingPrepareAgain": {
+    "message": "準備の期限が切れたか、観測結果が変わりました。今回の操作による保存は行われていません。必要な場合は、再度準備してください。"
+  },
+  "chatgptBindingSlotChanged": {
+    "message": "ローカルスロットが変更されました。リストを再読み込みして選び直してください。"
+  },
+  "chatgptBindingUnknown": {
+    "message": "変更の結果を確認できませんでした。「関連付けを確認」でこのスロットの現在の状態を調べてください。自動再試行は行いません。"
+  },
+  "chatgptBindingStopped": {
+    "message": "操作が停止しました。ローカル関連付けの変更は確認できませんでした。"
+  },
   "settings_recordCandidate": { "message": "候補だけを記録" },
   "settings_recordCandidateHelp": {
     "message": "新たに確認した候補が1件のとき、判断だけをローカルに保存できます。会話は保存しません。送信後に閉じると、保存済みでも結果を確認できないことがあります。自動再試行やエクスポートは行いません。"

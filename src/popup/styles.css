@@ -484,6 +484,17 @@ select {
   flex: 1 1 130px;
 }
 
+.chatgpt-binding-tool {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.chatgpt-binding-tool h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
 .manual-baseline {
   border-top: 1px solid var(--border);
   margin-top: 10px;

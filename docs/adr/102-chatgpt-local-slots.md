@@ -19,7 +19,11 @@ No conversation collection, provider request, ChatGPT account discovery, identit
 
 Rollback removes the Settings block and the three dedicated routes, ignoring the sibling database. It does not delete, migrate, or reinterpret the stored records. Re-enabling this version can read those records again.
 
-This decision neither accepts nor implements the separate ADR-097 live-observation work. Any optional future scope binding needs its own reviewed evidence, storage contract, and explicit user authorization. A local label or ID is not that evidence.
+This decision neither accepts nor implements the separate ADR-097
+live-observation work. [ADR-106](106-chatgpt-local-request-scope-association.md)
+later supplies its own reviewed, explicitly authorized sibling storage contract
+without changing these slot bytes or treating a local label/ID as provider
+evidence.
 
 ## Installed evidence
 

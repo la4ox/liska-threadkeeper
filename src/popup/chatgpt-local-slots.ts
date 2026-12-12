@@ -105,7 +105,8 @@ export class ChatGptLocalSlots {
 
   constructor(
     private readonly elements: ChatGptLocalSlotElements,
-    private readonly send: (request: LocalSlotRequest) => Promise<unknown> = requestLocalSlots
+    private readonly send: (request: LocalSlotRequest) => Promise<unknown> = requestLocalSlots,
+    private readonly onSelection: (slot: ChatGptLocalSlot | undefined) => void = () => {}
   ) {}
 
   setup(): void {
@@ -148,6 +149,7 @@ export class ChatGptLocalSlots {
     create.disabled =
       !allowed || !isNew || this.slots.length >= SLOT_LIMIT || !validSlotLabel(label.value);
     rename.disabled = !allowed || !existing || !validSlotLabel(label.value);
+    this.onSelection(allowed ? existing : undefined);
   }
 
   private renderInventory(): void {

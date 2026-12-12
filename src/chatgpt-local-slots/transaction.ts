@@ -15,19 +15,21 @@ type WriteSlot = (operation: 'add' | 'put', key: string, bytes: Uint8Array) => v
 type FaultResult<T> = (code: LocalSlotFailure | 'outcome-unknown') => T;
 
 /** A successful request or attempted abort cannot substitute for the transaction terminal event. */
-function watchTransaction<T>(
+export function watchTransaction<T>(
   db: IDBDatabase,
   tx: IDBTransaction,
   timeoutMs: number,
   failed: FaultResult<T>,
-  resolve: (value: T) => void
+  resolve: (value: T) => void,
+  terminal?: () => void
 ) {
   let settled = false;
   let enqueued = false;
   let stopping: LocalSlotFailure | undefined;
   let result: { value: T } | undefined;
   let timer = setTimeout(() => stop('timed-out'), timeoutMs);
-  const finish = (value: T) => {
+  const finish = (value: T, terminalEvent = false) => {
+    if (terminalEvent) terminal?.();
     if (settled) return;
     settled = true;
     clearTimeout(timer);
@@ -46,8 +48,8 @@ function watchTransaction<T>(
     }
   };
   tx.oncomplete = () =>
-    finish(result?.value ?? failed(enqueued ? 'outcome-unknown' : (stopping ?? 'aborted')));
-  tx.onabort = () => finish(failed(stopping ?? storageCode(tx.error, 'aborted')));
+    finish(result?.value ?? failed(enqueued ? 'outcome-unknown' : (stopping ?? 'aborted')), true);
+  tx.onabort = () => finish(failed(stopping ?? storageCode(tx.error, 'aborted')), true);
   db.onversionchange = () => stop('version-changed');
   db.onclose = () => stop('unavailable');
   return {
@@ -69,14 +71,15 @@ export function transactLocalSlots<T>(
   writable: boolean,
   timeoutMs: number,
   use: (rows: readonly StoredSlot[], write: WriteSlot) => T,
-  failed: FaultResult<T>
+  failed: FaultResult<T>,
+  terminal?: () => void
 ): Promise<T> {
   return new Promise(resolve => {
     const tx = writable
       ? db.transaction(STORE, 'readwrite', { durability: 'strict' })
       : db.transaction(STORE, 'readonly');
     const store = tx.objectStore(STORE);
-    const events = watchTransaction(db, tx, timeoutMs, failed, resolve);
+    const events = watchTransaction(db, tx, timeoutMs, failed, resolve, terminal);
     try {
       if (
         store.keyPath !== null ||
