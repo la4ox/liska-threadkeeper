@@ -19,7 +19,7 @@ export function newSlotId(): string {
   return SLOT_PREFIX + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function validSlotId(value: unknown): value is string {
+export function validSlotId(value: unknown): value is string {
   return (
     typeof value === 'string' &&
     /^chatgpt-local-slot\/1:[0-9a-f]{32}$/u.test(value) &&
@@ -27,7 +27,7 @@ function validSlotId(value: unknown): value is string {
   );
 }
 
-function validRevision(value: unknown): value is number {
+export function validRevision(value: unknown): value is number {
   return (
     typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && !Object.is(value, -0)
   );

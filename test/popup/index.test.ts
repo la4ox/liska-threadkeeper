@@ -143,6 +143,14 @@ function buildPopupDom(): void {
     <button id="chatgptLocalSlotRename" type="button"></button>
     <button id="chatgptLocalSlotRefresh" type="button"></button>
     <div id="chatgptLocalSlotStatus"></div>
+    <div id="chatgptLocalScopeBinding" hidden>
+      <button id="chatgptLocalScopeBindingInspect" type="button"></button>
+      <input id="chatgptLocalScopeBindingAcknowledgement" type="checkbox" />
+      <button id="chatgptLocalScopeBindingPrepare" type="button"></button>
+      <button id="chatgptLocalScopeBindingRetain" type="button"></button>
+      <button id="chatgptLocalScopeBindingForget" type="button"></button>
+      <p id="chatgptLocalScopeBindingStatus"></p>
+    </div>
     <button id="probeChatGptScopeSchemaBtn" type="button"></button>
     <div id="chatGptScopeSchemaEvidence" hidden></div>
     <button id="probeChatGptRequestGrammarBtn" type="button"></button>

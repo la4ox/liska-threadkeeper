@@ -3,6 +3,9 @@ import type { LocalSlotFailure } from '../lib/chatgpt-local-slot-contract';
 export const DATABASE = 'liska-chatgpt-local-slots-v1';
 export const STORE = 'slots';
 const VERSION = 1;
+const LOCAL_SLOT_DATABASE = { name: DATABASE, store: STORE };
+
+type RegistryDatabase = Readonly<{ name: string; store: string }>;
 
 export class LocalSlotStoreError extends Error {
   constructor(readonly code: LocalSlotFailure) {
@@ -33,40 +36,52 @@ function abortUpgrade(request: IDBOpenDBRequest): void {
 
 function initializeNewDatabase(
   request: IDBOpenDBRequest,
+  store: string,
   fail: (code: LocalSlotFailure) => void
 ): void {
   try {
-    request.result.createObjectStore(STORE);
+    request.result.createObjectStore(store);
   } catch (error) {
     fail(storageCode(error, 'unavailable'));
     abortUpgrade(request);
   }
 }
 
-function supportedDatabase(db: IDBDatabase): boolean {
+function supportedDatabase(db: IDBDatabase, store: string): boolean {
   return (
     db.version === VERSION &&
     db.objectStoreNames.length === 1 &&
-    db.objectStoreNames.contains(STORE)
+    db.objectStoreNames.contains(store)
   );
 }
 
 /** Only Create can initialize the DB. Enumeration alone cannot arbitrate a deletion/open race. */
-export async function openLocalSlots(
+export function openLocalSlots(
   factory: IDBFactory,
+  create: boolean,
+  timeoutMs: number
+): Promise<IDBDatabase | undefined> {
+  return openLocalRegistry(factory, LOCAL_SLOT_DATABASE, create, timeoutMs);
+}
+
+/** Both local registries use the same one-store v1 layout and existing-only open semantics. */
+export async function openLocalRegistry(
+  factory: IDBFactory,
+  database: RegistryDatabase,
   create: boolean,
   timeoutMs: number
 ): Promise<IDBDatabase | undefined> {
   if (!create) {
     if (typeof factory.databases !== 'function') throw new LocalSlotStoreError('unsupported');
     const databases = await withDeadline(factory.databases(), timeoutMs);
-    if (!databases.some(db => db.name === DATABASE)) return;
+    if (!databases.some(db => db.name === database.name)) return;
   }
-  return waitForOpen(factory.open(DATABASE), create, timeoutMs);
+  return waitForOpen(factory.open(database.name), database.store, create, timeoutMs);
 }
 
 function waitForOpen(
   request: IDBOpenDBRequest,
+  store: string,
   create: boolean,
   timeoutMs: number
 ): Promise<IDBDatabase | undefined> {
@@ -90,7 +105,7 @@ function waitForOpen(
         abortUpgrade(request);
         return;
       }
-      initializeNewDatabase(request, fail);
+      initializeNewDatabase(request, store, fail);
     };
     request.onerror = () => {
       if (refusedCreation && request.error?.name === 'AbortError') {
@@ -100,7 +115,7 @@ function waitForOpen(
     request.onsuccess = () => {
       const db = request.result;
       if (finished) return db.close();
-      if (!supportedDatabase(db)) {
+      if (!supportedDatabase(db, store)) {
         db.close();
         return fail('unsupported');
       }

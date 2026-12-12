@@ -335,6 +335,57 @@ also exercises deterministic installed output. The temporary verification copy
 was removed after the exact comparison; the retained capsule remains private.
 No provider request, archive mutation, import, restore or execution occurred.
 
+## ChatGPT local request-scope association — consented implementation
+
+On 2026-12-12 the user explicitly accepted durable local retention of the
+ADR-096 request-scope pseudonym under its linkability and guessing limits. Raw
+header input remains transient; account/principal/response owner remain
+unresolved; catalog, capture, update-discovery, export, execution and scheduler
+authority remain closed.
+
+[ADR-106](docs/adr/106-chatgpt-local-request-scope-association.md) keeps the
+strict ChatGPT local-slot `/1` bytes and database unchanged. One immutable
+association lives in a separate rollback-isolated database keyed by the stable
+slot ID. Retention uses only an exact same-worker final observed-and-closed
+ADR-097 receipt through a short-lived two-step consent handle; a worker restart
+cannot reconstruct eligibility from the old public final view. Exact equality
+is idempotent, a different key conflicts without rebind, Rename follows the slot
+ID, and explicit digest-free Inspect/Forget touch no archive.
+
+The implementation adds one canonical 515-byte/16-record sibling registry,
+strict worker route, same-worker-only receipt witness, single-use expiring
+consent handle and selected-slot Settings controls. Inspect and Forget do not
+initialize missing storage; only exact Retain may do so. Rename and association
+mutations share a worker-local exclusion through the actual transaction terminal
+event. A final review repair clears every previous Inspect result after Retain or
+Forget, so each later `present → Forget` or `absent → Prepare` path requires a
+fresh explicit readback.
+
+The final relevant matrix passes 95 files with one skipped and 2,382 tests with
+two skipped. TypeScript, formatting, Idea Threads validation, production build
+and package checks pass. Lint has zero errors and the same 55 pre-existing
+warning-level notices. Two independent reviews report `ready` after the UI
+readback repair and wiring-only file extraction.
+
+The serial all-files run passed 459 files / 14,321 tests with one file and three
+tests skipped. One unrelated synthetic provider lifecycle harness emitted an
+empty receipt under the combined run and failed its JSON parse; the exact
+harness then passed 65/65 in isolation. Exact-head CI remains the authoritative
+coverage gate rather than reclassifying that resource-contention failure.
+
+Fresh `dist` contains 79 files / 6,563,490 bytes; the private schema/database
+literals occur only in the worker bundle and permissions are unchanged. The
+2,921,549-byte ZIP has SHA-256
+`5a470f9a4b4dc480c740decd453da6707bea59f153b4d42f4384249af4363199`;
+all 79 entries match `dist` by path, length and SHA-256. No installed/native
+storage or fresh provider observation is claimed yet.
+
+This slice launches no observation or provider request. If installed retention
+has no eligible same-worker receipt, one fresh ADR-097 observation requires its
+own explicit authorization. Before the association becomes a dependency of
+catalog admission or update discovery, a separate private export-only recovery
+artifact remains required.
+
 ## Claude/DeepSeek aggregate provider budget — merged
 
 PR 107 merged reviewed head `dbab233` as `acccd3b` and addresses the current-main

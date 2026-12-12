@@ -60,6 +60,7 @@ export type PrivateRequestScopeReceipt = ScopeIdentity & {
   readonly outcome: Observed | NotObserved;
 };
 export type ScopeSessionRecord = ActiveScopeLease | PrivateRequestScopeReceipt;
+export type LiveObservedScopeReceipt = PrivateRequestScopeReceipt & { readonly outcome: Observed };
 
 const IDENTITY = ['schema', 'kind', 'runId', 'startedAt', 'deadlineAt'];
 const INVALID = 'invalid request-scope lease';
@@ -210,6 +211,8 @@ export function finalScopeReceipt(
 }
 
 type Storage = Pick<chrome.storage.StorageArea, 'get' | 'set'>;
+// This witness is not rehydrated after worker restart. It is not the public session view.
+const liveObserved = new WeakMap<Storage, LiveObservedScopeReceipt>();
 
 export class RequestScopeSession {
   constructor(private readonly storage: Storage) {}
@@ -232,13 +235,33 @@ export class RequestScopeSession {
       throw 'superseded request-scope lease';
   }
 
+  async retainableObservation(
+    expected?: LiveObservedScopeReceipt
+  ): Promise<LiveObservedScopeReceipt | undefined> {
+    const live = liveObserved.get(this.storage);
+    if (!live || (expected && live !== expected)) return;
+    try {
+      await this.assertCurrent(live);
+    } catch (error) {
+      if (liveObserved.get(this.storage) === live) liveObserved.delete(this.storage);
+      throw error;
+    }
+    if (liveObserved.get(this.storage) === live) return live;
+  }
+
   /** Only the shared flight holder writes. Build a final outcome after exact generation revalidation. */
   async replace(
     expected: ScopeSessionRecord | undefined,
     next: () => ScopeSessionRecord
   ): Promise<void> {
     await this.assertCurrent(expected);
-    await this.storage.set({ [REQUEST_SCOPE_SESSION_KEY]: snapshotScopeRecord(next()) });
+    const record = snapshotScopeRecord(next());
+    liveObserved.delete(this.storage);
+    await this.storage.set({ [REQUEST_SCOPE_SESSION_KEY]: record });
+    if (record.phase === 'final' && record.outcome.status === 'observed') {
+      Object.freeze(record.outcome);
+      liveObserved.set(this.storage, Object.freeze(record) as LiveObservedScopeReceipt);
+    }
   }
 }
 

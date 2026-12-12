@@ -5,6 +5,7 @@
 
 import { routeAccountCatalogMessage } from './account-catalog-routes';
 import { routeChatGptLocalSlots } from './chatgpt-local-slots-route';
+import { routeChatGptLocalScopeBinding } from './chatgpt-local-scope-binding-route';
 import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeClaudeCandidate } from './claude-candidate-route';
 import { routeClaudeManual } from './claude-manual-route';
@@ -387,6 +388,8 @@ chrome.runtime.onMessage.addListener(
     if (manualTransport !== undefined) return manualTransport;
     const localSlots = routeChatGptLocalSlots(message, entryAction, sender, sendResponse);
     if (localSlots !== undefined) return localSlots;
+    const scopeBinding = routeChatGptLocalScopeBinding(message, entryAction, sender, sendResponse);
+    if (scopeBinding !== undefined) return scopeBinding;
     const slotPreview = routeSlotPreview(message, entryAction, sender, sendResponse);
     if (slotPreview !== undefined) return slotPreview;
     if (entryAction?.value === 'probeChatGptScopeSchema') {

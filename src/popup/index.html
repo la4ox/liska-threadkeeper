@@ -213,6 +213,92 @@
               </button>
             </div>
             <p class="help" id="chatgptLocalSlotStatus" role="status" aria-live="polite"></p>
+            <div class="chatgpt-binding-tool" id="chatgptLocalScopeBinding" hidden>
+              <h3 data-i18n="chatgptBindingHeading">Local request-scope association</h3>
+              <p class="help" id="chatgptLocalScopeBindingHelp" data-i18n="chatgptBindingHelp">
+                Retention keeps a durable local pseudonym from one observed ChatGPT request. The
+                same input is linkable across runs and installations. Anyone with the stored
+                pseudonym can check guesses offline. The raw header value is not retained. Scope
+                binding, account/principal and response owner remain unresolved. No sync, update
+                discovery or automatic backup.
+              </p>
+              <div class="catalog-actions">
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalScopeBindingInspect"
+                  type="button"
+                  data-i18n="chatgptBindingInspect"
+                  disabled
+                >
+                  Inspect association
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalScopeBindingForget"
+                  type="button"
+                  data-i18n="chatgptBindingForget"
+                  aria-describedby="chatgptLocalScopeBindingForgetHelp"
+                  disabled
+                >
+                  Forget association
+                </button>
+              </div>
+              <p
+                class="help"
+                id="chatgptLocalScopeBindingForgetHelp"
+                data-i18n="chatgptBindingForgetHelp"
+              >
+                Forget removes only the local association. It leaves the slot and archives
+                untouched.
+              </p>
+              <label for="chatgptLocalScopeBindingAcknowledgement">
+                <input
+                  id="chatgptLocalScopeBindingAcknowledgement"
+                  type="checkbox"
+                  aria-describedby="chatgptLocalScopeBindingHelp"
+                  disabled
+                />
+                <span data-i18n="chatgptBindingAcknowledge">
+                  I understand the linkability and want to keep this pseudonym locally.
+                </span>
+              </label>
+              <p
+                class="help"
+                id="chatgptLocalScopeBindingPrepareHelp"
+                data-i18n="chatgptBindingPrepareHelp"
+              >
+                Inspect, acknowledge, then prepare an existing observation. Preparing does not save
+                it or start an observation.
+              </p>
+              <div class="catalog-actions">
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalScopeBindingPrepare"
+                  type="button"
+                  data-i18n="chatgptBindingPrepare"
+                  aria-describedby="chatgptLocalScopeBindingPrepareHelp"
+                  disabled
+                >
+                  Prepare retention
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="chatgptLocalScopeBindingRetain"
+                  type="button"
+                  data-i18n="chatgptBindingRetain"
+                  aria-describedby="chatgptLocalScopeBindingHelp"
+                  disabled
+                >
+                  Retain locally
+                </button>
+              </div>
+              <p
+                class="help"
+                id="chatgptLocalScopeBindingStatus"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </div>
           </div>
         </section>
 

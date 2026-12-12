@@ -38,6 +38,57 @@
   "chatgptSlotsReadbackMismatch": {
     "message": "The local slot does not match the requested change."
   },
+  "chatgptBindingHeading": { "message": "Local request-scope association" },
+  "chatgptBindingHelp": {
+    "message": "Retention keeps a durable local pseudonym from one observed ChatGPT request. The same input is linkable across runs and installations. Anyone with the stored pseudonym can check guesses offline. The raw header value is not retained. Scope binding, account/principal and response owner remain unresolved. No sync, update discovery or automatic backup."
+  },
+  "chatgptBindingInspect": { "message": "Inspect association" },
+  "chatgptBindingForget": { "message": "Forget association" },
+  "chatgptBindingForgetHelp": {
+    "message": "Forget removes only the local association. It leaves the slot and archives untouched."
+  },
+  "chatgptBindingAcknowledge": {
+    "message": "I understand the linkability and want to keep this pseudonym locally."
+  },
+  "chatgptBindingPrepareHelp": {
+    "message": "Inspect, acknowledge, then prepare an existing observation. Preparing does not save it or start an observation."
+  },
+  "chatgptBindingPrepare": { "message": "Prepare retention" },
+  "chatgptBindingRetain": { "message": "Retain locally" },
+  "chatgptBindingWorking": { "message": "Checking the local association…" },
+  "chatgptBindingInspectFirst": {
+    "message": "Inspect this slot before preparing or forgetting an association."
+  },
+  "chatgptBindingAbsent": { "message": "No local association for this slot." },
+  "chatgptBindingPresent": {
+    "message": "A local association is retained. The pseudonym stays hidden."
+  },
+  "chatgptBindingPrepared": {
+    "message": "This observation is ready for one local retention click."
+  },
+  "chatgptBindingRetained": { "message": "Local association retained." },
+  "chatgptBindingUnchanged": { "message": "The exact local association was already retained." },
+  "chatgptBindingForgotten": {
+    "message": "Local association removed. The slot and archives are unchanged."
+  },
+  "chatgptBindingConflict": {
+    "message": "A different association is retained for this slot. Nothing was replaced."
+  },
+  "chatgptBindingEvidenceUnavailable": {
+    "message": "No eligible, closed observation is available in this worker."
+  },
+  "chatgptBindingPrepareAgain": {
+    "message": "The preparation expired or the evidence changed. Nothing was retained by this attempt. Prepare again if appropriate."
+  },
+  "chatgptBindingSlotChanged": {
+    "message": "The local slot changed. Refresh the slot list and select it again."
+  },
+  "chatgptBindingUnknown": {
+    "message": "The change could not be confirmed. Inspect this slot to read its current association state. Nothing will retry automatically."
+  },
+  "chatgptBindingStopped": {
+    "message": "The action stopped. No local association change was confirmed."
+  },
   "settings_recordCandidate": { "message": "Record candidate only" },
   "settings_recordCandidateHelp": {
     "message": "One fresh candidate can be recorded locally. This saves a decision, not the conversation. Closing after dispatch may lose the receipt even if saved. No retry or export."

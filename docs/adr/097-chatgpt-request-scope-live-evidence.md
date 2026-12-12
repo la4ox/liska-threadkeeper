@@ -192,6 +192,11 @@ reports only fixed wording such as “Request scope observed; pseudonym hidden;
 response owner unresolved” and bounded lifecycle status. Reopening the popup
 reads or reconciles the exact lease without a retry.
 
+[ADR-106](106-chatgpt-local-request-scope-association.md) later authorizes one
+separate, explicitly consented retention action. It does not change this
+observer: an ADR-097 run still never writes durable pseudonym state by itself,
+and its public view remains digest-free.
+
 ### Lifecycle, leases and cleanup
 
 Reuse the narrow interactive lifecycle and ownership rules of ADR-092/093:

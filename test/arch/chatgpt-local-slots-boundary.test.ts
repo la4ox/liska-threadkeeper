@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 const read = (path: string) => readFileSync(path, 'utf8');
 const contract = 'src/lib/chatgpt-local-slot-contract.ts';
 const popup = 'src/popup/chatgpt-local-slots.ts';
+const popupIntegration = 'src/popup/chatgpt-local-slot-controls.ts';
 const route = 'src/background/chatgpt-local-slots-route.ts';
 const storage = 'src/chatgpt-local-slots';
 const actions = ['listChatGptLocalSlots', 'createChatGptLocalSlot', 'renameChatGptLocalSlot'];
@@ -55,8 +56,10 @@ it('keeps the isolated registry, popup and route on a closed import allowlist', 
       '../chatgpt-local-slots/registry',
       '../lib/chatgpt-local-slot-contract',
       './catalog-popup-channel',
+      './chatgpt-local-mutation-flight',
     ],
     [popup]: ['../lib/chatgpt-local-slot-contract', '../lib/i18n'],
+    [popupIntegration]: ['./chatgpt-local-scope-binding', './chatgpt-local-slots'],
   };
   for (const [file, specifiers] of Object.entries(allowed))
     expect(imports(file), file).toEqual(specifiers.sort());

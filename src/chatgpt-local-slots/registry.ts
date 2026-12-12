@@ -58,12 +58,14 @@ export function runLocalSlotRequest(
 export function runLocalSlotRequest(
   request: LocalSlotMutation,
   factory?: IDBFactory,
-  timeoutMs?: number
+  timeoutMs?: number,
+  terminal?: () => void
 ): Promise<LocalSlotMutationResult>;
 export async function runLocalSlotRequest(
   request: LocalSlotRequest,
   factory?: IDBFactory,
-  timeoutMs = STORAGE_TIMEOUT_MS
+  timeoutMs = STORAGE_TIMEOUT_MS,
+  terminal?: () => void
 ): Promise<LocalSlotInventory | LocalSlotMutationResult> {
   let db: IDBDatabase | undefined;
   try {
@@ -96,7 +98,8 @@ export async function runLocalSlotRequest(
         if (plan.operation) write(plan.operation, request.slotId, plan.bytes);
         return plan.result;
       },
-      localSlotMutation
+      localSlotMutation,
+      terminal
     );
   } catch (error) {
     const code = storageCode(error, 'unavailable');

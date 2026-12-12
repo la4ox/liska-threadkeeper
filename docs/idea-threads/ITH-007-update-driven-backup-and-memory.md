@@ -3393,6 +3393,70 @@ tail.
 Trigger: satisfied by exact-head repository gates, installed explicit export,
 independent capsule byte/hash inspection and unchanged source-record evidence.
 
+### E118 — Durable local ChatGPT pseudonym retention is explicitly accepted
+
+The user explicitly accepted durable local retention of ADR-096's deliberately
+linkable request-scope pseudonym on 2026-12-12. The accepted wording keeps the
+raw header transient, account/principal/response owner unresolved and every
+catalog, capture, update-discovery and scheduler authority closed. It also
+requires explicit Inspect/Forget and a later private export-only backup before
+the association becomes an operational dependency.
+
+Current code mapping rules out extending the strict five-field local-slot `/1`
+record or its one-store database. ADR-097's existing public action also cannot be
+reinterpreted: it explicitly forbids durable receipt storage and a worker restart
+cannot reconstruct its private success evidence.
+
+### D70 — Keep one immutable association in a sibling database
+
+Adopt ADR-106: bind one canonical request-scope association to the immutable
+ChatGPT local slot ID in a separate rollback-isolated database. Retain only from
+an exact same-worker final observed-and-closed receipt through a short-lived
+two-step consent handle. Exact equality is idempotent; a different key conflicts
+and cannot silently rebind. Rename follows the slot ID, while Inspect/Forget
+remain digest-free and affect no archive.
+
+Evidence: E91, E111, E113, E115, E117, E118
+
+### E119 — The local association implementation preserves the authority boundary
+
+ADR-106 now has a separate canonical sibling registry, exact popup/worker route,
+same-worker-only private receipt witness, single-use expiring consent handle and
+explicit Inspect/Prepare/Retain/Forget controls. Existing ChatGPT slot bytes and
+ADR-097 observation behavior remain unchanged. The final UI does not infer a
+post-mutation state: every later action requires a fresh explicit Inspect.
+
+The focused final matrix passes 95 files with one skipped and 2,382 tests with
+two skipped. TypeScript, production build/package, format, Idea Threads and
+zero-error lint gates pass; two independent reviews report ready. Private binding
+literals occur only in the worker bundle and no manifest permission changed.
+Installed storage behavior and a fresh same-worker observation remain separate
+acceptance evidence.
+
+The all-files run passed 459 files / 14,321 tests, with one unrelated lifecycle
+harness later passing 65/65 in isolation after its aggregate-load receipt was
+empty. Exact-head CI remains the coverage authority.
+
+### T61 — Accept installed local ChatGPT scope association
+
+Implement ADR-106 without changing slot bytes or ADR-097 observation behavior.
+Require exact current-head repository gates, an installed absent/no-create
+check, one explicitly retained same-worker observation, reload persistence,
+Rename stability, exact Forget isolation and zero provider request from the
+retention actions themselves.
+
+Trigger: reviewed implementation is merged and an explicitly authorized fresh
+ADR-097 observation exists in the same worker when installed retention is tested.
+
+### T62 — Export the retained ChatGPT association before depending on it
+
+After T61, design one separately acknowledged private export-only artifact for
+the exact local slot plus association. Preserve canonical bytes and integrity
+checks without import, restore, catalog, update or execution authority.
+
+Trigger: T61 is accepted and the association is about to become an input to
+catalog admission or update discovery.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3651,6 +3715,11 @@ independent capsule byte/hash inspection and unchanged source-record evidence.
 - [decision] D68: preserve exact owner/paused-seed inputs outside browser storage before adding durable ChatGPT binding or scheduling
 - [decision] D69: accept the portable export boundary while keeping import, restore and execution separately gated
 - [tail] T60: completed private deterministic export-only pristine-owner capsule; import and execution remain separate
+- [evidence] E118: the user explicitly accepts durable local retention of the linkable ChatGPT request-scope pseudonym under unresolved-identity and no-authority limits #local-only
+- [decision] D70: store one immutable slot association in a separate database through same-worker two-step consent; different scope conflicts and cannot rebind
+- [evidence] E119: reviewed local association implementation keeps slot bytes and observer semantics unchanged, requires fresh Inspect after mutations and exposes no digest or wider authority #code
+- [tail] T61: accept installed local ChatGPT scope association without changing slot bytes or launching provider work from retention
+- [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
 
@@ -3812,3 +3881,6 @@ independent capsule byte/hash inspection and unchanged source-record evidence.
 - S148 — local receipt `LISKA-CLAUDE-OWNER-RECOVERY-IMPLEMENTATION-20261211`; visibility: local-only; exact three-record boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/import/execution authority only
 - S149 — [PR #188](https://github.com/la4ox/liska-threadkeeper/pull/188), exact reviewed head `f21000d`, merged main `2716022`; CI/Code/Security Review clean, zero threads and reviewed-head ancestry verified
 - S150 — local receipt `LISKA-CLAUDE-OWNER-RECOVERY-INSTALLED-20261211`; visibility: local-only; installed/rollback aggregate, explicit three-record save, independent hash booleans, byte-identical post-save preparation and zero provider/import/execution authority only
+- S151 — [ADR-106: Retain one explicit local ChatGPT request-scope association](../adr/106-chatgpt-local-request-scope-association.md), base main `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
+- S152 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-RETENTION-CONSENT-20261212`; visibility: local-only; explicit durable-retention acceptance, linkability disclosure, raw-value prohibition and zero catalog/update/scheduler authority only
+- S153 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-IMPLEMENTATION-20261212`; visibility: local-only; canonical storage/consent boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/catalog/update/scheduler authority only
