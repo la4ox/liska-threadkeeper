@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { JSDOM } from 'jsdom';
@@ -11,7 +11,6 @@ const worker = 'src/background/service-worker.ts';
 const route = 'src/background/chatgpt-local-scope-binding-route.ts';
 const orchestrator = 'src/background/chatgpt-local-scope-binding.ts';
 const flight = 'src/background/chatgpt-local-mutation-flight.ts';
-const popup = 'src/popup/chatgpt-local-scope-binding.ts';
 const popupIntegration = 'src/popup/chatgpt-local-slot-controls.ts';
 const contract = 'src/lib/chatgpt-local-scope-binding-contract.ts';
 const storeDir = 'src/chatgpt-local-scope-bindings';
@@ -37,7 +36,7 @@ function imports(file: string) {
   return specifiers.sort();
 }
 
-it('allows only the narrow popup/worker/store boundary and never provider dispatch', () => {
+it('keeps the dormant popup compatibility route exact and binding storage provider-free', () => {
   const allowed = {
     [worker]: ['routeChatGptLocalScopeBinding(message, entryAction, sender, sendResponse)'],
     [route]: [
@@ -58,8 +57,7 @@ it('allows only the narrow popup/worker/store boundary and never provider dispat
       './chatgpt-request-grammar-probe',
     ],
     [flight]: [],
-    [popup]: ['../lib/chatgpt-local-scope-binding-contract', '../lib/i18n'],
-    [popupIntegration]: ['./chatgpt-local-scope-binding', './chatgpt-local-slots'],
+    [popupIntegration]: ['./chatgpt-local-slots'],
     [`${storeDir}/codec.ts`]: [
       '../chatgpt-local-slots/codec',
       '../lib/account-slot-read-contract',
@@ -110,7 +108,7 @@ it('allows only the narrow popup/worker/store boundary and never provider dispat
 it('keeps canonical evidence private and adds no catalog, capture, update, scheduler or generic path', () => {
   const forbidden =
     /\bdigest\b|\bscopeKey\b|preimage|(?:LiveObservedScope|PrivateRequestScope)Receipt|chatgpt-interactive-request-scope-session/u;
-  for (const file of [route, popup, popupIntegration, contract, main])
+  for (const file of [route, popupIntegration, contract, main])
     expect(read(file), file).not.toMatch(forbidden);
   const externalImports: string[] = [];
   for (const file of readdirSync('src', { recursive: true, withFileTypes: true })) {
@@ -120,13 +118,20 @@ it('keeps canonical evidence private and adds no catalog, capture, update, sched
       !path.endsWith('.ts') ||
       path.startsWith(storeDir + '/') ||
       path === orchestrator ||
-      path === popup ||
       path === route
     )
       continue;
     if (/from [^;]*chatgpt-local-scope-bindings?\b/u.test(read(path))) externalImports.push(path);
   }
-  expect(externalImports.sort()).toEqual([worker, popupIntegration]);
+  // The separate extension page uses the public result codec; only its own worker
+  // route can borrow binding operations (not the store itself).
+  expect(externalImports.sort()).toEqual([
+    'src/background/backup-center-custody.ts',
+    'src/background/backup-center-route.ts',
+    worker,
+    'src/backup-center/controller.ts',
+    'src/lib/backup-center-contract.ts',
+  ]);
   expect(read('src/lib/messaging.ts')).not.toContain('ChatGptLocalScopeBinding');
   expect(read('src/lib/constants.ts')).not.toContain('ChatGptLocalScopeBinding');
   expect(manifest.permissions).toEqual([
@@ -139,53 +144,26 @@ it('keeps canonical evidence private and adds no catalog, capture, update, sched
   expect(JSON.stringify(manifest)).not.toContain('scope-binding');
 });
 
-it('ships disabled controls, an unchecked separate acknowledgement and exact EN/JA locale parity', () => {
+it('ships the Backup Center launcher and slot editor, never the older association panel', () => {
   const html = read('src/popup/index.html');
   const { document } = new JSDOM(html).window;
-  const panel = document.querySelector<HTMLElement>(
-    '#chatgptLocalSlots #chatgptLocalScopeBinding'
-  )!;
-  expect(panel.hidden).toBe(true);
-  expect(panel.querySelectorAll('button:disabled')).toHaveLength(4);
-  const check = panel.querySelector<HTMLInputElement>('input[type=checkbox]')!;
-  expect(check.disabled).toBe(true);
-  expect(check.checked).toBe(false);
-  expect(check.hasAttribute('checked')).toBe(false);
-  expect(panel.querySelector('[role=status]')?.getAttribute('aria-live')).toBe('polite');
-  const locale = (name: string) =>
-    JSON.parse(read(`src/_locales/${name}/messages.json`)) as Record<
-      string,
-      { message: string; placeholders?: unknown }
-    >;
-  const en = locale('en');
-  const ja = locale('ja');
-  const keys = (dict: typeof en) =>
-    Object.keys(dict)
-      .filter(key => key.startsWith('chatgptBinding'))
-      .sort();
-  const used = new Set<string>();
-  for (const element of panel.querySelectorAll('[data-i18n]')) {
-    const key = element.getAttribute('data-i18n')!;
-    expect(element.textContent?.trim().replace(/\s+/gu, ' '), key).toBe(en[key].message);
-    used.add(key);
-  }
-  for (const [, key, fallback] of read(popup).matchAll(/\b(chatgptBinding\w+):\s*'([^']+)'/gu)) {
-    expect(fallback, key).toBe(en[key].message);
-    used.add(key);
-  }
-  expect([...used].sort()).toEqual(keys(en));
-  expect(keys(ja)).toEqual(keys(en));
-  for (const key of keys(en)) {
-    expect(ja[key].message).toMatch(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u);
-    expect(ja[key].placeholders).toEqual(en[key].placeholders);
-  }
-  for (const disclosure of [
-    'durable local pseudonym',
-    'across runs and installations',
-    'guesses offline',
-    'raw header value is not retained',
-    'account/principal and response owner remain unresolved',
-    'No sync, update discovery or automatic backup',
+  const slots = document.querySelector('#chatgptLocalSlots')!;
+  expect([...slots.querySelectorAll('button')].map(button => button.id)).toEqual([
+    'openBackupCenter',
+    'chatgptLocalSlotCreate',
+    'chatgptLocalSlotRename',
+    'chatgptLocalSlotRefresh',
+  ]);
+  expect(slots.querySelector('[data-i18n="backupCenter_openHelp"]')?.textContent).toContain(
+    'local request-scope association'
+  );
+  for (const file of [
+    'src/popup/index.html',
+    'src/_locales/en/messages.json',
+    'src/_locales/ja/messages.json',
   ])
-    expect(en.chatgptBindingHelp.message).toContain(disclosure);
+    expect(read(file), file).not.toMatch(
+      /chatgptBinding|chatgptLocalScopeBinding|Prepare retention|保存を準備/u
+    );
+  expect(existsSync('src/popup/chatgpt-local-scope-binding.ts')).toBe(false);
 });

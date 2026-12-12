@@ -252,16 +252,19 @@ export class RequestScopeSession {
   /** Only the shared flight holder writes. Build a final outcome after exact generation revalidation. */
   async replace(
     expected: ScopeSessionRecord | undefined,
-    next: () => ScopeSessionRecord
-  ): Promise<void> {
+    next: () => ScopeSessionRecord,
+    popupWitness = true
+  ): Promise<ScopeSessionRecord> {
     await this.assertCurrent(expected);
     const record = snapshotScopeRecord(next());
     liveObserved.delete(this.storage);
     await this.storage.set({ [REQUEST_SCOPE_SESSION_KEY]: record });
     if (record.phase === 'final' && record.outcome.status === 'observed') {
       Object.freeze(record.outcome);
-      liveObserved.set(this.storage, Object.freeze(record) as LiveObservedScopeReceipt);
+      Object.freeze(record);
+      if (popupWitness) liveObserved.set(this.storage, record as LiveObservedScopeReceipt);
     }
+    return record;
   }
 }
 

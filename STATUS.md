@@ -380,11 +380,91 @@ literals occur only in the worker bundle and permissions are unchanged. The
 all 79 entries match `dist` by path, length and SHA-256. No installed/native
 storage or fresh provider observation is claimed yet.
 
+### Installed checkpoint — retain/readback, Rename and Forget isolation proven
+
+On 2026-12-13 the reviewed PR #190 head `352e991` was already merged as
+`79850f9`. The installed Comet tree and reviewed `dist` each contained 79 files
+and 6,563,490 bytes with zero path/length/SHA-256 differences. Before Retain,
+the extension-origin IndexedDB files contained no physical match for the
+binding database name after slot inventory and explicit absent Inspect.
+
+One separately authorized fresh ADR-097 observation returned only the
+digest-free public receipt `Request scope observed; pseudonym hidden; response
+owner unresolved.` Its temporary tab appeared and closed without Show more or
+retry. Explicit slot selection, absent Inspect, acknowledgement, Prepare and
+Retain then produced `Local association retained`; the binding database name
+appeared physically only after Retain, and a separate keyboard-driven Inspect
+reported `A local association is retained. The pseudonym stays hidden.` The
+presentation label was changed and restored through normal Rename actions;
+fresh Inspect still reported the association present. No private label, digest,
+scope key or slot/session identifier is recorded here.
+
+This is a partial installed checkpoint, not final acceptance. Exact
+action-time-confirmed Forget removed only the association; its mutation receipt
+reported that the slot and archives were unchanged, and a separate Inspect then
+reported no local association. By the time the explicit re-retain path reached
+Prepare, the current worker no longer held an eligible closed observation, so it
+stopped `evidence-unavailable` without writing or retrying. The association is
+currently absent. One separately authorized fresh observation,
+re-retain/readback and extension reload persistence remain open. The only
+provider tab belonged to the earlier authorized observation; the retention,
+Rename and Forget actions launched none. Local
+receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`
+stores only these safe aggregates and nonclaims.
+
 This slice launches no observation or provider request. If installed retention
 has no eligible same-worker receipt, one fresh ADR-097 observation requires its
 own explicit authorization. Before the association becomes a dependency of
 catalog admission or update discovery, a separate private export-only recovery
 artifact remains required.
+
+## ChatGPT private Backup Center custody — implementation ready
+
+Two further separately authorized installed observations each reached the
+public digest-free `observed` receipt and cleaned their temporary tab, but the
+worker-private witness disappeared before the later popup Prepare action. Both
+attempts stopped `evidence-unavailable` without retaining or retrying. Together
+with the earlier post-Forget stop, this proves that faster popup navigation is
+not a reliable Manifest V3 consent transport. The local association remains
+absent.
+
+[ADR-107](docs/adr/107-private-backup-center-scope-custody.md) replaces only
+that transport. A trusted popup action opens an exact private extension page
+from the active ChatGPT source. The page lists existing local slots read-only
+and requires explicit Inspect, acknowledgement, one bounded observation and a
+separate Retain click. It holds only an opaque one-shot capsule in private
+module memory; no digest, scope key or raw input enters page UI, DOM, URL,
+history, logs or exports. A session-only commitment binds the capsule to the
+exact page document/tab, source, slot revision, observation generation and
+expiry, plus a nonce-salted proof of the exact source URL without storing that
+URL, so a replacement worker can validate it. The commitment is consumed
+before the source is reread and before the unchanged binding transaction;
+sources already closed, moved, discarded, loading, unsupported or at a
+different URL, plus page reload/replacement, copying, expiry, generation change
+and replay fail closed. A completed same-URL source reload may be
+indistinguishable once loading ends, and the final tab snapshot cannot be held
+atomically through the later IndexedDB commit.
+
+The implementation adds no manifest permission or web-accessible resource and
+does not widen the public observer or dormant compatibility worker route. The
+old popup association panel/controller is removed, leaving Backup Center as the
+only visible association workflow. Existing binding bytes, equality/conflict
+behavior, Rename exclusion, transaction-terminal truth and binding-only Forget
+remain unchanged. Retain itself still launches no provider request and grants
+no catalog, capture, update, export, sync or scheduler authority.
+
+Focused parent verification passed 8 files / 259 tests; independent final review
+ran 9 files / 263 tests and reported `ready`. TypeScript, production build,
+service-worker runtime closure, formatting and `git diff --check` pass. Lint has
+zero errors and the repository's existing 55 warnings. The earlier pre-review-fix
+all-files run is not treated as current-head evidence; exact-head CI remains the
+whole-repository gate.
+
+Installed acceptance is still separate. It requires the reviewed build, one
+explicitly authorized fresh observation through Backup Center, deliberate
+worker inactivity without reloading the extension/page, Retain and present
+readback, exact Forget/absent isolation and proof that Retain opened no provider
+tab. No such installed result is claimed yet.
 
 ## Claude/DeepSeek aggregate provider budget — merged
 

@@ -1,6 +1,6 @@
 # ADR-106: Retain one explicit local ChatGPT request-scope association
 
-- Status: Implemented and locally reviewed; installed retention pending
+- Status: Implemented and reviewed; binding/storage boundary retained, same-worker consent transport superseded by ADR-107 after installed liveness failure
 - Date: 2026-12-12
 - Base main: `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
 - Scope: durable local retention of one accepted ADR-096 request-scope pseudonym beside one explicitly selected existing ChatGPT local slot; no account identity, catalog, capture, update-discovery, export, execution or scheduler authority
@@ -183,6 +183,58 @@ manifest permissions are unchanged. The 2,921,549-byte ZIP has SHA-256
 and all 79 entries match `dist` by path, length and SHA-256. No installed/native
 storage or fresh provider observation is claimed yet.
 
+## Installed checkpoint — partial acceptance
+
+PR #190 merged the exact reviewed head `352e991` as `79850f9`. On 2026-12-13
+the installed Comet tree matched reviewed `dist` across all 79 files and
+6,563,490 bytes by path, length and SHA-256. Extension-origin storage had no
+physical binding-database-name match after slot inventory and an explicit
+absent Inspect.
+
+One separately authorized fresh ADR-097 observation reached the public
+digest-free `observed` receipt and cleaned its temporary tab without Show more
+or retry. The normal selected-slot sequence then reached absent Inspect,
+acknowledgement, Prepare, Retain and an independent present Inspect. A real
+presentation-only Rename and restoration preserved present Inspect state. The
+only provider tab belonged to the separate observation; association and Rename
+actions launched none. These facts do not strengthen the unresolved identity,
+response-owner, wire-byte, list-completeness or continuity claims.
+
+Action-time-confirmed Forget then reported that only the association was
+removed, leaving the slot and archives unchanged. A separate Inspect reported
+the association absent. The immediately attempted explicit re-retain path
+stopped at Prepare with `evidence-unavailable`: the current worker no longer
+held an eligible closed observation, and no write or automatic retry occurred.
+The association is currently absent.
+
+Final installed acceptance is still open. It requires a separately authorized
+fresh observation, re-retain/readback and extension reload persistence. The
+partial local receipt is
+`LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; it stores
+only safe aggregates and no label, digest, scope key or local identifier.
+
+Two further separately authorized fresh observations each reached the public
+digest-free success receipt and cleaned the temporary tab. In both attempts the
+worker-private witness disappeared before the later popup Prepare action, which
+stopped `evidence-unavailable` without a write or retry. This repeated installed
+failure rejects faster clicking as an acceptance strategy. ADR-107 supersedes
+only this same-worker consent transport; the sibling binding database, canonical
+record, Inspect/Forget behavior and every nonclaim in this ADR remain in force.
+
+## Superseded consent transport
+
+[ADR-107](107-private-backup-center-scope-custody.md) moves explicit observation
+and Retain into one exact private extension document. The page holds only an
+opaque, document-bound, single-use capsule; a session commitment allows a
+replacement worker to validate that capsule against the exact final generation.
+No pseudonym is exposed to page code, and reload/navigation/expiry still fail
+closed. Installed acceptance now follows ADR-107 rather than requiring an
+impractically same-worker popup sequence.
+
+The old popup association panel/controller is no longer shipped. Its exact
+worker route remains only as dormant compatibility code; Backup Center is the
+single user-facing retention path.
+
 ## Acceptance
 
 - Existing local-slot canonical bytes, create/rename/revision behavior and
@@ -191,18 +243,23 @@ storage or fresh provider observation is claimed yet.
   complete inventory; nonmutating paths do not create the database.
 - Retain-only initialization, exact idempotence, different-value conflict,
   transaction-terminal truth and fail-closed corruption/fault behavior pass.
-- Only a same-worker exact final observed-and-closed receipt can mint a handle;
-  restart, replacement, stopped/interrupted/blocked/malformed evidence, expiry
-  and handle reuse stop.
-- Trusted two-step consent freezes selection and revision before awaits; Rename,
-  selection, acknowledgement and lifecycle races cannot silently retarget.
+- The historical popup implementation permits only a same-worker exact final
+  observed-and-closed receipt to mint its handle; restart, replacement,
+  stopped/interrupted/blocked/malformed evidence, expiry and handle reuse stop.
+  ADR-107 supersedes that liveness requirement with an exact private-document
+  capsule and restart-stable single-use commitment.
+- Both consent contracts freeze selection and revision before awaits; ADR-107
+  additionally binds the page document and source. Rename, selection,
+  acknowledgement and lifecycle races cannot silently retarget.
 - Inspect and Forget are digest-free, existing-only and affect no slot/archive;
   uncertain outcomes require readback without retry.
 - Public/runtime closure contains no pseudonym consumer in catalog, capture,
   update, scheduler, export or generic execution paths and adds no permission.
-- Installed acceptance proves absent prepare/cancel creates no binding database,
-  one explicit retain survives reload, Rename preserves the association, Forget
-  removes only it, and retention itself creates no provider request or tab.
+- Installed acceptance now follows ADR-107: absent Inspect/Observe without
+  Retain creates no binding database, one explicit page-held capsule survives
+  worker replacement and Retain survives extension reload, Rename preserves the
+  association, Forget removes only it, and Retain itself creates no provider
+  request or tab.
 
 The required fresh observation, private association export and any later
 catalog/update use are separate explicit tails.

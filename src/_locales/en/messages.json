@@ -38,57 +38,16 @@
   "chatgptSlotsReadbackMismatch": {
     "message": "The local slot does not match the requested change."
   },
-  "chatgptBindingHeading": { "message": "Local request-scope association" },
-  "chatgptBindingHelp": {
-    "message": "Retention keeps a durable local pseudonym from one observed ChatGPT request. The same input is linkable across runs and installations. Anyone with the stored pseudonym can check guesses offline. The raw header value is not retained. Scope binding, account/principal and response owner remain unresolved. No sync, update discovery or automatic backup."
-  },
-  "chatgptBindingInspect": { "message": "Inspect association" },
-  "chatgptBindingForget": { "message": "Forget association" },
-  "chatgptBindingForgetHelp": {
+  "backupCenter_association": { "message": "Local request-scope association" },
+  "backupCenter_inspectAction": { "message": "Inspect association" },
+  "backupCenter_forget": { "message": "Forget association" },
+  "backupCenter_forgetHelp": {
     "message": "Forget removes only the local association. It leaves the slot and archives untouched."
   },
-  "chatgptBindingAcknowledge": {
+  "backupCenter_acknowledge": {
     "message": "I understand the linkability and want to keep this pseudonym locally."
   },
-  "chatgptBindingPrepareHelp": {
-    "message": "Inspect, acknowledge, then prepare an existing observation. Preparing does not save it or start an observation."
-  },
-  "chatgptBindingPrepare": { "message": "Prepare retention" },
-  "chatgptBindingRetain": { "message": "Retain locally" },
-  "chatgptBindingWorking": { "message": "Checking the local association…" },
-  "chatgptBindingInspectFirst": {
-    "message": "Inspect this slot before preparing or forgetting an association."
-  },
-  "chatgptBindingAbsent": { "message": "No local association for this slot." },
-  "chatgptBindingPresent": {
-    "message": "A local association is retained. The pseudonym stays hidden."
-  },
-  "chatgptBindingPrepared": {
-    "message": "This observation is ready for one local retention click."
-  },
-  "chatgptBindingRetained": { "message": "Local association retained." },
-  "chatgptBindingUnchanged": { "message": "The exact local association was already retained." },
-  "chatgptBindingForgotten": {
-    "message": "Local association removed. The slot and archives are unchanged."
-  },
-  "chatgptBindingConflict": {
-    "message": "A different association is retained for this slot. Nothing was replaced."
-  },
-  "chatgptBindingEvidenceUnavailable": {
-    "message": "No eligible, closed observation is available in this worker."
-  },
-  "chatgptBindingPrepareAgain": {
-    "message": "The preparation expired or the evidence changed. Nothing was retained by this attempt. Prepare again if appropriate."
-  },
-  "chatgptBindingSlotChanged": {
-    "message": "The local slot changed. Refresh the slot list and select it again."
-  },
-  "chatgptBindingUnknown": {
-    "message": "The change could not be confirmed. Inspect this slot to read its current association state. Nothing will retry automatically."
-  },
-  "chatgptBindingStopped": {
-    "message": "The action stopped. No local association change was confirmed."
-  },
+  "backupCenter_retain": { "message": "Retain locally" },
   "settings_recordCandidate": { "message": "Record candidate only" },
   "settings_recordCandidateHelp": {
     "message": "One fresh candidate can be recorded locally. This saves a decision, not the conversation. Closing after dispatch may lose the receipt even if saved. No retry or export."
@@ -2118,5 +2077,98 @@
   },
   "recovery_downloadUnknown": {
     "message": "Download outcome is unknown. Check browser Downloads. No retry was made."
+  },
+  "backupCenter_open": {
+    "message": "Open Backup Center"
+  },
+  "backupCenter_openHelp": {
+    "message": "Manage local request-scope associations in Backup Center. Open it from an active ChatGPT tab."
+  },
+  "backupCenter_openFailed": {
+    "message": "Backup Center could not open."
+  },
+  "backupCenter_title": {
+    "message": "Backup Center"
+  },
+  "backupCenter_localOnly": {
+    "message": "ChatGPT · Local only"
+  },
+  "backupCenter_disclosure": {
+    "message": "This page temporarily holds a one-time confirmation in memory. Retaining saves a durable local pseudonym: the same input is linkable across runs and installations, and someone with the pseudonym can check guesses offline. The raw header is not retained. Account identity and response owner remain unresolved. This does not authorize backup, updates, export or sync."
+  },
+  "backupCenter_observe": {
+    "message": "Observe & prepare"
+  },
+  "backupCenter_sourceRequired": {
+    "message": "Open Backup Center from the Liska popup on an active ChatGPT tab."
+  },
+  "backupCenter_loading": {
+    "message": "Reading local slots…"
+  },
+  "backupCenter_inventoryUnavailable": {
+    "message": "The local slots or ChatGPT source could not be verified. Open Backup Center again from ChatGPT."
+  },
+  "backupCenter_empty": {
+    "message": "No local slots yet. Create a slot in the Liska popup, then reopen Backup Center."
+  },
+  "backupCenter_pick": {
+    "message": "Select an existing local slot."
+  },
+  "backupCenter_inspect": {
+    "message": "Inspect this slot before preparing or forgetting an association."
+  },
+  "backupCenter_inspecting": {
+    "message": "Reading this slot’s association…"
+  },
+  "backupCenter_absent": {
+    "message": "No association. Acknowledge the terms to observe and prepare."
+  },
+  "backupCenter_present": {
+    "message": "This slot already has a local association."
+  },
+  "backupCenter_readUnavailable": {
+    "message": "The association could not be read."
+  },
+  "backupCenter_observing": {
+    "message": "Observing once in a temporary ChatGPT tab. Nothing has been retained."
+  },
+  "backupCenter_observationFailed": {
+    "message": "No confirmation was delivered. Nothing has been retained. Inspect before trying again."
+  },
+  "backupCenter_prepared": {
+    "message": "Observation finished and the temporary tab closed. Retain locally within one minute, or leave without saving."
+  },
+  "backupCenter_expired": {
+    "message": "The confirmation expired. Inspect before starting a new observation."
+  },
+  "backupCenter_retaining": {
+    "message": "Saving the local association…"
+  },
+  "backupCenter_retained": {
+    "message": "Association retained locally."
+  },
+  "backupCenter_unchanged": {
+    "message": "The same association is already stored. Nothing was changed."
+  },
+  "backupCenter_conflict": {
+    "message": "This slot has a different association. Nothing was replaced. Inspect it again."
+  },
+  "backupCenter_full": {
+    "message": "The local association store is full. Nothing was added."
+  },
+  "backupCenter_writeStopped": {
+    "message": "The change did not complete. Inspect the association again."
+  },
+  "backupCenter_writeUnknown": {
+    "message": "The outcome is unknown. Inspect the association to check what was saved. No retry was made."
+  },
+  "backupCenter_forgetting": {
+    "message": "Removing only the local association…"
+  },
+  "backupCenter_forgotten": {
+    "message": "No association remains for this slot. The slot and archives were not changed."
+  },
+  "backupCenter_slotChanged": {
+    "message": "The selected slot changed. Reopen Backup Center to read the current slots."
   }
 }

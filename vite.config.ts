@@ -93,6 +93,7 @@ export default defineConfig(({ command }) => {
       modulePreload: false,
       rollupOptions: {
         input: {
+          backupCenter: resolve(import.meta.dirname, 'src/backup-center/index.html'),
           offscreen: resolve(import.meta.dirname, 'src/offscreen/offscreen.html'),
           textPreview: resolve(import.meta.dirname, 'src/text-preview/text-preview.html'),
           reconcile: resolve(import.meta.dirname, 'src/reconcile/index.html'),

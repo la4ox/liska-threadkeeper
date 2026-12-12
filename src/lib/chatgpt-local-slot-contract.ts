@@ -14,6 +14,22 @@ export interface ChatGptLocalSlot {
   readonly revision: number;
 }
 
+export function localSlotDisplayLabel(
+  slot: ChatGptLocalSlot,
+  slots: readonly ChatGptLocalSlot[]
+): string {
+  let length = 6;
+  while (
+    length < 32 &&
+    slots.some(
+      other =>
+        other.slotId !== slot.slotId && other.slotId.slice(-length) === slot.slotId.slice(-length)
+    )
+  )
+    length++;
+  return `${slot.label} · ${slot.slotId.slice(-length)}`;
+}
+
 export function newSlotId(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return SLOT_PREFIX + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');

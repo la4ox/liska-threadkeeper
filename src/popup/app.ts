@@ -7,6 +7,7 @@
  */
 
 import { AccountCatalog } from './account-catalog';
+import { setupBackupCenterLauncher } from './backup-center-launcher';
 import { ClaudeManualBaseline } from './claude-manual-baseline';
 import { setupChatGptLocalSlotControls } from './chatgpt-local-slot-controls';
 import { getSettingsOrThrow } from '../lib/storage';
@@ -259,6 +260,10 @@ export async function initPopup(): Promise<void> {
       getElement<HTMLElement>('chatGptRequestGrammarEvidence')
     );
     setupChatGptLocalSlotControls();
+    setupBackupCenterLauncher(
+      getElement<HTMLButtonElement>('openBackupCenter'),
+      getElement<HTMLElement>('backupCenterLaunchStatus')
+    );
     await accountCatalog.refresh();
     setupArchiveToolListeners();
     archiveToolsReady = true;

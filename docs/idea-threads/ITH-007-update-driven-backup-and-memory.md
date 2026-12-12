@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-11
+last_turn: 2026-12-13
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -3437,16 +3437,101 @@ The all-files run passed 459 files / 14,321 tests, with one unrelated lifecycle
 harness later passing 65/65 in isolation after its aggregate-load receipt was
 empty. Exact-head CI remains the coverage authority.
 
+### E120 — Installed Retain, Rename and Forget preserve their exact boundaries
+
+The exact PR #190 reviewed head was merged, and the installed Comet tree matched
+reviewed `dist` across 79 files and 6,563,490 bytes by path, length and SHA-256.
+Before Retain, extension-origin storage had no physical binding-database-name
+match after inventory and explicit absent Inspect.
+
+One separately authorized fresh ADR-097 observation returned only its
+digest-free public success receipt and cleaned the temporary tab without Show
+more or retry. The normal selected-slot sequence then reached absent Inspect,
+acknowledgement, Prepare, Retain and an independent present Inspect. A real
+presentation-only Rename and restoration preserved the present association.
+The only provider tab belonged to the separate observation; retention and
+Rename launched none. This evidence records no private label, digest, scope key
+or local identifier and proves no account identity, response ownership,
+wire-byte provenance, list completeness or continuity.
+
+After action-time confirmation, Forget reported only the association removed
+and explicitly left the slot and archives unchanged. A separate Inspect then
+reported the association absent. The explicit re-retain path stopped at Prepare
+with `evidence-unavailable` because the current worker no longer held an
+eligible closed observation. It wrote nothing, retried nothing and left the
+association absent. A new observation therefore remains a separate authorized
+action rather than an implicit recovery fallback.
+
+### E121 — Same-worker consent is not an installed liveness boundary
+
+Two further separately authorized fresh observations each reached the installed
+public digest-free success receipt and cleaned their temporary tab. Both later
+Prepare actions stopped `evidence-unavailable` because the worker-private
+witness had disappeared while control returned through the popup. Neither
+attempt wrote or retried, and the association remains absent.
+
+This does not weaken the observer or binding-storage evidence. It shows that
+the consent handoff depended on a Manifest V3 worker lifetime that ordinary UI
+navigation cannot reliably preserve.
+
+### X9 — Do not accept faster popup clicking as the retention protocol
+
+Repeating a provider observation and racing from its public receipt to Prepare
+can sometimes remain inside one worker, but it does not create a reproducible
+user contract and consumes new provider actions without improving evidence.
+
+Revisit when: never as an acceptance path; a diagnostic may still exercise the
+legacy same-worker route without becoming the recommended product flow.
+
+### D71 — Give one private Backup Center document opaque transient custody
+
+Adopt ADR-107. Open an exact private extension page from the active ChatGPT
+source, require existing-slot Inspect and acknowledgement before one explicit
+observation, and deliver only an opaque document-bound one-shot capsule. Keep
+the capsule in page-module memory and bind it through a session-only commitment
+to the exact final receipt, a nonce-salted exact-source proof, slot revision,
+page tab/document and expiry. A separate trusted Retain consumes the commitment,
+rereads the source and only then enters the unchanged binding transaction.
+Worker replacement is allowed; source disappearance or an observable
+window/URL/loading-state change, page reload/replacement, copying, generation
+change, expiry and replay are not. A completed same-URL source reload may be
+indistinguishable after loading ends, and the tab snapshot is not atomic with
+the later IndexedDB commit.
+
+Evidence: E118, E119, E120, E121
+
+### E122 — Backup Center custody is implemented without widening authority
+
+The candidate adds a CSP-closed private page, active-ChatGPT launcher, exact
+sender/document route, opaque capsule/commitment custody and lifecycle
+invalidation. The page never receives the digest; public observer/popup routes
+stay digest-free; the obsolete popup association controller is removed; manifest
+permissions and web-accessible resources are unchanged. Existing slot and
+binding bytes, transaction truth, Rename exclusion and Forget isolation remain
+in force.
+
+Focused parent verification passed 8 files / 259 tests, independent final
+review ran 9 files / 263 tests and reported ready, and
+TypeScript/build/runtime closure, format and zero-error lint gates pass. An
+earlier pre-review-fix all-files run is not current-head evidence; exact-head CI
+remains the whole-repository gate. Installed page/worker acceptance remains
+open.
+
 ### T61 — Accept installed local ChatGPT scope association
 
-Implement ADR-106 without changing slot bytes or ADR-097 observation behavior.
-Require exact current-head repository gates, an installed absent/no-create
-check, one explicitly retained same-worker observation, reload persistence,
-Rename stability, exact Forget isolation and zero provider request from the
-retention actions themselves.
+Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
+observation behavior. Require exact current-head repository gates, an installed
+absent/no-create check, one explicit Backup Center observation and prepared
+capsule, deliberate worker inactivity before Retain, present readback, extension
+reload persistence, Rename stability, exact Forget isolation and zero provider
+request from Retain itself.
 
-Trigger: reviewed implementation is merged and an explicitly authorized fresh
-ADR-097 observation exists in the same worker when installed retention is tested.
+Trigger: reviewed ADR-107 implementation is merged and the user explicitly
+authorizes one fresh installed observation from the private Backup Center.
+
+Status: repository implementation fulfilled by E122; installed acceptance
+remains open. E120 proves the binding/Rename/Forget boundary, while E121 rejects
+the same-worker popup transport that ADR-107 replaces.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3718,7 +3803,12 @@ catalog admission or update discovery.
 - [evidence] E118: the user explicitly accepts durable local retention of the linkable ChatGPT request-scope pseudonym under unresolved-identity and no-authority limits #local-only
 - [decision] D70: store one immutable slot association in a separate database through same-worker two-step consent; different scope conflicts and cannot rebind
 - [evidence] E119: reviewed local association implementation keeps slot bytes and observer semantics unchanged, requires fresh Inspect after mutations and exposes no digest or wider authority #code
-- [tail] T61: accept installed local ChatGPT scope association without changing slot bytes or launching provider work from retention
+- [evidence] E120: installed Retain/readback, Rename preservation and Forget/absent isolation passed; re-retain stopped evidence-unavailable after the private witness disappeared #live
+- [evidence] E121: two further installed observations succeeded publicly but their later same-worker Prepare lost eligibility, proving the popup handoff is not a reliable liveness boundary #live
+- [rejected] X9: do not make faster popup clicking or repeated provider observations the retention protocol
+- [decision] D71: use an exact private Backup Center document with opaque transient custody and restart-stable single-use commitment
+- [evidence] E122: the reviewed candidate preserves digest-free public routes and existing binding semantics while making Retain survive worker replacement #code
+- [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -3884,3 +3974,7 @@ catalog admission or update discovery.
 - S151 — [ADR-106: Retain one explicit local ChatGPT request-scope association](../adr/106-chatgpt-local-request-scope-association.md), base main `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
 - S152 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-RETENTION-CONSENT-20261212`; visibility: local-only; explicit durable-retention acceptance, linkability disclosure, raw-value prohibition and zero catalog/update/scheduler authority only
 - S153 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-IMPLEMENTATION-20261212`; visibility: local-only; canonical storage/consent boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/catalog/update/scheduler authority only
+- S154 — [PR #190](https://github.com/la4ox/liska-threadkeeper/pull/190), exact reviewed head `352e991`, merged main `79850f9`; CI completed successfully and reviewed-head ancestry is verified
+- S155 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; visibility: local-only; exact installed parity, one digest-free fresh observation, Retain/readback, Rename preservation, Forget/absent isolation, evidence-unavailable re-retain stop and pending fresh-observation/re-retain/readback/reload gates only
+- S156 — [ADR-107: Move ChatGPT scope retention to a private Backup Center](../adr/107-private-backup-center-scope-custody.md), base main `79850f988194e778c7759e9b6368c69e636eb9c4`
+- S157 — local receipt `LISKA-CHATGPT-BACKUP-CENTER-CUSTODY-IMPLEMENTATION-20261213`; visibility: local-only; repeated same-worker liveness failure, opaque capsule/commitment boundary, safe aggregate tests/build/review evidence and zero installed/catalog/update/scheduler authority only

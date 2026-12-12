@@ -59,7 +59,7 @@ it('keeps the isolated registry, popup and route on a closed import allowlist', 
       './chatgpt-local-mutation-flight',
     ],
     [popup]: ['../lib/chatgpt-local-slot-contract', '../lib/i18n'],
-    [popupIntegration]: ['./chatgpt-local-scope-binding', './chatgpt-local-slots'],
+    [popupIntegration]: ['./chatgpt-local-slots'],
   };
   for (const [file, specifiers] of Object.entries(allowed))
     expect(imports(file), file).toEqual(specifiers.sort());
