@@ -31,6 +31,7 @@ import {
   finalScopeReceipt,
   scopeIdentity,
   type ActiveScopeLease,
+  type LiveObservedScopeReceipt,
   type OwnedScopeTab,
   type ScopeIdentity,
   type ScopeSessionRecord,
@@ -135,7 +136,8 @@ class InteractiveRequestScopeRun {
   constructor(
     private readonly source: ChatGptRequestGrammarTarget,
     private readonly session: RequestScopeSession,
-    private readonly run: ScopeRun
+    private readonly run: ScopeRun,
+    private readonly popupWitness: boolean
   ) {
     this.lease = { ...run.id, phase: 'reserved' };
     this.marker = scopeMarker(run.id, this.nonce);
@@ -155,7 +157,7 @@ class InteractiveRequestScopeRun {
 
   private async noTab(
     code: 'worker-timeout' | 'source-required' | 'tab-unavailable'
-  ): Promise<void> {
+  ): Promise<undefined> {
     await this.session.replace(this.lease, () =>
       finalScopeReceipt(
         this.lease,
@@ -169,7 +171,7 @@ class InteractiveRequestScopeRun {
     );
   }
 
-  async execute(): Promise<void> {
+  async execute(): Promise<LiveObservedScopeReceipt | undefined> {
     const { id, api } = this.run;
     await this.transition({ ...id, phase: 'creating' });
     let current: ChatGptRequestGrammarTarget | undefined;
@@ -214,7 +216,7 @@ class InteractiveRequestScopeRun {
     } catch (error) {
       terminal = scopeStopped(error === DEADLINE ? 'worker-timeout' : 'tab-unavailable');
     }
-    await this.finish(this.owner, terminal);
+    return this.finish(this.owner, terminal);
   }
 
   private async waitForCreation(creation: ReturnType<BrowserApi['tabs']['create']>) {
@@ -263,7 +265,10 @@ class InteractiveRequestScopeRun {
     return undefined;
   }
 
-  private async finish(owner: OwnedScopeTab, terminal: RequestScopeTerminal): Promise<void> {
+  private async finish(
+    owner: OwnedScopeTab,
+    terminal: RequestScopeTerminal
+  ): Promise<LiveObservedScopeReceipt | undefined> {
     const { id, api } = this.run;
     // This checkpoint describes tab ownership ONLY. Digest remains in this execution closure.
     await this.transition({ ...id, phase: 'closing', owner });
@@ -271,20 +276,28 @@ class InteractiveRequestScopeRun {
       !(await closeRequestScopeTab(api, id, owner, false, () =>
         this.session.assertCurrent(this.lease)
       ))
-    )
-      return this.transition({ ...id, phase: 'blocked', owner });
-    await this.session.replace(this.lease, () => {
-      const finishedAt = Date.now();
-      const boundedTerminal =
-        finishedAt < id.deadlineAt ? terminal : scopeStopped('worker-timeout');
-      return finalScopeReceipt(
-        this.lease,
-        boundedTerminal.status === 'observed'
-          ? boundedTerminal
-          : { ...boundedTerminal, cleanup: 'closed' },
-        finishedAt
-      );
-    });
+    ) {
+      await this.transition({ ...id, phase: 'blocked', owner });
+      return;
+    }
+    const record = await this.session.replace(
+      this.lease,
+      () => {
+        const finishedAt = Date.now();
+        const boundedTerminal =
+          finishedAt < id.deadlineAt ? terminal : scopeStopped('worker-timeout');
+        return finalScopeReceipt(
+          this.lease,
+          boundedTerminal.status === 'observed'
+            ? boundedTerminal
+            : { ...boundedTerminal, cleanup: 'closed' },
+          finishedAt
+        );
+      },
+      this.popupWitness
+    );
+    if (record.phase === 'final' && record.outcome.status === 'observed')
+      return record as LiveObservedScopeReceipt;
   }
 }
 
@@ -310,21 +323,81 @@ export async function startInteractiveRequestScope(
   source: RequestScopeSource,
   permitted: () => Promise<boolean>
 ): Promise<RequestScopeView> {
+  const result = await runInteractiveRequestScope(source, permitted);
+  return result.view;
+}
+
+interface BackupHandoff<T> {
+  select: (remaining: () => number) => Promise<boolean>;
+  accept: (
+    receipt: LiveObservedScopeReceipt,
+    source: ChatGptRequestGrammarTarget
+  ) => Promise<T | undefined>;
+}
+
+/** Only this invocation's final, closed observation can be handed off, under the same flight. */
+export async function observeRequestScopeForBackupCenter<T>(
+  source: RequestScopeSource,
+  permitted: () => Promise<boolean>,
+  handoff: BackupHandoff<T>
+): Promise<T | undefined> {
+  return (await runInteractiveRequestScope(source, permitted, handoff)).handoff;
+}
+
+async function finishBackupHandoff<T>(
+  operation: InteractiveRequestScopeRun,
+  session: RequestScopeSession,
+  run: ScopeRun,
+  handoff: BackupHandoff<T>,
+  source: ChatGptRequestGrammarTarget
+): Promise<T | undefined> {
+  liveRunId = run.id.runId;
+  try {
+    const receipt = await operation.execute();
+    if (receipt?.runId !== run.id.runId || run.remaining() <= 0) return;
+    await bounded(session.assertCurrent(receipt), run.remaining());
+    if (run.remaining() <= 0) return;
+    // Keep ownership through the commitment write, but do not deliver it past the run budget.
+    const accepted = await handoff.accept(receipt, source);
+    if (run.remaining() > 0) return accepted;
+  } finally {
+    liveRunId = undefined;
+  }
+}
+
+const viewOnly = (view: RequestScopeView) => ({ view });
+const inProgress = requestScopeView({ state: 'error', code: 'operation-in-progress' });
+
+async function admissionIssue(
+  permitted: () => Promise<boolean>,
+  left: () => number,
+  select?: BackupHandoff<unknown>['select']
+): Promise<RequestScopeView | undefined> {
+  if (!(await bounded(foreignLeasesClear(), left()))) return inProgress;
+  if (!(await bounded(permitted(), left())))
+    return requestScopeView({ state: 'error', code: 'permission-unavailable' });
+  if (select && !(await bounded(select(left), left())))
+    return requestScopeView({ state: 'error', code: 'source-required' });
+}
+
+async function runInteractiveRequestScope<T>(
+  source: RequestScopeSource,
+  permitted: () => Promise<boolean>,
+  handoff?: BackupHandoff<T>
+): Promise<{ view: RequestScopeView; handoff?: T }> {
   const startedAt = Date.now();
   const deadlineAt = startedAt + REQUEST_SCOPE_WORKER_MS;
   const release = tryAcquireChatGptGrammarFlight();
-  if (!release) return requestScopeView({ state: 'error', code: 'operation-in-progress' });
+  if (!release) return viewOnly(inProgress);
   let detached = false;
   try {
     const session = store();
     const left = () => deadlineAt - Date.now();
     const previous = await bounded(session.read(), left());
     if (previous && previous.phase !== 'final')
-      return publicView(await reconcile(session, previous));
-    if (!(await bounded(foreignLeasesClear(), left())))
-      return requestScopeView({ state: 'error', code: 'operation-in-progress' });
-    if (!(await bounded(permitted(), left())))
-      return requestScopeView({ state: 'error', code: 'permission-unavailable' });
+      return viewOnly(publicView(await reconcile(session, previous)));
+    const issue = await admissionIssue(permitted, left, handoff?.select);
+    if (issue) return viewOnly(issue);
     const id: ScopeIdentity = {
       schema: REQUEST_SCOPE_SCHEMA,
       kind: REQUEST_SCOPE_KIND,
@@ -332,20 +405,27 @@ export async function startInteractiveRequestScope(
       deadlineAt,
       runId: crypto.randomUUID(),
     };
-    if (id.runId === previous?.runId) return REQUEST_SCOPE_SESSION_UNAVAILABLE;
+    if (id.runId === previous?.runId) return viewOnly(REQUEST_SCOPE_SESSION_UNAVAILABLE);
     const run: ScopeRun = { api: api(), id, windowId: source.windowId, remaining: left };
     const target = await selected(run);
     if (target?.tabId !== source.tabId || target.windowId !== source.windowId)
-      return requestScopeView({ state: 'error', code: 'source-required' });
-    const operation = new InteractiveRequestScopeRun(target, session, run);
+      return viewOnly(requestScopeView({ state: 'error', code: 'source-required' }));
+    const operation = new InteractiveRequestScopeRun(target, session, run, !handoff);
     await operation.reserve(previous);
+    if (handoff)
+      return {
+        view: REQUEST_SCOPE_SESSION_UNAVAILABLE, // This invocation answers only the private route.
+        handoff: await finishBackupHandoff(operation, session, run, handoff, target),
+      };
     detached = true;
     detach(operation, id, release);
-    return requestScopeView({ state: 'running', phase: 'preparing' });
+    return viewOnly(requestScopeView({ state: 'running', phase: 'preparing' }));
   } catch (error) {
-    return error === DEADLINE
-      ? requestScopeView({ state: 'error', code: 'worker-timeout' })
-      : REQUEST_SCOPE_SESSION_UNAVAILABLE;
+    return viewOnly(
+      error === DEADLINE
+        ? requestScopeView({ state: 'error', code: 'worker-timeout' })
+        : REQUEST_SCOPE_SESSION_UNAVAILABLE
+    );
   } finally {
     if (!detached) release();
   }

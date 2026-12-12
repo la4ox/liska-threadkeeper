@@ -129,29 +129,41 @@ async function retain(
 ): Promise<ScopeBindingCode> {
   const consent = takeConsent(request, popupDocument);
   if (!consent) return 'consent-invalid';
+  return retainScopeBindingWithEvidence(
+    request,
+    () => performance.now() < consent.expiresAt,
+    () => observation(consent.observation)
+  );
+}
+
+/** Callers supply a single authorized generation, not a way to ask for the latest evidence. */
+export async function retainScopeBindingWithEvidence(
+  target: ScopeBindingTarget,
+  consentCurrent: () => boolean,
+  takeEvidence: () => Promise<LiveObservedScopeReceipt | undefined>
+): Promise<ScopeBindingCode> {
   const release = tryAcquireChatGptGrammarFlight();
   if (!release) return 'operation-in-progress';
   try {
-    const scopeKey = CHATGPT_REQUEST_SCOPE_KEY_PREFIX + consent.observation.outcome.digest;
-    const bytes = encodeScopeBinding(localScopeBinding(request.slotId, scopeKey));
-    if (!bytes) return 'evidence-changed';
+    if (!consentCurrent()) return 'consent-invalid';
+    let bytes: Uint8Array | undefined;
     return await mutate(
-      request,
+      target,
       terminal =>
-        runScopeBindingStore(
-          {
-            kind: 'retain',
-            slotId: request.slotId,
-            bytes,
-            consentCurrent: () => performance.now() < consent.expiresAt,
-          },
-          undefined,
-          undefined,
-          terminal
-        ),
+        bytes
+          ? runScopeBindingStore(
+              { kind: 'retain', slotId: target.slotId, bytes, consentCurrent },
+              undefined,
+              undefined,
+              terminal
+            )
+          : Promise.resolve('evidence-changed'),
       async () => {
-        if ((await observation(consent.observation)) !== consent.observation)
-          return 'evidence-changed';
+        const evidence = await takeEvidence();
+        if (!evidence) return 'evidence-changed';
+        const scopeKey = CHATGPT_REQUEST_SCOPE_KEY_PREFIX + evidence.outcome.digest;
+        bytes = encodeScopeBinding(localScopeBinding(target.slotId, scopeKey));
+        if (!bytes) return 'evidence-changed';
       }
     );
   } catch (error) {
@@ -159,6 +171,18 @@ async function retain(
   } finally {
     release();
   }
+}
+
+export async function forgetScopeBinding(target: ScopeBindingTarget): Promise<ScopeBindingCode> {
+  prepared = undefined;
+  return mutate(target, terminal =>
+    runScopeBindingStore({ kind: 'forget', slotId: target.slotId }, undefined, undefined, terminal)
+  );
+}
+
+export async function inspectScopeBinding(target: ScopeBindingTarget): Promise<ScopeBindingCode> {
+  const issue = await slotIssue(target);
+  return issue ?? (await runScopeBindingStore({ kind: 'inspect', slotId: target.slotId }));
 }
 
 export async function runScopeBindingRequest(
@@ -171,23 +195,10 @@ export async function runScopeBindingRequest(
     case RETAIN_SCOPE_BINDING:
       return scopeBindingResult(await retain(request, popupDocument));
     case FORGET_SCOPE_BINDING:
-      prepared = undefined;
-      return scopeBindingResult(
-        await mutate(request, terminal =>
-          runScopeBindingStore(
-            { kind: 'forget', slotId: request.slotId },
-            undefined,
-            undefined,
-            terminal
-          )
-        )
-      );
+      return scopeBindingResult(await forgetScopeBinding(request));
     case INSPECT_SCOPE_BINDING: {
       if (prepared?.popupDocument === popupDocument) prepared = undefined;
-      const issue = await slotIssue(request);
-      return scopeBindingResult(
-        issue ?? (await runScopeBindingStore({ kind: 'inspect', slotId: request.slotId }))
-      );
+      return scopeBindingResult(await inspectScopeBinding(request));
     }
   }
 }

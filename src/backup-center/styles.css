@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+h1,
+h2,
+p {
+  margin: 0 0 0.8rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+.section-label {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+section {
+  border: 1px solid GrayText;
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  margin-bottom: 1rem;
+}
+
+.picker,
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.acknowledgement {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  margin: 1rem 0;
+}
+
+button,
+select {
+  max-width: 100%;
+  font: inherit;
+  border: 1px solid GrayText;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.6rem;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+#status {
+  min-block-size: 1.6em;
+  margin: 1rem 0 0;
+  font-weight: 600;
+}

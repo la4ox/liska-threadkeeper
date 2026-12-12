@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="backupCenter_title">Backup Center</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="section-label" data-i18n="backupCenter_localOnly">ChatGPT · Local only</p>
+        <h1 data-i18n="backupCenter_title">Backup Center</h1>
+      </header>
+      <section aria-labelledby="association">
+        <h2 id="association" data-i18n="backupCenter_association">
+          Local request-scope association
+        </h2>
+        <p id="disclosure" data-i18n="backupCenter_disclosure">
+          This page temporarily holds a one-time confirmation in memory. Retaining saves a durable
+          local pseudonym: the same input is linkable across runs and installations, and someone
+          with the pseudonym can check guesses offline. The raw header is not retained. Account
+          identity and response owner remain unresolved. This does not authorize backup, updates,
+          export or sync.
+        </p>
+        <div class="picker">
+          <label for="slot" data-i18n="chatgptSlotsPicker">Local slot</label>
+          <select id="slot" autocomplete="off" disabled>
+            <option value="" data-i18n="chatgptSlotsChoose">Choose a local slot…</option>
+          </select>
+          <button type="button" id="inspect" data-i18n="backupCenter_inspectAction" disabled>
+            Inspect association
+          </button>
+        </div>
+        <label class="acknowledgement">
+          <input
+            type="checkbox"
+            id="ack"
+            autocomplete="off"
+            aria-describedby="disclosure"
+            disabled
+          />
+          <span data-i18n="backupCenter_acknowledge">
+            I understand the linkability and want to keep this pseudonym locally.
+          </span>
+        </label>
+        <div class="actions">
+          <button type="button" id="observe" data-i18n="backupCenter_observe" disabled>
+            Observe &amp; prepare
+          </button>
+          <button type="button" id="retain" data-i18n="backupCenter_retain" disabled>
+            Retain locally
+          </button>
+        </div>
+        <p id="status" role="status" aria-live="polite" data-i18n="backupCenter_sourceRequired">
+          Open Backup Center from the Liska popup on an active ChatGPT tab.
+        </p>
+      </section>
+      <section aria-labelledby="forget">
+        <p id="forget-help" data-i18n="backupCenter_forgetHelp">
+          Forget removes only the local association. It leaves the slot and archives untouched.
+        </p>
+        <button
+          type="button"
+          id="forget"
+          aria-describedby="forget-help"
+          data-i18n="backupCenter_forget"
+          disabled
+        >
+          Forget association
+        </button>
+      </section>
+    </main>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>

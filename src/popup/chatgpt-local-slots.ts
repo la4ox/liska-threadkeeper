@@ -1,6 +1,7 @@
 import {
   CREATE_LOCAL_SLOT,
   SLOT_LIMIT,
+  localSlotDisplayLabel,
   newSlotId,
   snapshotLocalSlotInventory,
   snapshotLocalSlotMutation,
@@ -49,19 +50,6 @@ function message(key: MessageKey): string {
   return translated === key ? english[key] : translated;
 }
 
-function displayLabel(slot: ChatGptLocalSlot, slots: readonly ChatGptLocalSlot[]): string {
-  let length = 6;
-  while (
-    length < 32 &&
-    slots.some(
-      other =>
-        other.slotId !== slot.slotId && other.slotId.slice(-length) === slot.slotId.slice(-length)
-    )
-  )
-    length++;
-  return `${slot.label} · ${slot.slotId.slice(-length)}`;
-}
-
 function requestLocalSlots(request: LocalSlotRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('no reply')), 9000);
@@ -105,8 +93,7 @@ export class ChatGptLocalSlots {
 
   constructor(
     private readonly elements: ChatGptLocalSlotElements,
-    private readonly send: (request: LocalSlotRequest) => Promise<unknown> = requestLocalSlots,
-    private readonly onSelection: (slot: ChatGptLocalSlot | undefined) => void = () => {}
+    private readonly send: (request: LocalSlotRequest) => Promise<unknown> = requestLocalSlots
   ) {}
 
   setup(): void {
@@ -149,7 +136,6 @@ export class ChatGptLocalSlots {
     create.disabled =
       !allowed || !isNew || this.slots.length >= SLOT_LIMIT || !validSlotLabel(label.value);
     rename.disabled = !allowed || !existing || !validSlotLabel(label.value);
-    this.onSelection(allowed ? existing : undefined);
   }
 
   private renderInventory(): void {
@@ -158,7 +144,7 @@ export class ChatGptLocalSlots {
     choose.disabled = true;
     slot.replaceChildren(
       choose,
-      ...this.slots.map(row => new Option(displayLabel(row, this.slots), row.slotId))
+      ...this.slots.map(row => new Option(localSlotDisplayLabel(row, this.slots), row.slotId))
     );
     if (this.ready && this.slots.length < SLOT_LIMIT)
       slot.add(new Option(message('chatgptSlotsNew'), 'new'));
