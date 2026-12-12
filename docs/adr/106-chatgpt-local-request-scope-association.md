@@ -1,6 +1,6 @@
 # ADR-106: Retain one explicit local ChatGPT request-scope association
 
-- Status: Implemented and locally reviewed; installed retention pending
+- Status: Implemented and reviewed; installed retain/readback and Rename proven, destructive/reload gates pending
 - Date: 2026-12-12
 - Base main: `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
 - Scope: durable local retention of one accepted ADR-096 request-scope pseudonym beside one explicitly selected existing ChatGPT local slot; no account identity, catalog, capture, update-discovery, export, execution or scheduler authority
@@ -182,6 +182,29 @@ manifest permissions are unchanged. The 2,921,549-byte ZIP has SHA-256
 `5a470f9a4b4dc480c740decd453da6707bea59f153b4d42f4384249af4363199`
 and all 79 entries match `dist` by path, length and SHA-256. No installed/native
 storage or fresh provider observation is claimed yet.
+
+## Installed checkpoint — partial acceptance
+
+PR #190 merged the exact reviewed head `352e991` as `79850f9`. On 2026-12-13
+the installed Comet tree matched reviewed `dist` across all 79 files and
+6,563,490 bytes by path, length and SHA-256. Extension-origin storage had no
+physical binding-database-name match after slot inventory and an explicit
+absent Inspect.
+
+One separately authorized fresh ADR-097 observation reached the public
+digest-free `observed` receipt and cleaned its temporary tab without Show more
+or retry. The normal selected-slot sequence then reached absent Inspect,
+acknowledgement, Prepare, Retain and an independent present Inspect. A real
+presentation-only Rename and restoration preserved present Inspect state. The
+only provider tab belonged to the separate observation; association and Rename
+actions launched none. These facts do not strengthen the unresolved identity,
+response-owner, wire-byte, list-completeness or continuity claims.
+
+Final installed acceptance is still open. It requires action-time-confirmed
+Forget, absent readback, re-retain/readback and extension reload persistence.
+The partial local receipt is
+`LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; it stores
+only safe aggregates and no label, digest, scope key or local identifier.
 
 ## Acceptance
 

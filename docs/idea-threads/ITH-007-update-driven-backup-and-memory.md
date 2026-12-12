@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-11
+last_turn: 2026-12-13
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -3437,6 +3437,23 @@ The all-files run passed 459 files / 14,321 tests, with one unrelated lifecycle
 harness later passing 65/65 in isolation after its aggregate-load receipt was
 empty. Exact-head CI remains the coverage authority.
 
+### E120 — Installed retain/readback and Rename preserve one association
+
+The exact PR #190 reviewed head was merged, and the installed Comet tree matched
+reviewed `dist` across 79 files and 6,563,490 bytes by path, length and SHA-256.
+Before Retain, extension-origin storage had no physical binding-database-name
+match after inventory and explicit absent Inspect.
+
+One separately authorized fresh ADR-097 observation returned only its
+digest-free public success receipt and cleaned the temporary tab without Show
+more or retry. The normal selected-slot sequence then reached absent Inspect,
+acknowledgement, Prepare, Retain and an independent present Inspect. A real
+presentation-only Rename and restoration preserved the present association.
+The only provider tab belonged to the separate observation; retention and
+Rename launched none. This evidence records no private label, digest, scope key
+or local identifier and proves no account identity, response ownership,
+wire-byte provenance, list completeness or continuity.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-106 without changing slot bytes or ADR-097 observation behavior.
@@ -3447,6 +3464,11 @@ retention actions themselves.
 
 Trigger: reviewed implementation is merged and an explicitly authorized fresh
 ADR-097 observation exists in the same worker when installed retention is tested.
+
+Status: partially fulfilled by E120. Exact action-time-confirmed Forget, absent
+readback, re-retain/readback and extension reload persistence remain open; the
+pre-Retain storage observation does not substitute for the complete destructive
+and restart matrix.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3718,7 +3740,8 @@ catalog admission or update discovery.
 - [evidence] E118: the user explicitly accepts durable local retention of the linkable ChatGPT request-scope pseudonym under unresolved-identity and no-authority limits #local-only
 - [decision] D70: store one immutable slot association in a separate database through same-worker two-step consent; different scope conflicts and cannot rebind
 - [evidence] E119: reviewed local association implementation keeps slot bytes and observer semantics unchanged, requires fresh Inspect after mutations and exposes no digest or wider authority #code
-- [tail] T61: accept installed local ChatGPT scope association without changing slot bytes or launching provider work from retention
+- [evidence] E120: installed Retain plus separate present Inspect and Rename preservation passed on an exact-parity build; Forget, re-retain and reload remain open #live
+- [tail] T61: finish exact Forget isolation, absent/re-retain readback and extension reload persistence before accepting installed local scope association
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -3884,3 +3907,5 @@ catalog admission or update discovery.
 - S151 — [ADR-106: Retain one explicit local ChatGPT request-scope association](../adr/106-chatgpt-local-request-scope-association.md), base main `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
 - S152 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-RETENTION-CONSENT-20261212`; visibility: local-only; explicit durable-retention acceptance, linkability disclosure, raw-value prohibition and zero catalog/update/scheduler authority only
 - S153 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-IMPLEMENTATION-20261212`; visibility: local-only; canonical storage/consent boundary, safe aggregate tests/build/package evidence, reviewer repairs and zero installed/provider/catalog/update/scheduler authority only
+- S154 — [PR #190](https://github.com/la4ox/liska-threadkeeper/pull/190), exact reviewed head `352e991`, merged main `79850f9`; CI completed successfully and reviewed-head ancestry is verified
+- S155 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; visibility: local-only; exact installed parity, one digest-free fresh observation, explicit Retain/readback, Rename preservation and pending Forget/re-retain/reload gates only

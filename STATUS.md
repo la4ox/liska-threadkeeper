@@ -380,6 +380,32 @@ literals occur only in the worker bundle and permissions are unchanged. The
 all 79 entries match `dist` by path, length and SHA-256. No installed/native
 storage or fresh provider observation is claimed yet.
 
+### Installed checkpoint — retain/readback and Rename proven
+
+On 2026-12-13 the reviewed PR #190 head `352e991` was already merged as
+`79850f9`. The installed Comet tree and reviewed `dist` each contained 79 files
+and 6,563,490 bytes with zero path/length/SHA-256 differences. Before Retain,
+the extension-origin IndexedDB files contained no physical match for the
+binding database name after slot inventory and explicit absent Inspect.
+
+One separately authorized fresh ADR-097 observation returned only the
+digest-free public receipt `Request scope observed; pseudonym hidden; response
+owner unresolved.` Its temporary tab appeared and closed without Show more or
+retry. Explicit slot selection, absent Inspect, acknowledgement, Prepare and
+Retain then produced `Local association retained`; the binding database name
+appeared physically only after Retain, and a separate keyboard-driven Inspect
+reported `A local association is retained. The pseudonym stays hidden.` The
+presentation label was changed and restored through normal Rename actions;
+fresh Inspect still reported the association present. No private label, digest,
+scope key or slot/session identifier is recorded here.
+
+This is a partial installed checkpoint, not final acceptance. Exact
+action-time-confirmed Forget, absent readback, re-retain/readback and extension
+reload persistence remain open. The only provider tab belonged to the separate
+authorized observation; the retention and Rename actions launched none. Local
+receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`
+stores only these safe aggregates and nonclaims.
+
 This slice launches no observation or provider request. If installed retention
 has no eligible same-worker receipt, one fresh ADR-097 observation requires its
 own explicit authorization. Before the association becomes a dependency of
