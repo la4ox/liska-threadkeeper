@@ -1,6 +1,6 @@
 # ADR-106: Retain one explicit local ChatGPT request-scope association
 
-- Status: Implemented and reviewed; installed retain/readback and Rename proven, destructive/reload gates pending
+- Status: Implemented and reviewed; installed retain/Rename/Forget isolation proven, re-retain/reload pending
 - Date: 2026-12-12
 - Base main: `fb1957ce92e0f00cf3953b3f4addd332d85505ec`
 - Scope: durable local retention of one accepted ADR-096 request-scope pseudonym beside one explicitly selected existing ChatGPT local slot; no account identity, catalog, capture, update-discovery, export, execution or scheduler authority
@@ -200,9 +200,16 @@ only provider tab belonged to the separate observation; association and Rename
 actions launched none. These facts do not strengthen the unresolved identity,
 response-owner, wire-byte, list-completeness or continuity claims.
 
-Final installed acceptance is still open. It requires action-time-confirmed
-Forget, absent readback, re-retain/readback and extension reload persistence.
-The partial local receipt is
+Action-time-confirmed Forget then reported that only the association was
+removed, leaving the slot and archives unchanged. A separate Inspect reported
+the association absent. The immediately attempted explicit re-retain path
+stopped at Prepare with `evidence-unavailable`: the current worker no longer
+held an eligible closed observation, and no write or automatic retry occurred.
+The association is currently absent.
+
+Final installed acceptance is still open. It requires a separately authorized
+fresh observation, re-retain/readback and extension reload persistence. The
+partial local receipt is
 `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; it stores
 only safe aggregates and no label, digest, scope key or local identifier.
 

@@ -380,7 +380,7 @@ literals occur only in the worker bundle and permissions are unchanged. The
 all 79 entries match `dist` by path, length and SHA-256. No installed/native
 storage or fresh provider observation is claimed yet.
 
-### Installed checkpoint — retain/readback and Rename proven
+### Installed checkpoint — retain/readback, Rename and Forget isolation proven
 
 On 2026-12-13 the reviewed PR #190 head `352e991` was already merged as
 `79850f9`. The installed Comet tree and reviewed `dist` each contained 79 files
@@ -400,9 +400,15 @@ fresh Inspect still reported the association present. No private label, digest,
 scope key or slot/session identifier is recorded here.
 
 This is a partial installed checkpoint, not final acceptance. Exact
-action-time-confirmed Forget, absent readback, re-retain/readback and extension
-reload persistence remain open. The only provider tab belonged to the separate
-authorized observation; the retention and Rename actions launched none. Local
+action-time-confirmed Forget removed only the association; its mutation receipt
+reported that the slot and archives were unchanged, and a separate Inspect then
+reported no local association. By the time the explicit re-retain path reached
+Prepare, the current worker no longer held an eligible closed observation, so it
+stopped `evidence-unavailable` without writing or retrying. The association is
+currently absent. One separately authorized fresh observation,
+re-retain/readback and extension reload persistence remain open. The only
+provider tab belonged to the earlier authorized observation; the retention,
+Rename and Forget actions launched none. Local
 receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`
 stores only these safe aggregates and nonclaims.
 
