@@ -10,6 +10,7 @@ import { routeBackupCenter } from './backup-center-route';
 import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeClaudeCandidate } from './claude-candidate-route';
 import { routeClaudeManual } from './claude-manual-route';
+import { routeClaudeSlotProgress } from './claude-slot-progress-route';
 import { routeClaudeOwnerRecovery } from './claude-owner-recovery-route';
 import { routeChatGptScopeRecovery } from './chatgpt-scope-recovery-route';
 import { routeManualTransport } from './claude-manual-transport';
@@ -446,6 +447,14 @@ chrome.runtime.onMessage.addListener(
         hasScriptingPermission
       );
     }
+    const progress = routeClaudeSlotProgress(
+      message,
+      entryAction,
+      sender,
+      sendResponse,
+      catalogServices.operations
+    );
+    if (progress !== undefined) return progress;
     const manualRoute = routeClaudeManual(
       message,
       entryAction,

@@ -32,8 +32,12 @@ it('only the exact manual path consumes the new operation domain and structured 
     ],
     'claude-manual-attempt/codec': [
       'background/claude-manual-run.ts',
+      'claude-manual-attempt/progress-inventory.ts',
       'claude-manual-attempt/storage.ts',
     ],
+    'background/claude-slot-progress-route': ['background/service-worker.ts'],
+    'claude-manual-attempt/progress': ['background/claude-slot-progress-route.ts'],
+    'claude-manual-attempt/progress-inventory': ['claude-manual-attempt/progress.ts'],
     'content/claude-manual-channel': ['content/bootstrap.ts'],
     'content/claude-manual-capture': ['content/claude-manual-channel.ts'],
   };
@@ -70,4 +74,30 @@ it('only the exact manual path consumes the new operation domain and structured 
   expect(read('background/claude-manual-route.ts')).toContain(
     'chrome.tabs.sendMessage(tabId, msg, { documentId })'
   );
+});
+
+it('keeps progress inspection separate from foreground authorization and storage mutation', () => {
+  const worker = read('background/service-worker.ts');
+  const dispatch = worker.indexOf('const progress = routeClaudeSlotProgress(');
+  expect(dispatch).toBeGreaterThan(
+    worker.indexOf("const entryAction = readOwnPropertyDescriptor(message, 'action')")
+  );
+  expect(dispatch).toBeLessThan(worker.indexOf('message = detachTransportGenerations'));
+  expect(worker).toContain('if (progress !== undefined) return progress;');
+  expect(read('background/claude-slot-progress-route.ts')).toContain('exactPopup(sender)');
+  for (const file of [
+    'background/claude-slot-progress-route.ts',
+    'claude-manual-attempt/progress.ts',
+    'claude-manual-attempt/progress-inventory.ts',
+    'claude-manual-attempt/binding.ts',
+    'claude-manual-attempt/destination.ts',
+    'lib/claude-slot-progress-contract.ts',
+  ]) {
+    expect(imports(file).join('\n'), file).not.toMatch(
+      /(?:claude-manual-(?:transport|writer|run)|account-collector-page|claude-manual-attempt\/(?:storage|database|source)|claude-candidate-decision\/storage|resumability-journal)/u
+    );
+    expect(read(file), file).not.toMatch(
+      /chrome\.(?:tabs|scripting|storage|downloads|alarms)|\b(?:fetch|openStore|advanceAttempt|reserveAttempt|runManualBaseline|saveSettings)\s*\(|['"]readwrite['"]|console\./u
+    );
+  }
 });

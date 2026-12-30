@@ -35,11 +35,18 @@ import { collectorSummary } from '../../src/lib/claude-account-collector-contrac
 import { updateReceipt } from '../../src/lib/claude-update-check-contract';
 import { candidateReceipt } from '../../src/lib/claude-candidate-contract';
 import { adoptionReceipt, slotInventory } from '../../src/lib/account-slot-contract';
+import { manualReceipt } from '../../src/lib/claude-manual-contract';
+import {
+  CLAUDE_PROGRESS_ACTION,
+  progressObserved,
+} from '../../src/lib/claude-slot-progress-contract';
+import { ClaudeManualBaseline } from '../../src/popup/claude-manual-baseline';
 import {
   handleAdoptionClick,
   handleCandidateClick,
   handleUpdateClick,
   handleCollectorClick,
+  handleClaudeSlotProgressClick,
   handleTrustedClaudeListProbeClick,
   handleTrustedDotsSchemaProbeClick,
   initPopup,
@@ -220,6 +227,8 @@ function buildPopupDom(): void {
     <select id="claudeCatalogSlot"><option value="" disabled selected></option></select>
     <div id="claudeCatalogNewSlot" hidden><input id="claudeCatalogLabel" /></div>
     <p id="claudeCatalogInventory"></p>
+    <button id="inspectClaudeSlotProgressBtn" disabled></button>
+    <div id="claudeSlotProgressStatus"></div>
     <button id="inspectClaudeManualBaselineBtn" disabled></button>
     <input id="claudeManualBaselineConfirmation" type="checkbox" disabled />
     <button id="startClaudeManualBaselineBtn" disabled></button>
@@ -553,6 +562,105 @@ describe('popup/app', () => {
       slot.value = 'new';
       slot.dispatchEvent(new Event('change'));
       expect(el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').disabled).toBe(true);
+    });
+
+    it('locks progress with manual work and consumes a previous manual assertion', async () => {
+      const event = { addListener: vi.fn(), removeListener: vi.fn() };
+      const priorUpdated = chrome.tabs.onUpdated;
+      const priorActivated = chrome.tabs.onActivated;
+      const priorRemoved = chrome.tabs.onRemoved;
+      const priorWindows = chrome.windows;
+      Object.assign(chrome.tabs, { onUpdated: event, onActivated: event, onRemoved: event });
+      Object.assign(chrome, { windows: { onFocusChanged: event } });
+      const handleSpy = vi.spyOn(ClaudeManualBaseline.prototype, 'handle');
+      try {
+        vi.mocked(sendMessage).mockResolvedValueOnce(
+          slotInventory('listed', [{ provider: 'claude', slotId: SLOT_A, label: 'Local' }])
+        );
+        await initWithDefaults();
+        expect(
+          vi
+            .mocked(chrome.runtime.sendMessage)
+            .mock.calls.some(([request]) => request?.action === CLAUDE_PROGRESS_ACTION)
+        ).toBe(false);
+        expect(el<HTMLButtonElement>('inspectClaudeSlotProgressBtn').disabled).toBe(true);
+        const slot = el<HTMLSelectElement>('claudeCatalogSlot');
+        slot.value = SLOT_A;
+        slot.dispatchEvent(new Event('change'));
+        expect(el<HTMLButtonElement>('inspectClaudeSlotProgressBtn').disabled).toBe(false);
+        el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').click();
+        const manual = handleSpy.mock.instances[0];
+        expect(manual).toBeInstanceOf(ClaudeManualBaseline);
+        handleSpy.mockRestore();
+        installCollectorTab();
+        vi.mocked(sendMessage).mockResolvedValueOnce(manualReceipt('reserved', 1) as never);
+        await manual.handle({ isTrusted: true } as Event, 'inspect');
+        const confirmation = el<HTMLInputElement>('claudeManualBaselineConfirmation');
+        confirmation.checked = true;
+        confirmation.dispatchEvent(new Event('change'));
+        expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(false);
+        vi.mocked(chrome.tabs.query).mockClear();
+
+        let settle!: (value: unknown) => void;
+        const pending = new Promise<unknown>(resolve => {
+          settle = resolve;
+        });
+        vi.mocked(chrome.runtime.sendMessage).mockReturnValueOnce(pending as never);
+        const progress = handleClaudeSlotProgressClick({ isTrusted: true } as Event);
+        expect(chrome.runtime.sendMessage).toHaveBeenLastCalledWith({
+          action: CLAUDE_PROGRESS_ACTION,
+          slotId: SLOT_A,
+        });
+        expect(chrome.tabs.query).not.toHaveBeenCalled();
+        expect(confirmation.checked).toBe(false);
+        expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(true);
+        expect(el<HTMLButtonElement>('inspectClaudeManualBaselineBtn').disabled).toBe(true);
+        expect(el<HTMLButtonElement>('saveBtn').disabled).toBe(true);
+        expect(slot.disabled).toBe(true);
+        settle(
+          progressObserved(
+            {
+              seedTargets: 0,
+              held: 0,
+              candidates: 0,
+              untouched: 0,
+              charged: 0,
+              confirmed: 0,
+              confirmedEmpty: 0,
+              partial: 0,
+              reserved: 0,
+              uncertain: 0,
+              scopeStopped: 0,
+              destinationUnverified: 0,
+            },
+            false
+          )
+        );
+        await progress;
+        expect(el('claudeSlotProgressStatus').textContent).toContain('claudeProgress_snapshot');
+        expect(confirmation.checked).toBe(false);
+        expect(confirmation.disabled).toBe(true);
+        expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(true);
+        expect(el<HTMLButtonElement>('recoverClaudeManualBaselineBtn').disabled).toBe(false);
+        confirmation.checked = true;
+        confirmation.dispatchEvent(new Event('change'));
+        await manual.handle({ isTrusted: true } as Event, 'start');
+        expect(sendMessage).toHaveBeenCalledTimes(1);
+        expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(true);
+        vi.mocked(sendMessage).mockResolvedValueOnce(manualReceipt('unknown', 1) as never);
+        await manual.handle({ isTrusted: true } as Event, 'recover');
+        expect(el('claudeSlotProgressStatus').textContent).toBe('claudeProgress_uninspected');
+        expect(el<HTMLButtonElement>('startClaudeManualBaselineBtn').disabled).toBe(true);
+        expect(el<HTMLButtonElement>('recoverClaudeManualBaselineBtn').disabled).toBe(false);
+      } finally {
+        handleSpy.mockRestore();
+        Object.assign(chrome.tabs, {
+          onUpdated: priorUpdated,
+          onActivated: priorActivated,
+          onRemoved: priorRemoved,
+        });
+        Object.assign(chrome, { windows: priorWindows });
+      }
     });
 
     it('initializes Claude and general Settings while the ChatGPT inventory is pending and after its failure', async () => {

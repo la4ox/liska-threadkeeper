@@ -1233,6 +1233,81 @@
   "settings_catalogInventoryHelp": {
     "message": "Opening settings checks local slots and may initialize an empty local database."
   },
+  "claudeProgress_inspect": { "message": "Inspect slot progress" },
+  "claudeProgress_help": {
+    "message": "Read local records for the selected existing slot. No Claude tab is needed and no work is started."
+  },
+  "claudeProgress_uninspected": {
+    "message": "Choose an existing slot and inspect its progress."
+  },
+  "claudeProgress_working": { "message": "Inspecting local records…" },
+  "claudeProgress_unavailable": {
+    "message": "Progress is unavailable; no counts were observed."
+  },
+  "claudeProgress_busy": {
+    "message": "Another local operation is in progress; no summary was observed."
+  },
+  "claudeProgress_changed": {
+    "message": "Local records changed during inspection; no summary was observed."
+  },
+  "claudeProgress_conflict": {
+    "message": "Local records conflict; no summary was observed."
+  },
+  "claudeProgress_invalidRequest": {
+    "message": "The progress request was rejected; no summary was observed."
+  },
+  "claudeProgress_invalidSender": {
+    "message": "The progress request was not accepted from this context; no summary was observed."
+  },
+  "claudeProgress_snapshot": {
+    "message": "Local history only. No live account or file check; counts may change."
+  },
+  "claudeProgress_seed": {
+    "message": "Original list: $SEED$ chats; $HELD$ set aside based on earlier copies.",
+    "placeholders": {
+      "seed": { "content": "$1" },
+      "held": { "content": "$2" }
+    }
+  },
+  "claudeProgress_candidates": {
+    "message": "Later candidates: $CANDIDATES$ (may overlap earlier copies). Not yet attempted: $UNATTEMPTED$.",
+    "placeholders": {
+      "candidates": { "content": "$1" },
+      "unattempted": { "content": "$2" }
+    }
+  },
+  "claudeProgress_charged": {
+    "message": "Attempts recorded: $CHARGED$. Each has one state below.",
+    "placeholders": { "charged": { "content": "$1" } }
+  },
+  "claudeProgress_outcomes": {
+    "message": "Previously verified: $CONFIRMED$; verified empty: $EMPTY$; partial: $PARTIAL$.",
+    "placeholders": {
+      "confirmed": { "content": "$1" },
+      "empty": { "content": "$2" },
+      "partial": { "content": "$3" }
+    }
+  },
+  "claudeProgress_pending": {
+    "message": "Reserved: $RESERVED$; in flight or unknown: $UNCERTAIN$.",
+    "placeholders": {
+      "reserved": { "content": "$1" },
+      "uncertain": { "content": "$2" }
+    }
+  },
+  "claudeProgress_stops": {
+    "message": "Context mismatch: $SCOPE$; destination not verified: $DESTINATION$.",
+    "placeholders": {
+      "scope": { "content": "$1" },
+      "destination": { "content": "$2" }
+    }
+  },
+  "claudeProgress_blocked": {
+    "message": "New attempts are stopped, for example by destination settings or another safety condition. This view does not authorize work."
+  },
+  "claudeProgress_notBlocked": {
+    "message": "No stop found in this check. This is not permission to start or proof that work is pending."
+  },
   "manualBaselineHeading": { "message": "Manual baseline" },
   "manualBaselineHelp": {
     "message": "Batch size: one. Choose an existing slot and inspect the active personal Claude chat. Nothing starts automatically."

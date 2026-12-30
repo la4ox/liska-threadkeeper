@@ -342,6 +342,33 @@
               conversation. Closing after dispatch may lose the receipt even if saved. No retry or
               export.
             </p>
+            <section aria-labelledby="inspectClaudeSlotProgressBtn">
+              <div class="catalog-actions">
+                <button
+                  id="inspectClaudeSlotProgressBtn"
+                  class="btn secondary"
+                  type="button"
+                  aria-describedby="claudeSlotProgressHelp claudeSlotProgressStatus"
+                  data-i18n="claudeProgress_inspect"
+                  disabled
+                >
+                  Inspect slot progress
+                </button>
+              </div>
+              <p class="help" id="claudeSlotProgressHelp" data-i18n="claudeProgress_help">
+                Read local records for the selected existing slot. No Claude tab is needed and no
+                work is started.
+              </p>
+              <div
+                class="help"
+                id="claudeSlotProgressStatus"
+                role="status"
+                aria-live="polite"
+                data-i18n="claudeProgress_uninspected"
+              >
+                Choose an existing slot and inspect its progress.
+              </div>
+            </section>
             <section class="manual-baseline" aria-labelledby="claudeManualBaselineHeading">
               <h4 id="claudeManualBaselineHeading" data-i18n="manualBaselineHeading">
                 Manual baseline

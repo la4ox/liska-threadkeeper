@@ -6,7 +6,10 @@ type Paused = Awaited<ReturnType<typeof openPausedReader>>;
 export type PausedBaseline = NonNullable<Awaited<ReturnType<Paused['read']>>>;
 
 export async function selected(reader: Catalog, slotId: string) {
-  const data = await reader.read(slotId);
+  return selectedSnapshot(await reader.read(slotId), slotId);
+}
+
+export function selectedSnapshot(data: Awaited<ReturnType<Catalog['read']>>, slotId: string) {
   if (
     !data ||
     data.slot.provider !== 'claude' ||

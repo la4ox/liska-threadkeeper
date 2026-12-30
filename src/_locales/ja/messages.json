@@ -1122,6 +1122,81 @@
   "settings_catalogInventoryHelp": {
     "message": "設定を開くとローカルのスロットを確認し、空のローカルデータベースを初期化する場合があります。"
   },
+  "claudeProgress_inspect": { "message": "スロットの進捗を確認" },
+  "claudeProgress_help": {
+    "message": "選択した既存スロットのローカル記録を確認します。Claude のタブは不要で、処理は開始されません。"
+  },
+  "claudeProgress_uninspected": {
+    "message": "既存のスロットを選び、進捗を確認してください。"
+  },
+  "claudeProgress_working": { "message": "ローカル記録を確認中…" },
+  "claudeProgress_unavailable": {
+    "message": "進捗を確認できませんでした。件数は取得されていません。"
+  },
+  "claudeProgress_busy": {
+    "message": "別のローカル操作が進行中です。集計は取得されていません。"
+  },
+  "claudeProgress_changed": {
+    "message": "確認中にローカル記録が変更されました。集計は取得されていません。"
+  },
+  "claudeProgress_conflict": {
+    "message": "ローカル記録が競合しています。集計は取得されていません。"
+  },
+  "claudeProgress_invalidRequest": {
+    "message": "進捗の確認リクエストが拒否されました。集計は取得されていません。"
+  },
+  "claudeProgress_invalidSender": {
+    "message": "このコンテキストからの進捗確認は受け付けられませんでした。集計は取得されていません。"
+  },
+  "claudeProgress_snapshot": {
+    "message": "ローカルの履歴のみです。現在のアカウントやファイルは確認しません。件数は変わる場合があります。"
+  },
+  "claudeProgress_seed": {
+    "message": "元の一覧: $SEED$ チャット、以前のコピーに基づき保留: $HELD$ 件。",
+    "placeholders": {
+      "seed": { "content": "$1" },
+      "held": { "content": "$2" }
+    }
+  },
+  "claudeProgress_candidates": {
+    "message": "後からの候補: $CANDIDATES$ 件（以前のコピーと重なる場合があります）。未着手: $UNATTEMPTED$ 件。",
+    "placeholders": {
+      "candidates": { "content": "$1" },
+      "unattempted": { "content": "$2" }
+    }
+  },
+  "claudeProgress_charged": {
+    "message": "記録済みの試行: $CHARGED$ 件。各試行は以下のいずれか 1 状態に分類されます。",
+    "placeholders": { "charged": { "content": "$1" } }
+  },
+  "claudeProgress_outcomes": {
+    "message": "以前に検証済み: $CONFIRMED$ 件、空として検証済み: $EMPTY$ 件、部分的: $PARTIAL$ 件。",
+    "placeholders": {
+      "confirmed": { "content": "$1" },
+      "empty": { "content": "$2" },
+      "partial": { "content": "$3" }
+    }
+  },
+  "claudeProgress_pending": {
+    "message": "予約済み: $RESERVED$ 件、進行中または不明: $UNCERTAIN$ 件。",
+    "placeholders": {
+      "reserved": { "content": "$1" },
+      "uncertain": { "content": "$2" }
+    }
+  },
+  "claudeProgress_stops": {
+    "message": "コンテキスト不一致: $SCOPE$ 件、保存先未検証: $DESTINATION$ 件。",
+    "placeholders": {
+      "scope": { "content": "$1" },
+      "destination": { "content": "$2" }
+    }
+  },
+  "claudeProgress_blocked": {
+    "message": "保存先の設定やその他の安全条件などにより、新たな試行は停止されています。この表示は処理を許可するものではありません。"
+  },
+  "claudeProgress_notBlocked": {
+    "message": "今回の確認では停止条件は見つかりませんでした。これは開始の許可でも、未処理の作業がある証拠でもありません。"
+  },
   "manualBaselineHeading": { "message": "手動ベースライン" },
   "manualBaselineHelp": {
     "message": "一度に処理する対象は 1 件です。既存のスロットを選び、現在の個人用 Claude チャットを確認してください。自動では開始しません。"

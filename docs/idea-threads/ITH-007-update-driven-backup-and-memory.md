@@ -3754,6 +3754,31 @@ Trigger: destination-aware manual readback passes repository gates. A
 multi-target execution policy and any change to protective limits remain
 separate decisions.
 
+Status: #197 satisfied the prerequisite. E135 exercises the local view
+with synthetic records. Installed observation remains a separate check.
+
+### E135 — A selected-slot summary can distinguish prior copies from new work
+
+The test with twelve historical holds returned no attempted work and
+created no database. A second test mixed nine holds, three unresolved
+targets and two decisions, one for a held conversation and one outside the
+original list. A confirmed attempt, a verified empty response and a partial
+write left two unattempted targets. None of the nine holds changed.
+
+Missing evidence, a conflicting candidate, an unrelated outstanding
+reservation and a change of destination were tested separately. The
+projection never sends conversation identities or a destination to the popup.
+
+### D78 — Show observations, never a reusable Start decision
+
+Reconstruct decisions and source bindings using the same rules as manual
+capture. Count only the selected owner's attempts. A global capacity or
+occupancy stop can affect this slot without moving another slot's charges
+into its totals. Clear earlier Start confirmation, and never turn viewing
+the summary into a request to Claude or an automatic continuation.
+
+Evidence: E133, E134, E135
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -4041,6 +4066,8 @@ separate decisions.
 - [evidence] E134: five cases reproduced earlier receipts being presented without matching the current destination #synthetic
 - [decision] D77: preserve the historical facts and require destination agreement before presenting a confirmation or reservation as applicable
 - [tail] T63: reconcile a selected owner's manual target progress without retrying, migrating or expanding capacity
+- [evidence] E135: selected-slot progress separates holds, candidates, charges and unattempted targets without provider or destination effects #synthetic
+- [decision] D78: publish only matched historical counts and stop conditions, never a reusable execution decision
 
 ## Relations
 
@@ -4221,3 +4248,5 @@ separate decisions.
 - S167 — [private transport](../../test/chatgpt-scope-recovery/route.test.ts), [download](../../test/chatgpt-scope-recovery/download.test.ts) and [runtime dependency boundary](../../test/arch/chatgpt-scope-recovery-boundary.test.ts); no installed save.
 - S168 — [PR #196](https://github.com/la4ox/liska-threadkeeper/pull/196), reviewed head `8c75536`, merged main `10b8dad`; synthetic recovery only.
 - S169 — [general checkpoint capacity](../../test/resumability-journal/provider-baseline/progress.test.ts), [manual restart](../../test/claude-manual-attempt/resume-window.test.ts) and [destination drift](../../test/claude-manual-attempt/operation.test.ts); [ADR-104](../adr/104-claude-manual-baseline-attempt.md#destination-aware-readback).
+- S170 — [PR #197](https://github.com/la4ox/liska-threadkeeper/pull/197), reviewed head `c4d1ebb`, merged main `e435726`; destination-aware manual readback.
+- S171 — [ADR-109: Claude slot progress](../adr/109-claude-local-slot-progress.md), [mixed records](../../test/claude-manual-attempt/slot-progress.test.ts), [panel tests](../../test/popup/claude-slot-progress.test.ts).
