@@ -8,7 +8,9 @@
 
 import { AccountCatalog } from './account-catalog';
 import { setupBackupCenterLauncher } from './backup-center-launcher';
+import { queryClaudeCatalogElements } from './claude-catalog-elements';
 import { ClaudeManualBaseline } from './claude-manual-baseline';
+import { ClaudeSlotProgress } from './claude-slot-progress';
 import { setupChatGptLocalSlotControls } from './chatgpt-local-slot-controls';
 import { getSettingsOrThrow } from '../lib/storage';
 import type {
@@ -89,29 +91,6 @@ function getElement<T extends HTMLElement>(id: string): T {
   return el as T;
 }
 
-function queryAccountCatalogElements() {
-  return {
-    collect: getElement<HTMLButtonElement>('collectClaudeAccountCatalogBtn'),
-    check: getElement<HTMLButtonElement>('checkClaudeUpdatesBtn'),
-    record: getElement<HTMLButtonElement>('recordClaudeCandidateBtn'),
-    copy: getElement<HTMLButtonElement>('adoptLegacyClaudeCatalogBtn'),
-    slot: getElement<HTMLSelectElement>('claudeCatalogSlot'),
-    newSlot: getElement<HTMLElement>('claudeCatalogNewSlot'),
-    label: getElement<HTMLInputElement>('claudeCatalogLabel'),
-    inventory: getElement<HTMLElement>('claudeCatalogInventory'),
-  };
-}
-
-function queryManualBaselineElements() {
-  return {
-    inspect: getElement<HTMLButtonElement>('inspectClaudeManualBaselineBtn'),
-    start: getElement<HTMLButtonElement>('startClaudeManualBaselineBtn'),
-    recover: getElement<HTMLButtonElement>('recoverClaudeManualBaselineBtn'),
-    confirmation: getElement<HTMLInputElement>('claudeManualBaselineConfirmation'),
-    status: getElement<HTMLElement>('claudeManualBaselineStatus'),
-  };
-}
-
 // DOM Elements — queried inside initPopup() (not at module scope) so that
 // importing this module has no side effects and tests can build the DOM first
 function queryElements() {
@@ -123,8 +102,7 @@ function queryElements() {
     openReconciliationBtn: getElement<HTMLButtonElement>('openReconciliationBtn'),
     probeDotsSchemaBtn: getElement<HTMLButtonElement>('probeDotsSchemaBtn'),
     probeClaudeListsBtn: getElement<HTMLButtonElement>('probeClaudeListsBtn'),
-    catalog: queryAccountCatalogElements(),
-    manualBaseline: queryManualBaselineElements(),
+    ...queryClaudeCatalogElements(getElement),
     claudeListEvidence: getElement<HTMLElement>('claudeListEvidence'),
     obsidianSettings: getElement<HTMLElement>('obsidianSettings'),
     // Obsidian settings
@@ -171,6 +149,7 @@ type PopupElements = ReturnType<typeof queryElements>;
 let elements: PopupElements;
 let accountCatalog: AccountCatalog;
 let manualBaseline: ClaudeManualBaseline;
+let claudeSlotProgress: ClaudeSlotProgress;
 let outputSaveChain: Promise<void> = Promise.resolve();
 let settingsActionInFlight = false;
 let dotsSchemaProbeInFlight = false;
@@ -197,6 +176,7 @@ function renderActionLocks(): void {
   elements.probeClaudeListsBtn.disabled = disabled || !archiveToolsReady;
   accountCatalog.setDisabled(disabled || !archiveToolsReady);
   manualBaseline.setDisabled(disabled || !archiveToolsReady);
+  claudeSlotProgress.setDisabled(disabled || !archiveToolsReady);
 }
 function isOpaqueReplaySettingActive(settings: ExtensionSettings): boolean {
   return settings.enableChatGptOpaqueReplay === true && settings.enableChatGptOpaqueProbe !== true;
@@ -220,12 +200,7 @@ function setupInteractiveChatGptTools(): void {
   );
 }
 
-/**
- * Initialize popup — queries the DOM and wires the UI.
- * Called by the index.ts entry shim on DOMContentLoaded.
- */
-export async function initPopup(): Promise<void> {
-  elements = queryElements();
+function initializeCatalogTools(): void {
   accountCatalog = new AccountCatalog(elements.catalog, {
     begin: beginSettingsAction,
     end: endSettingsAction,
@@ -238,6 +213,21 @@ export async function initPopup(): Promise<void> {
     begin: beginSettingsAction,
     end: endSettingsAction,
   });
+  claudeSlotProgress = new ClaudeSlotProgress(elements.claudeSlotProgress, {
+    selectedSlot: () => accountCatalog.selectedExistingSlotId(),
+    begin: beginSettingsAction,
+    end: endSettingsAction,
+    invalidateManualStart: () => manualBaseline.invalidateStartAuthorization(),
+  });
+}
+
+/**
+ * Initialize popup — queries the DOM and wires the UI.
+ * Called by the index.ts entry shim on DOMContentLoaded.
+ */
+export async function initPopup(): Promise<void> {
+  elements = queryElements();
+  initializeCatalogTools();
   settingsReady = false;
   archiveToolsReady = false;
   renderActionLocks();
@@ -419,6 +409,7 @@ function setupArchiveToolListeners(): void {
 
   accountCatalog.setupListeners();
   manualBaseline.setupListeners(elements.catalog.slot);
+  claudeSlotProgress.setupListeners(elements.catalog.slot);
 }
 
 /** A page script cannot turn a synthetic popup click into a provider probe. */
@@ -446,6 +437,10 @@ export function handleCandidateClick(event: Event): Promise<void> {
 
 export function handleAdoptionClick(event: Event): Promise<void> {
   return accountCatalog.handleAdoptionClick(event);
+}
+
+export function handleClaudeSlotProgressClick(event: Event): Promise<void> {
+  return claudeSlotProgress.handle(event);
 }
 
 function sendClaudeListProbeMessage(): Promise<ClaudeListProbeResponse> {
@@ -535,6 +530,7 @@ function showClaudeListEvidence(result: ClaudeListProbeResult): void {
 /** Run one selected-tab, schema-only Dots diagnostic. */
 export async function runDotsSchemaProbe(): Promise<void> {
   if (dotsSchemaProbeInFlight || claudeListProbeInFlight || settingsActionInFlight) return;
+  claudeSlotProgress.invalidate();
   dotsSchemaProbeInFlight = true;
   renderActionLocks();
   clearStatus();
@@ -557,6 +553,7 @@ export async function runDotsSchemaProbe(): Promise<void> {
 /** Run one content-free, selected-tab Claude active/archived list diagnostic. */
 export async function runClaudeListProbe(): Promise<void> {
   if (claudeListProbeInFlight || dotsSchemaProbeInFlight || settingsActionInFlight) return;
+  claudeSlotProgress.invalidate();
   claudeListProbeInFlight = true;
   renderActionLocks();
   clearStatus();
@@ -601,6 +598,7 @@ export async function runClaudeListProbe(): Promise<void> {
 
 /** Persist destination switches immediately and serialize rapid changes. */
 function queueOutputOptionsSave(): void {
+  claudeSlotProgress.invalidate();
   const outputOptions = collectOutputOptions();
   outputSaveChain = outputSaveChain
     .then(async () => {
@@ -876,6 +874,7 @@ function normalizeObsidianSettings(
 /** Save and connection-test flows share credential state and cannot overlap. */
 function beginSettingsAction(): boolean {
   if (settingsActionInFlight || dotsSchemaProbeInFlight || claudeListProbeInFlight) return false;
+  claudeSlotProgress.invalidate();
   settingsActionInFlight = true;
   renderActionLocks();
   return true;

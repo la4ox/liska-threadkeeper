@@ -85,6 +85,14 @@ export class ClaudeManualBaseline {
     this.renderControls();
   }
 
+  /** A separate progress inspection cannot retain authority to start from an older inspection. */
+  invalidateStartAuthorization(): void {
+    this.inspectedStartable = false;
+    this.elements.confirmation.checked = false;
+    // Keep the inspected context and receipt for recovery of reserved/uncertain work.
+    this.renderControls();
+  }
+
   private synchronizeSelection(): void {
     const selected = this.actions.selectedSlot();
     if (selected === this.selection) return;

@@ -41,11 +41,17 @@ Comet still has #195. The installed Save As and independent byte check require
 separate acknowledgement. Do not rely on the association for resume.
 
 For [manual Claude](docs/adr/104-claude-manual-baseline-attempt.md#destination-aware-readback),
-only a matching Obsidian plan can present an earlier confirmation or reservation
-as applicable. A synthetic restart after 16 separate Start actions retained
-the 16 records without another detail request or write. Target 17 needed its
-own Start. This is the manual store, not a way around the separate general
-journal's 16-record lifetime limit. There is no multi-item runner yet.
+#197 (`c4d1ebb` → `e435726`) passed both reviews and CI (14,487 tests passed,
+five skipped). A matching Obsidian plan is required to present an earlier
+confirmation or reservation as applicable. In the separate manual store a
+synthetic 17th target needed its own Start; no earlier target was replayed.
+The general journal still has a 16-record lifetime limit.
+
+[Inspect slot progress](docs/adr/109-claude-local-slot-progress.md) reconciles
+the selected Claude slot's original holds, retained candidates and charged
+attempts locally. It cannot queue or start anything. The next installed
+check is Inspect only, without creating a candidate or touching a hold.
+There is no multi-item runner yet.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the

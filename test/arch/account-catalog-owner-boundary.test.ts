@@ -158,7 +158,9 @@ describe('multi-account catalog storage boundary', () => {
           "from '../account-catalog-owner/codec'",
           "from '../account-catalog-owner/recovery-reader'",
         ]);
-      } else if (file === 'src/claude-owner-recovery/app.ts') {
+      } else if (
+        ['src/claude-owner-recovery/app.ts', 'src/claude-manual-attempt/progress.ts'].includes(file)
+      ) {
         expect(read(file).match(/from '[^']*account-catalog-owner[^']*'/gu)).toEqual([
           "from '../account-catalog-owner/recovery-reader'",
         ]);

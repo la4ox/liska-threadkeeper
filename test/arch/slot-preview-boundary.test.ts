@@ -127,6 +127,7 @@ describe('slot-bound preview production boundary', () => {
       'background/claude-selected-baseline.ts',
       'background/claude-update-check.ts',
       'background/slot-preview-route.ts',
+      'claude-manual-attempt/progress.ts',
       'claude-manual-attempt/source.ts',
       'claude-owner-recovery/absence.ts',
       'claude-owner-recovery/capsule.ts',
@@ -143,6 +144,9 @@ describe('slot-bound preview production boundary', () => {
     expect(
       read('src/claude-manual-attempt/source.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
     ).toEqual(["from '../slot-execution-owner/reader'"]);
+    expect(
+      read('src/claude-manual-attempt/progress.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)
+    ).toEqual(["from '../slot-execution-owner/recovery-reader'"]);
     for (const name of ['claude-update-check', 'claude-selected-baseline', 'claude-candidate-save'])
       expect(
         read('src/background/' + name + '.ts').match(/from '[^']*slot-execution-owner[^']*'/gu)

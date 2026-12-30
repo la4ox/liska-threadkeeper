@@ -17,7 +17,7 @@ import {
 import { MissingStorageReceipt } from '../claude-manual-attempt/database';
 import type { ManualContentMessage, ManualWriter } from '../lib/claude-manual-private';
 import type { ExtensionSettings } from '../lib/types';
-import { validateObsidianUrl, validateVaultPath } from '../lib/validation';
+import { destination } from '../claude-manual-attempt/destination';
 import { CollectorSession, type CollectorBrowser } from './claude-account-collector-lifecycle';
 import {
   workerManualAuthority,
@@ -41,20 +41,6 @@ const active = new Set<string>();
 function receipt(a: Attempt) {
   const state = inFlight(a.phase) ? (active.has(a.attemptId) ? 'in-flight' : 'unknown') : a.phase;
   return manualReceipt(state, 1, a.readbacks.length);
-}
-async function destination(snapshot: ExtensionSettings) {
-  if (!snapshot.outputOptions.obsidian || !snapshot.obsidianApiKey)
-    throw Error('destination-unavailable');
-  const settings = Object.freeze({
-    ...snapshot,
-    obsidianUrl: validateObsidianUrl(snapshot.obsidianUrl),
-    vaultPath: validateVaultPath(snapshot.vaultPath),
-    outputOptions: Object.freeze({ ...snapshot.outputOptions }),
-  });
-  const plan = await hashText(
-    JSON.stringify(['obsidian-readback/1', settings.obsidianUrl, settings.vaultPath])
-  );
-  return { settings, plan };
 }
 
 // Historical readbacks and charges survive a change of destination. They

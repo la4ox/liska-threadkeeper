@@ -158,6 +158,40 @@ describe('manual baseline popup', () => {
     expect(elements.start.disabled).toBe(true);
   });
 
+  it.each(['eligible', 'reserved'] as const)(
+    'invalidates prior %s start authority while retaining any recovery access',
+    async state => {
+      const { tool, elements, choose, confirm } = harness();
+      choose(slotA);
+      vi.mocked(sendMessage).mockResolvedValueOnce(
+        (state === 'reserved' ? manualReceipt('reserved', 1) : manualReceipt('eligible')) as never
+      );
+      await tool.handle(trusted, 'inspect');
+      confirm();
+      expect(elements.start.disabled).toBe(false);
+      tool.invalidateStartAuthorization();
+      expect(elements.confirmation.checked).toBe(false);
+      expect(elements.confirmation.disabled).toBe(true);
+      expect(elements.start.disabled).toBe(true);
+      expect(elements.recover.disabled).toBe(state !== 'reserved');
+      confirm(); // A programmatic confirmation cannot resurrect the old inspection.
+      await tool.handle(trusted, 'start');
+      expect(sendMessage).toHaveBeenCalledTimes(1);
+      expect(elements.start.disabled).toBe(true);
+      if (state === 'reserved') {
+        vi.mocked(sendMessage).mockResolvedValueOnce(manualReceipt('unknown', 1) as never);
+        await tool.handle(trusted, 'recover');
+        expect(sendMessage).toHaveBeenLastCalledWith({
+          action: MANUAL_ACTION,
+          command: 'recover',
+          slotId: slotA,
+          source,
+        });
+        expect(elements.recover.disabled).toBe(false);
+      }
+    }
+  );
+
   it('initiates the active source query in the click task and freezes the selected slot', async () => {
     const { tool, choose } = harness();
     choose(slotA);

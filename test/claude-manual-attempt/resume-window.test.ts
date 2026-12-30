@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest';
+import { performance as nodeClock } from 'node:perf_hooks';
 import { ATTEMPT_DB, ATTEMPT_STORE } from '../../src/claude-manual-attempt/database';
 import { SLOT_OWNER_DATABASE, STORE } from '../../src/slot-execution-owner/database';
 import { snapshot } from '../account-catalog-owner/fixture';
@@ -71,6 +72,19 @@ it('preserves sixteen confirmed manual attempts after restart; only a separate S
     expectLocalOnly(t);
   }
   const last = await open(factory, owner, 25);
+  vi.stubGlobal('performance', nodeClock);
+  const { inspectSlotProgress } = await import('../../src/claude-manual-attempt/progress');
+  const progress = () => inspectSlotProgress(owner.slotId, last.deps);
+  expect(await progress()).toMatchObject({
+    status: 'observed',
+    seedTargets: 26,
+    held: 9,
+    untouched: 1,
+    charged: 16,
+    confirmed: 16,
+    accountComplete: false,
+    executionAuthorized: false,
+  });
   expect(await last.run('inspect')).toMatchObject({
     state: 'eligible',
     charged: 0,
@@ -81,6 +95,16 @@ it('preserves sixteen confirmed manual attempts after restart; only a separate S
 
   expect(await last.run('start')).toMatchObject(confirmed);
   expectDispatch(last, ['raw', 'manifest', 'canonical']);
+  expect(await progress()).toMatchObject({
+    status: 'observed',
+    seedTargets: 26,
+    held: 9,
+    untouched: 0,
+    charged: 17,
+    confirmed: 17,
+    accountComplete: false,
+    executionAuthorized: false,
+  });
   const all = await attempts(last);
   expect(all).toHaveLength(17);
   expect(all).toEqual(expect.arrayContaining(firstSixteen));
