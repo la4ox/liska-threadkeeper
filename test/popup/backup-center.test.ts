@@ -100,6 +100,18 @@ afterEach(() => {
 });
 
 describe('Backup Center page custody', () => {
+  it.each([
+    ['invalid-sender', 'launchRejected'],
+    ['invalid-message', 'sourceRequired'],
+    ['result-invalid', 'workerUnavailable'],
+    ['unavailable', 'inventoryUnavailable'],
+    ['corrupt', 'inventoryUnavailable'],
+  ] as const)('reports %s at startup without exposing or selecting slots', async (code, status) => {
+    const h = await harness(() => localSlotInventory(code));
+    expect(h.view()).toMatchObject({ status, labels: [], canSelect: false, canObserve: false });
+    expect(h.send).toHaveBeenCalledTimes(1);
+  });
+
   it('requires distinct trusted gestures and an inspected absent slot', async () => {
     const h = await harness();
     const c = h.controller;

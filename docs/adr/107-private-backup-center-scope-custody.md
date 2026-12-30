@@ -1,6 +1,6 @@
 # ADR-107: Move ChatGPT scope retention to a private Backup Center
 
-- Status: Implemented and independently reviewed; installed acceptance pending
+- Status: PR #191 merged; installed inventory failed, launch correction pending installed acceptance
 - Date: 2026-12-13
 - Base main: `79850f988194e778c7759e9b6368c69e636eb9c4`
 - Scope: replace ADR-106's worker-lifetime-dependent consent handoff with one
@@ -55,6 +55,28 @@ Backup Center URL, active top-level frame, browser-supplied tab ID and document
 ID. The sender document must remain in the source window. A popup, content
 script, iframe, second page, reload or replacement document cannot inherit the
 custody.
+
+### Launch URL compatibility
+
+The installed launcher opened the page on 2026-12-30, but its first inventory
+failed while the popup could still list a slot. The original error grouped
+several rejection paths; no live sender fields were collected.
+
+The current tab and a message's script context may report different addresses.
+Chromium [copies the context URL into the message](https://github.com/chromium/chromium/blob/main/extensions/renderer/ipc_message_sender.cc)
+and [notes that history changes can leave this URL stale](https://github.com/chromium/chromium/blob/main/extensions/renderer/script_context.h).
+The page still removes the launch fragment before messaging. The worker now
+accepts either the canonical sender URL or the exact launch URL reconstructed
+from the validated source. A launch URL needs independent evidence of the
+clean page: the browser's canonical tab URL or, if omitted, a fresh check of
+the current page. Conflicting tab URLs and unrelated fragments are rejected.
+The source/opener, origin, frame, lifecycle, document and custody checks still
+apply. No launch parameter becomes a substitute for consent.
+
+The [entry regression](../../test/backup-center/entry.test.ts) connects the
+real page and worker route with synthetic tab metadata and IndexedDB. It
+exercises a read-only launch and a subsequent inert reload, not a live
+provider or a native worker restart.
 
 ### Keep the user sequence explicit
 

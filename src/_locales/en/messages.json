@@ -2105,8 +2105,14 @@
   "backupCenter_loading": {
     "message": "Reading local slots…"
   },
+  "backupCenter_launchRejected": {
+    "message": "Liska could not verify this Backup Center page. Reopen it from the Liska popup on ChatGPT."
+  },
+  "backupCenter_workerUnavailable": {
+    "message": "Liska did not receive a valid reply from the extension. Reopen Backup Center from ChatGPT."
+  },
   "backupCenter_inventoryUnavailable": {
-    "message": "The local slots or ChatGPT source could not be verified. Open Backup Center again from ChatGPT."
+    "message": "Liska could not read the local slots. Check the slot list in Settings."
   },
   "backupCenter_empty": {
     "message": "No local slots yet. Create a slot in the Liska popup, then reopen Backup Center."
