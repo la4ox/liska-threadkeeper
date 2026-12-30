@@ -3541,6 +3541,14 @@ read-only startup before asking for another provider observation.
 
 Evidence: E121, E122, E123
 
+### E124 — The corrected installed page can inspect the existing slot
+
+The same entry test failed at inventory on the #191 tree and passed on #192.
+After a verified 84-file install and a Liska-only reload, the normal launcher
+opened Backup Center in Comet with one existing slot and no preselection.
+Explicit selection and Inspect reported an absent association. No observation
+or mutation followed; restart-stable Retain remains unproved in the browser.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3553,11 +3561,10 @@ request from Retain itself.
 Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
-Status: E120 proves the binding/Rename/Forget boundary. E123 stops before
-Inspect. First verify the corrected installed inventory and Inspect, then
-exercise the worker-inactivity and reload checks with separate approval for
-the observation. Recheck ordinary exports, branches, attachments and both
-destinations before scaling up.
+Status: E120 proves the binding/Rename/Forget boundary. E124 closes the
+startup failure in E123. Exercise worker inactivity and reload with separate
+approval for the observation. Recheck ordinary exports, branches, attachments
+and both destinations before scaling up.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3836,6 +3843,7 @@ catalog admission or update discovery.
 - [evidence] E122: the reviewed candidate preserves digest-free public routes and existing binding semantics while making Retain survive worker replacement #code
 - [evidence] E123: installed center launch reached inventory failure while the popup listed one slot; the original-context URL mismatch is reproduced synthetically #live
 - [decision] D72: match the exact launch context and cleaned page separately; verify read-only startup before observing again
+- [evidence] E124: the installed center listed one slot and returned absent on explicit Inspect without observing or retaining #live
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4007,3 +4015,4 @@ catalog admission or update discovery.
 - S156 — [ADR-107: Move ChatGPT scope retention to a private Backup Center](../adr/107-private-backup-center-scope-custody.md), base main `79850f988194e778c7759e9b6368c69e636eb9c4`
 - S157 — local receipt `LISKA-CHATGPT-BACKUP-CENTER-CUSTODY-IMPLEMENTATION-20261213`; visibility: local-only; repeated same-worker liveness failure, opaque capsule/commitment boundary, safe aggregate tests/build/review evidence and zero installed/catalog/update/scheduler authority only
 - S158 — [PR #191](https://github.com/la4ox/liska-threadkeeper/pull/191), reviewed head `27cc360`, merged main `9db76b8`; [installed launch checkpoint](../../STATUS.md#backup-priorities--2026-12-30) and [entry regression](../../test/backup-center/entry.test.ts)
+- S159 — [PR #192](https://github.com/la4ox/liska-threadkeeper/pull/192), reviewed head `f376bee`, merged main `674cd7d`; [installed inventory and Inspect](../../STATUS.md#backup-priorities--2026-12-30)
