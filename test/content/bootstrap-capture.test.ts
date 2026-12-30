@@ -290,6 +290,40 @@ describe('handleSync capture boundary', () => {
     }
   );
 
+  it('keeps a bounded graph failure distinct from a dismissed picker without saving', async () => {
+    const claimed = operation();
+    claimed.selected = false;
+    vi.mocked(claimedContentExport).mockReturnValue(claimed);
+    vi.mocked(ChatGPTExtractor.prototype.extract).mockResolvedValue({
+      success: false,
+      chatGptGraphIssue: 'opaque-replay-target-not-observed',
+      error: 'Do not forward arbitrary text',
+      archiveCompanion: companion,
+    });
+    await handleSync('selected');
+    expect(claimed.chatGptGraphIssue).toBe('opaque-replay-target-not-observed');
+    expect(actions()).toEqual(['testConnection']);
+    expect(abortStagedArchiveArtifact).toHaveBeenCalledOnce();
+    expect(showWarningToast).toHaveBeenCalledExactlyOnceWith(
+      'ChatGPT branches unavailable (opaque-replay-target-not-observed). Nothing was saved.'
+    );
+  });
+
+  it('does not turn a lookalike failure into a branch diagnostic', async () => {
+    const claimed = operation();
+    claimed.selected = false;
+    vi.mocked(claimedContentExport).mockReturnValue(claimed);
+    vi.mocked(ChatGPTExtractor.prototype.extract).mockResolvedValue({
+      success: false,
+      chatGptGraphIssue: 'opaque-replay-target-not-observed-extra' as never,
+    });
+    await handleSync('selected');
+    expect(claimed.chatGptGraphIssue).toBeUndefined();
+    expect(showWarningToast).toHaveBeenCalledExactlyOnceWith(
+      'Branch preparation ended without an export choice. Nothing was saved.'
+    );
+  });
+
   it('still preserves failed raw/manifest evidence before validating the same extraction result', async () => {
     const result: ExtractionResult = { success: false, archiveCompanion: companion };
     vi.mocked(ChatGPTExtractor.prototype.extract).mockResolvedValue(result);

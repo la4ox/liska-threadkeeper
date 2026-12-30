@@ -25,6 +25,7 @@ import type {
 } from '../../lib/types';
 import { getArchiveBranchCatalog, type ArchiveBranchCatalog } from '../../archive';
 import { isChatGptConversationId } from '../../lib/chatgpt-capture-contract';
+import { isChatGptGraphIssue, type ChatGptGraphIssue } from '../../lib/chatgpt-graph-issue';
 import { isChatGptDotsRoute } from '../../lib/chatgpt-route-surface';
 import {
   ChatGptCurrentBranchError,
@@ -97,6 +98,23 @@ async function discardUncommittedArchiveStages(companion: ArchiveCompanionBundle
 /** Stable compatibility warning for a failed complete-graph capture fallback. */
 export const CHATGPT_RENDERED_BRANCH_FALLBACK_WARNING = 'ChatGPT complete graph capture failed';
 
+// Report the terminal acquisition failure, not the passive timeout that may
+// have preceded a successful second path. Never parse a warning or exception.
+function graphIssue(
+  error: unknown,
+  fallback: ChatGptGraphIssue = 'capture-failed'
+): ChatGptGraphIssue {
+  if (!(error instanceof ChatGptCurrentBranchError)) return fallback;
+  const { code, detailCode } = error;
+  if (
+    code === 'capture-failed' &&
+    isChatGptGraphIssue(detailCode) &&
+    detailCode.startsWith('opaque-replay-')
+  )
+    return detailCode;
+  return isChatGptGraphIssue(code) ? code : fallback;
+}
+
 function structuredFallbackWarning(error: unknown): string {
   const code = error instanceof ChatGptCurrentBranchError ? error.code : 'capture-failed';
   const detail =
@@ -112,7 +130,7 @@ function structuredFallbackWarning(error: unknown): string {
   return `${CHATGPT_RENDERED_BRANCH_FALLBACK_WARNING} (${code}${detail}); partial rendered current branch exported; ${archiveStatus}`;
 }
 
-function selectedBranchFailure(error: unknown, fallbackCode: string): ExtractionResult {
+function selectedBranchFailure(error: unknown, fallbackCode: ChatGptGraphIssue): ExtractionResult {
   const code = error instanceof ChatGptCurrentBranchError ? error.code : fallbackCode;
   const detail =
     error instanceof ChatGptCurrentBranchError && error.detailCode ? `:${error.detailCode}` : '';
@@ -120,6 +138,7 @@ function selectedBranchFailure(error: unknown, fallbackCode: string): Extraction
     error instanceof ChatGptCurrentBranchError ? error.archiveCompanion : undefined;
   return {
     success: false,
+    chatGptGraphIssue: graphIssue(error, fallbackCode),
     error: `ChatGPT complete graph is unavailable for branch selection (${code}${detail}).`,
     ...(archiveCompanion ? { archiveCompanion } : {}),
   };
@@ -134,6 +153,7 @@ function opaqueReplayFailure(error: unknown): ExtractionResult {
   console.warn(`[G2O] ChatGPT strict replay stopped before output: ${code}${detail}`);
   return {
     success: false,
+    chatGptGraphIssue: graphIssue(error),
     error: `ChatGPT experimental A-strict replay failed (${code}${detail}); no fallback export was created.`,
     ...(archiveCompanion ? { archiveCompanion } : {}),
   };
@@ -313,7 +333,7 @@ export class ChatGPTExtractor extends BaseExtractor {
 
   private handlePreSelectionFailure(
     error: unknown,
-    fallbackCode: string
+    fallbackCode: ChatGptGraphIssue
   ): Promise<ExtractionResult> | ExtractionResult {
     return this.branchExportMode === 'selected'
       ? selectedBranchFailure(error, fallbackCode)
@@ -491,18 +511,21 @@ export class ChatGPTExtractor extends BaseExtractor {
 
   private async extractRenderedFallback(error: unknown): Promise<ExtractionResult> {
     const fallback = await super.extract();
+    const chatGptGraphIssue = graphIssue(error);
     const archiveCompanion =
       error instanceof ChatGptCurrentBranchError ? error.archiveCompanion : undefined;
     const warnings = [...(fallback.warnings ?? []), structuredFallbackWarning(error)];
     if (!fallback.success) {
       return {
         ...fallback,
+        chatGptGraphIssue,
         ...(archiveCompanion ? { archiveCompanion } : {}),
         warnings,
       };
     }
     return {
       ...fallback,
+      chatGptGraphIssue,
       ...(archiveCompanion ? { archiveCompanion } : {}),
       data: fallback.data
         ? {

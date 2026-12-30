@@ -15,6 +15,7 @@ import { NotebookLMExtractor } from './extractors/notebooklm';
 import { DeepSeekExtractor } from './extractors/deepseek';
 import { CONVERSATION_READY_SELECTORS } from './extractors/selectors/ready';
 import { extractErrorMessage } from '../lib/error-utils';
+import { isChatGptGraphIssue } from '../lib/chatgpt-graph-issue';
 import type {
   AllBranchesPresentationPlan,
   ArchiveCompanionArtifact,
@@ -419,9 +420,19 @@ async function validateOutputConfig(
 /**
  * Display save results to the user via toasts
  */
-function displaySaveResults(saveResult: MultiOutputResponse, extractionWarnings?: string[]): void {
+function displaySaveResults(
+  saveResult: MultiOutputResponse,
+  extractionWarnings?: string[],
+  partialChatGptView = false
+): void {
   // Show append-specific messages when applicable
-  if (saveResult.allSuccessful && saveResult.messagesAppended !== undefined) {
+  if (saveResult.allSuccessful && partialChatGptView) {
+    const count = saveResult.messagesAppended;
+    const appended = count === undefined ? '' : ` ${count} new message(s) appended.`;
+    showWarningToast(
+      `Partial ChatGPT view. The full conversation could not be verified.${appended}`
+    );
+  } else if (saveResult.allSuccessful && saveResult.messagesAppended !== undefined) {
     if (saveResult.messagesAppended > 0) {
       showToast(`${saveResult.messagesAppended} new message(s) appended`, 'success');
     } else {
@@ -1439,7 +1450,11 @@ async function persistNote(
     showErrorToast(attempt.error);
     return;
   }
-  displaySaveResults(attempt.response, extractionWarnings);
+  displaySaveResults(
+    attempt.response,
+    extractionWarnings,
+    note.frontmatter.source === 'chatgpt' && note.frontmatter.capture_mode === 'dom-fallback'
+  );
 }
 
 function archiveBoundNoteForDestination(
@@ -1825,9 +1840,20 @@ export async function handleSync(branchMode: 'current' | 'selected' = 'current')
       await discardStoppedExtractionStages(result, extractor.platform);
       return;
     }
+    const graphIssue =
+      extractor instanceof ChatGPTExtractor &&
+      (!result.success || result.data?.capture?.mode === 'dom-fallback') &&
+      isChatGptGraphIssue(result.chatGptGraphIssue)
+        ? result.chatGptGraphIssue
+        : undefined;
+    if (operation && graphIssue) operation.chatGptGraphIssue = graphIssue;
     if (branchMode === 'selected' && operation && (!operation.selected || !result.success)) {
       await discardStoppedExtractionStages(result, extractor.platform);
-      showWarningToast('Branch preparation ended without an export choice. Nothing was saved.');
+      showWarningToast(
+        graphIssue && !operation.selected
+          ? `ChatGPT branches unavailable (${graphIssue}). Nothing was saved.`
+          : 'Branch preparation ended without an export choice. Nothing was saved.'
+      );
       return;
     }
     if (result.allBranches) {

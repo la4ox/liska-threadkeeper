@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { initExportSurface, trustedExportAction } from '../../src/popup/export';
 import type { ExportControlMessage, ExportStatus } from '../../src/lib/export-operation-contract';
 import messages from '../../src/_locales/en/messages.json';
+import japaneseMessages from '../../src/_locales/ja/messages.json';
 let dispose: (() => void) | undefined;
 const base: ExportStatus = {
   success: true,
@@ -14,13 +15,20 @@ const base: ExportStatus = {
   },
   outputs: ['file'],
 };
+function useMessages(
+  locale: Record<string, { message: string; placeholders?: Record<string, { content: string }> }>
+) {
+  vi.mocked(chrome.i18n.getMessage).mockImplementation((key, substitutions) => {
+    const entry = locale[key];
+    const values = Array.isArray(substitutions) ? substitutions : [substitutions];
+    return (entry?.message ?? key).replace(/\$(COUNT|CODE)\$/g, (match, name: string) =>
+      entry?.placeholders?.[name.toLowerCase()]?.content === '$1' ? (values[0] ?? '') : match
+    );
+  });
+}
 beforeEach(() => {
   document.documentElement.innerHTML = fs.readFileSync('src/popup/index.html', 'utf8');
-  vi.mocked(chrome.i18n.getMessage).mockImplementation((key, substitutions) => {
-    const message = (messages as Record<string, { message: string }>)[key]?.message ?? key;
-    const values = Array.isArray(substitutions) ? substitutions : [substitutions];
-    return message.replace('$COUNT$', values[0] ?? '');
-  });
+  useMessages(messages);
 });
 afterEach(() => {
   dispose?.();
@@ -115,6 +123,183 @@ describe('extension-owned Export surface', () => {
       );
     }
   );
+  it.each(['opaque-replay-target-not-observed', 'conversation-request-timeout'] as const)(
+    'reports a partial current export with the fixed graph issue %s',
+    async issue => {
+      dispose = await initExportSurface(async () => ({
+        ...base,
+        operation: {
+          id: crypto.randomUUID(),
+          mode: 'current',
+          phase: 'completed',
+          outcome: 'ended',
+          chatGptGraphIssue: issue,
+        },
+      }));
+      expect(document.getElementById('exportStatus')?.textContent).toBe(
+        `The full conversation could not be exported. Any rendered fallback is partial. Check the outputs. Code: ${issue}.`
+      );
+    }
+  );
+  it.each(['opaque-replay-target-not-observed', 'conversation-request-timeout'] as const)(
+    'reports unavailable branches with the fixed graph issue %s',
+    async issue => {
+      dispose = await initExportSurface(async () => ({
+        ...base,
+        operation: {
+          id: crypto.randomUUID(),
+          mode: 'selected',
+          phase: 'completed',
+          outcome: 'branch-preparation-ended',
+          chatGptGraphIssue: issue,
+        },
+      }));
+      expect(document.getElementById('exportStatus')?.textContent).toBe(
+        `Branches are unavailable. Nothing was saved. Code: ${issue}.`
+      );
+    }
+  );
+  it.each([
+    {
+      mode: 'current',
+      outcome: 'ended',
+      message:
+        '会話全体をエクスポートできませんでした。表示された代替結果がある場合、それは部分的なものです。出力先を確認してください。コード: conversation-request-timeout。',
+    },
+    {
+      mode: 'selected',
+      outcome: 'branch-preparation-ended',
+      message:
+        'ブランチを利用できません。何も保存されていません。コード: conversation-request-timeout。',
+    },
+  ] as const)('localizes a $mode graph issue in Japanese', async ({ mode, outcome, message }) => {
+    useMessages(japaneseMessages);
+    dispose = await initExportSurface(async () => ({
+      ...base,
+      operation: {
+        id: crypto.randomUUID(),
+        mode,
+        phase: 'completed',
+        outcome,
+        chatGptGraphIssue: 'conversation-request-timeout',
+      },
+    }));
+    expect(document.getElementById('exportStatus')?.textContent).toBe(message);
+  });
+  it.each([undefined, null, '', 'conversation-request-timeout private detail', '<img src=x>', {}])(
+    'does not display an invalid graph issue value %#',
+    async issue => {
+      const state = {
+        ...base,
+        operation: {
+          id: crypto.randomUUID(),
+          mode: 'current',
+          phase: 'completed',
+          outcome: 'ended',
+          chatGptGraphIssue: issue,
+        },
+      } as unknown as ExportStatus;
+      dispose = await initExportSurface(async () => state);
+      expect(document.getElementById('exportStatus')?.textContent).toBe(
+        'Operation ended. Check the conversation notification for export outcome details.'
+      );
+      expect(document.querySelector('#exportStatus img')).toBeNull();
+    }
+  );
+  it('keeps the existing no-choice message when the selected issue is invalid', async () => {
+    const state = {
+      ...base,
+      operation: {
+        id: crypto.randomUUID(),
+        mode: 'selected',
+        phase: 'completed',
+        outcome: 'branch-preparation-ended',
+        chatGptGraphIssue: 'conversation-request-timeout with private details',
+      },
+    } as unknown as ExportStatus;
+    dispose = await initExportSurface(async () => state);
+    expect(document.getElementById('exportStatus')?.textContent).toBe(
+      'Branch preparation ended without an export choice. Nothing was saved.'
+    );
+  });
+  it.each([
+    {
+      label: 'a non-ChatGPT target',
+      target: { ...base.target!, platform: 'claude' },
+      operation: { mode: 'current', phase: 'completed', outcome: 'ended' },
+      message: 'Operation ended. Check the conversation notification for export outcome details.',
+    },
+    {
+      label: 'a non-ChatGPT branch preparation',
+      target: { ...base.target!, platform: 'claude' },
+      operation: { mode: 'selected', phase: 'completed', outcome: 'branch-preparation-ended' },
+      message: 'Branch preparation ended without an export choice. Nothing was saved.',
+    },
+    {
+      label: 'a missing target',
+      target: undefined,
+      operation: { mode: 'current', phase: 'completed', outcome: 'ended' },
+      message: 'Operation ended. Check the conversation notification for export outcome details.',
+    },
+    {
+      label: 'an in-progress current export',
+      target: base.target,
+      operation: { mode: 'current', phase: 'exporting' },
+      message: 'Export in progress. Stop prevents further work; already saved outputs remain.',
+    },
+    {
+      label: 'an in-progress branch preparation',
+      target: base.target,
+      operation: { mode: 'selected', phase: 'preparing' },
+      message: 'Preparing branch choices — nothing has been saved.',
+    },
+    {
+      label: 'a cancelled operation',
+      target: base.target,
+      operation: { mode: 'current', phase: 'cancelled' },
+      message: 'Stopped. Already saved outputs were retained.',
+    },
+    {
+      label: 'a selected export after choice',
+      target: base.target,
+      operation: { mode: 'selected', phase: 'completed', outcome: 'ended' },
+      message: 'Operation ended. Check the conversation notification for export outcome details.',
+    },
+  ] as const)('retains the existing status for $label', async ({ target, operation, message }) => {
+    dispose = await initExportSurface(async () => ({
+      ...base,
+      target,
+      operation: {
+        id: crypto.randomUUID(),
+        ...operation,
+        chatGptGraphIssue: 'conversation-request-timeout',
+      },
+    }));
+    expect(document.getElementById('exportStatus')?.textContent).toBe(message);
+  });
+  it('keeps state and action errors ahead of a completed graph issue', async () => {
+    const clickTrusted = trustedButtonActions();
+    const state: ExportStatus = {
+      ...base,
+      error: 'Status unavailable',
+      operation: {
+        id: crypto.randomUUID(),
+        mode: 'current',
+        phase: 'completed',
+        outcome: 'ended',
+        chatGptGraphIssue: 'conversation-request-timeout',
+      },
+    };
+    dispose = await initExportSurface(async request =>
+      request.action === 'startExportOperation'
+        ? { success: false, error: 'Export unavailable' }
+        : state
+    );
+    expect(document.getElementById('exportStatus')?.textContent).toBe('Status unavailable');
+    clickTrusted(document.getElementById('exportCurrent') as HTMLButtonElement);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(document.getElementById('exportStatus')?.textContent).toBe('Export unavailable');
+  });
   it('keeps a cancelled operation visibly stopped', async () => {
     dispose = await initExportSurface(async () => ({
       ...base,

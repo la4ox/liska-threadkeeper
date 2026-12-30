@@ -88,6 +88,38 @@ describe('claimed content client', () => {
       );
     }
   );
+  it.each([
+    ['current', 'conversation-request-timeout', 'ended'],
+    ['selected', 'opaque-replay-target-not-observed', 'branch-preparation-ended'],
+  ] as const)('reports only the fixed graph issue for %s', async (claimMode, issue, outcome) => {
+    mode = claimMode;
+    await command({ action: 'beginExportOperation', intentId: crypto.randomUUID(), route });
+    const client = await import('../../src/content/export-operation-client');
+    client.claimedContentExport()!.chatGptGraphIssue = issue;
+    finish!();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
+      {
+        action: 'completeExportOperation',
+        exportOperationId: id,
+        outcome,
+        chatGptGraphIssue: issue,
+      },
+      expect.any(Function)
+    );
+  });
+  it('omits runtime data that is not a fixed graph issue', async () => {
+    mode = 'current';
+    await command({ action: 'beginExportOperation', intentId: crypto.randomUUID(), route });
+    const client = await import('../../src/content/export-operation-client');
+    client.claimedContentExport()!.chatGptGraphIssue = 'not a graph issue' as never;
+    finish!();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
+      { action: 'completeExportOperation', exportOperationId: id, outcome: 'ended' },
+      expect.any(Function)
+    );
+  });
   it('retains branch options and resolves only an exact validated choice generation', async () => {
     await command({ action: 'beginExportOperation', intentId: crypto.randomUUID(), route });
     const client = await import('../../src/content/export-operation-client');
@@ -113,6 +145,7 @@ describe('claimed content client', () => {
       accepted: false,
     });
     expect(document.body.textContent).not.toContain('text');
+    client.claimedContentExport()!.chatGptGraphIssue = 'opaque-replay-target-not-observed';
     finish!();
     await new Promise(resolve => setTimeout(resolve, 0));
     expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
@@ -126,6 +159,7 @@ describe('claimed content client', () => {
     const pending = client.selectExportBranch([
       { ordinal: 1, messageCount: 1, uniqueMessageCount: 1, isCurrent: true },
     ]);
+    client.claimedContentExport()!.chatGptGraphIssue = 'opaque-replay-target-not-observed';
     await command({ action: 'cancelExportOperation', exportOperationId: id });
     expect(await pending).toBeNull();
     const scope = await import('../../src/lib/export-operation-scope');
@@ -133,6 +167,16 @@ describe('claimed content client', () => {
     expect(scope.withExportGeneration({ action: 'abortStagedArchiveArtifact' })).toMatchObject({
       exportOperationId: id,
     });
+    finish!();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
+      {
+        action: 'completeExportOperation',
+        exportOperationId: id,
+        outcome: 'branch-preparation-ended',
+      },
+      expect.any(Function)
+    );
   });
   it('pins late cleanup to its original generation instead of borrowing a replacement scope', async () => {
     await command({ action: 'beginExportOperation', intentId: crypto.randomUUID(), route });

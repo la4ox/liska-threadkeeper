@@ -1,3 +1,4 @@
+import { isChatGptGraphIssue, type ChatGptGraphIssue } from '../lib/chatgpt-graph-issue';
 import {
   boundedBranchOptions,
   isExportToken,
@@ -18,6 +19,7 @@ export interface ClaimedContentExport {
   scope: ContentExportScope;
   settings: ContentScriptSettings;
   selected: boolean;
+  chatGptGraphIssue?: ChatGptGraphIssue;
 }
 interface Selection {
   id: string;
@@ -147,7 +149,11 @@ async function begin(
       closed: false,
     };
     installExportScope(scope);
-    const operation = { scope, settings: claim.settings, selected: claim.mode === 'current' };
+    const operation: ClaimedContentExport = {
+      scope,
+      settings: claim.settings,
+      selected: claim.mode === 'current',
+    };
     active = operation;
     const expiry = setTimeout(
       () => {
@@ -162,13 +168,17 @@ async function begin(
         clearTimeout(expiry);
         finishSelection(null);
         try {
+          const beforeChoice = claim.mode === 'selected' && !operation.selected;
+          const issue = operation.chatGptGraphIssue;
           await control({
             action: 'completeExportOperation',
             exportOperationId: scope.id,
-            outcome:
-              claim.mode === 'selected' && !operation.selected
-                ? 'branch-preparation-ended'
-                : 'ended',
+            outcome: beforeChoice ? 'branch-preparation-ended' : 'ended',
+            ...(!scope.abort.signal.aborted &&
+            (claim.mode === 'current' || beforeChoice) &&
+            isChatGptGraphIssue(issue)
+              ? { chatGptGraphIssue: issue }
+              : {}),
           });
         } finally {
           clearExportScope(scope);

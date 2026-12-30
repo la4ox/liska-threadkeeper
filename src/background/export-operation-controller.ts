@@ -1,4 +1,5 @@
 /** Worker-owned authority. Storage contains bounded routing metadata, never captured chat/catalogs. */
+import { isChatGptGraphIssue, type ChatGptGraphIssue } from '../lib/chatgpt-graph-issue';
 import {
   EXPORT_CLEANUP_ACTIONS,
   EXPORT_DURABLE_ACTIONS,
@@ -39,6 +40,7 @@ interface Operation extends Intent {
   selectionId?: string;
   choice?: ExportChoice;
   outcome?: ExportTerminalOutcome;
+  chatGptGraphIssue?: ChatGptGraphIssue;
   stages: string[];
 }
 interface Surface {
@@ -108,6 +110,17 @@ function validIntent(value: Intent): boolean {
 function onlyKeys(value: object, keys: string[]): boolean {
   return Object.keys(value).every(key => keys.includes(key));
 }
+function canRetainChatGptGraphIssue(op: Operation): boolean {
+  return (
+    op.target.platform === 'chatgpt' &&
+    op.phase === 'completed' &&
+    (op.mode === 'current'
+      ? op.outcome === 'ended'
+      : op.outcome === 'branch-preparation-ended' &&
+        op.selectionId === undefined &&
+        op.choice === undefined)
+  );
+}
 function hydrate(value: unknown): State {
   const state = value as State;
   if (
@@ -163,6 +176,7 @@ function hydrate(value: unknown): State {
           'selectionId',
           'choice',
           'outcome',
+          'chatGptGraphIssue',
           'stages',
         ]) &&
         (op.outcome === undefined ||
@@ -170,6 +184,8 @@ function hydrate(value: unknown): State {
             (op.outcome === 'branch-preparation-ended'
               ? op.mode === 'selected' && op.choice === undefined
               : op.mode === 'current' || op.choice !== undefined))) &&
+        (op.chatGptGraphIssue === undefined ||
+          (isChatGptGraphIssue(op.chatGptGraphIssue) && canRetainChatGptGraphIssue(op))) &&
         (op.choice === undefined ||
           op.choice === 'all' ||
           (Number.isSafeInteger(op.choice) && op.choice > 0)) &&
@@ -417,6 +433,7 @@ export class ExportOperationController {
               mode: op.mode,
               ...(op.selectionId ? { selectionId: op.selectionId } : {}),
               ...(op.outcome ? { outcome: op.outcome } : {}),
+              ...(op.chatGptGraphIssue ? { chatGptGraphIssue: op.chatGptGraphIssue } : {}),
             },
           }
         : {}),
@@ -567,11 +584,14 @@ export class ExportOperationController {
       this.owns(op, sender) &&
       isExportTerminalOutcome(message.outcome)
     ) {
+      if (op.phase === 'completed') return { success: true };
       if (op.phase !== 'cancelled') {
         op.phase = 'completed';
         // The authorized choice, not a content-supplied success claim, establishes no-save.
         op.outcome =
           op.mode === 'selected' && op.choice === undefined ? 'branch-preparation-ended' : 'ended';
+        if (canRetainChatGptGraphIssue(op) && isChatGptGraphIssue(message.chatGptGraphIssue))
+          op.chatGptGraphIssue = message.chatGptGraphIssue;
       }
       await this.save();
       return { success: true };

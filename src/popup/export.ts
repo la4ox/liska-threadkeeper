@@ -3,6 +3,7 @@ import {
   type ExportStatus,
   type ExportChoice,
 } from '../lib/export-operation-contract';
+import { isChatGptGraphIssue } from '../lib/chatgpt-graph-issue';
 import { getMessage } from '../lib/i18n';
 import { requestPreview, type PreviewRequest } from '../text-preview/protocol';
 import { PopupTextPreview } from '../text-preview/popup';
@@ -21,6 +22,20 @@ const send: Send = message =>
   });
 export function trustedExportAction(event: Event, action: () => void): void {
   if (event.isTrusted) action();
+}
+function graphIssueStatus(state: ExportStatus): string | undefined {
+  const op = state.operation;
+  if (
+    state.target?.platform !== 'chatgpt' ||
+    op?.phase !== 'completed' ||
+    !isChatGptGraphIssue(op.chatGptGraphIssue)
+  )
+    return undefined;
+  if (op.mode === 'current' && op.outcome === 'ended')
+    return getMessage('export_graphIssue_current', op.chatGptGraphIssue);
+  if (op.mode === 'selected' && op.outcome === 'branch-preparation-ended')
+    return getMessage('export_graphIssue_selected', op.chatGptGraphIssue);
+  return undefined;
 }
 /** The settings application remains independent. This surface never starts work on open. */
 export async function initExportSurface(
@@ -110,6 +125,7 @@ export async function initExportSurface(
     status.textContent =
       actionError ??
       state.error ??
+      graphIssueStatus(state) ??
       (op?.phase === 'completed' && op.outcome === 'branch-preparation-ended'
         ? getMessage('export_outcome_branch_preparation_ended')
         : op

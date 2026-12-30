@@ -1,6 +1,6 @@
 # ADR-107: Move ChatGPT scope retention to a private Backup Center
 
-- Status: Installed through preparation and expiry; worker-replacement Retain pending
+- Status: Installed retention and reload persistence verified on PR #194
 - Date: 2026-12-13
 - Base main: `79850f988194e778c7759e9b6368c69e636eb9c4`
 - Scope: replace ADR-106's worker-lifetime-dependent consent handoff with one
@@ -214,6 +214,26 @@ tab closed. The confirmation expired before Retain. A separately approved
 attempt from the original center returned no confirmation after an absent
 Inspect. The original error did not identify which check failed; the popup's
 public status does not distinguish an earlier observation. See ITH-007 E127.
+
+### Installed retention
+
+The #194 build matched the installed folder and local package. A fresh
+Inspect offered acknowledgement. After switching to the extensions tab and
+back, Inspect on the same absent slot instead reported the missing link and
+disabled acknowledgement and Observe. A new launch from the same ChatGPT
+tab restored eligibility. This reproduces the lost-opener condition in Comet;
+it does not identify the exact cause of the earlier generic error.
+
+One explicitly approved observation on the new page delivered a confirmation
+and closed the temporary tab. The browser showed Liska's worker active, then
+inactive. One Retain on that original page succeeded before expiry. Explicit
+Inspect found the association. After a confirmed Liska-only reload, opening
+a new center and selecting the same sole slot again returned present.
+
+The retained association was left in place. Earlier installed binding-only
+Forget and Rename evidence belongs to ADR-106. Current route tests cover
+Forget, absent readback and the lack of provider actions during Retain;
+the browser check did not independently trace network traffic.
 
 ## Acceptance
 

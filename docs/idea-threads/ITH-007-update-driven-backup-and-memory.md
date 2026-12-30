@@ -3605,6 +3605,53 @@ Retain independent of opener loss; do not renew or transfer expired custody.
 
 Evidence: E124, E127
 
+### E128 — An installed confirmation survived idle worker replacement
+
+The #194 Comet installation showed both sides of D74. On an absent slot,
+switching away and back changed Inspect from ready to acknowledge to a
+reopen instruction. A fresh center from the original ChatGPT tab restored
+the choice. No observation ran on the detached page.
+
+One approved observation on the fresh page closed its temporary tab. The
+worker became visibly inactive before the separate Retain click. Retain
+succeeded, and explicit Inspect reported present both immediately and from
+a new center after an extension reload. The operator left the record intact.
+This tests local persistence, not the identity of an account or conversation.
+
+### E129 — Two successful note writes left both archive inventories unchanged
+
+On the installed #194 build, File and Obsidian were enabled, append and
+forced replay were off, and the connection check passed. Export current
+reported a local save. Both destination notes were identical, but marked
+`dom-fallback` / `partial` with no manifest commitment. Neither destination
+gained a capture folder. A separate branch preparation offered no choice.
+
+The browser reported `conversation-request-timeout` on the passive path.
+That code alone does not explain the final failure: this is precisely the
+one condition for which normal mode also attempts replay. Offline rebuilding
+from the earlier raw copies still succeeds. The test does not identify a
+specific provider change, or prove that every chat is affected.
+
+### D75 — Preserve the graph failure separately from the write outcome
+
+Carry only an allowlisted terminal issue on the existing session operation.
+Never infer success from a missing code, replace the worker's no-choice
+decision, or turn a cancelled choice into an acquisition failure. Notify the
+user immediately when the note came from a partial rendered view. Preserve
+that note, but do not count it as a new verified snapshot or a reason to skip
+the conversation in a future baseline.
+
+Evidence: E125, E129
+
+### E130 — The secondary path rejected the request target before dispatch
+
+The initial diagnostic candidate reported the same fixed
+`opaque-replay-source-request-target-mismatch` in the branch notification
+and popup. Neither inventory changed. This identifies the secondary stop,
+not the precise component of the address. It is not evidence that the full
+graph endpoint refused the request. Keep the existing acceptance rules
+until the actual variation is known.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3617,11 +3664,11 @@ request from Retain itself.
 Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
-Status: E120 proves the binding/Rename/Forget boundary. E124 closes the
-startup failure in E123. E127 reaches preparation but not Retain. Use a
-fresh launch and separate approval for the next observation. Verify worker
-inactivity before Retain and reload persistence. Recheck ordinary exports,
-branches, attachments and both destinations before scaling up.
+Status: E120 covers installed binding/Rename/Forget isolation. E124 closes
+the startup failure in E123. E128 completes the installed Retain and reload
+check left open in E127. Route tests, not live traffic inspection, establish
+Retain does not start a provider operation. Keep the existing association.
+Ordinary export regression and portable recovery remain separate checks.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3906,7 +3953,11 @@ catalog admission or update discovery.
 - [evidence] E126: producer replay from preserved inputs matched both canonical pairs, the long branch catalog and four File views without changing analyzer limits #local-only
 - [evidence] E127: installed preparation reached expiry without Retain; a later same-page attempt delivered no confirmation and the live cause is unknown #local-only
 - [decision] D74: a lost opener blocks a new observation, not local readback or use of a still-valid document-bound confirmation
-- [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
+- [evidence] E128: installed opener-loss recovery and one Retain after worker inactivity passed immediate and post-reload Inspect #local-only
+- [evidence] E129: fresh File and Obsidian notes were partial, no new archive appeared and the passive timeout alone does not identify the terminal cause #local-only
+- [decision] D75: show bounded graph failure separately from note delivery and keep fallback notes out of verified snapshot counts
+- [evidence] E130: the installed diagnostic reported a request target mismatch before dispatch, without identifying which address component changed #local-only
+- [tail] T61: installed retention and reload verified; keep the association, with binding-only Forget already verified separately
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -4081,3 +4132,6 @@ catalog admission or update discovery.
 - S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)
 - S161 — E126 extends S160 with offline [normalization](../../src/archive/normalizers/chatgpt/core.ts), [branch catalog](../../src/archive/branches.ts) and [traversal](../../src/archive/traverse.ts) at `674cd7d`; no fresh capture.
 - S162 — local receipt `LISKA-CENTER-EXPIRY-20261230`; visibility: local-only; preparation, expiry and absent readbacks on the #192 build; [worker route tests](../../test/background/backup-center-route.test.ts) and [page tests](../../test/popup/backup-center.test.ts) cover lost-opener recovery separately.
+- S163 — [PR #194](https://github.com/la4ox/liska-threadkeeper/pull/194), reviewed head `c378779`, merged main `9f3c2e6`; [installed retention](../adr/107-private-backup-center-scope-custody.md#installed-retention); local receipt `LISKA-CENTER-RETAIN-20261230`; visibility: local-only; opener loss, worker inactivity and readbacks only.
+- S164 — local receipt `LISKA-GRAPH-FALLBACK-20261230`; visibility: local-only; paired note metadata and unchanged inventory at `9f3c2e6`; [capture selection](../../src/content/extractors/chatgpt.ts) and [operation outcome](../../src/background/export-operation-controller.ts).
+- S165 — local receipt `LISKA-GRAPH-OUTCOME-20261230`; visibility: local-only; fixed UI outcome on `8805e22` and unchanged inventories only; [request target check](../../src/content/capture/chatgpt-document-start.ts).
