@@ -1,6 +1,6 @@
 # ADR-107: Move ChatGPT scope retention to a private Backup Center
 
-- Status: PR #191 merged; installed inventory failed, launch correction pending installed acceptance
+- Status: PR #192 installed; inventory and absent Inspect verified, worker-replacement Retain pending
 - Date: 2026-12-13
 - Base main: `79850f988194e778c7759e9b6368c69e636eb9c4`
 - Scope: replace ADR-106's worker-lifetime-dependent consent handoff with one
@@ -189,7 +189,10 @@ zero errors and the repository's existing 55 warning-level notices.
 An earlier pre-review-fix all-files run is not reused as current-head evidence.
 Exact-head CI remains the authoritative whole-repository gate.
 
-No installed/native page or provider acceptance is claimed here.
+On 2026-12-30 the same entry test reproduced the inventory failure on the
+PR #191 tree and passed on PR #192. The corrected installed Comet page listed
+one local slot and reported an absent association on explicit Inspect. This
+accepts startup and readback only, not the subsequent observation or write.
 
 ## Acceptance
 

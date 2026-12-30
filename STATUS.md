@@ -13,9 +13,28 @@ The [launch fix](docs/adr/107-private-backup-center-scope-custody.md#launch-url-
 handles a script context that still reports the exact original launch address
 after its tab has removed the fragment. The failure is reproducible with that
 browser metadata in tests; the live error did not expose which check failed.
-Next: verify the corrected launcher and absent Inspect in Comet without
-starting a provider run. Then, with explicit consent, check one observation,
-Retain after worker inactivity, independent readback and extension reload.
+
+PR #192 merged reviewed head `f376bee` into `674cd7d`; the trees match.
+CI passed 14,347 tests with five skipped. Both reviews completed with zero
+open threads. The ZIP and installed folder each matched the candidate's 84
+files / 6,577,157 bytes. Comet confirmed a Liska-only reload. A fresh launch
+listed one existing slot without selecting it. Explicit selection and Inspect
+returned absent, with Observe, Retain and Forget disabled. No observation,
+association write or chat export was made in this check.
+
+Next: with explicit consent, check one observation, Retain after worker
+inactivity, independent readback and extension reload. Do not retry a lost
+result. The one-minute window begins at observation completion, not Inspect.
+
+Offline controls: the two historical image/long snapshot pairs still match
+across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
+image pair verified the supplied bytes but retained a partial-capture warning.
+The long pair hit the analyzer's JSON-value ceiling before replay. Separately,
+the current producer rebuilt both canonical files from manifest, raw and
+fetched assets. Each matched both destinations byte for byte; all 18 paths in
+the long graph covered all 6,416 nodes. Current-branch HTML and Text matched
+all four saved File views. This offline check changed no limits, contacted no
+provider and certified no new capture; see ITH-007 E125–E126.
 
 Prioritize recoverable conversations: recheck ordinary ChatGPT exports,
 branches, files, images and destination receipts; privately export the slot

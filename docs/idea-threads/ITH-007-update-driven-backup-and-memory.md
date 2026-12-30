@@ -3541,6 +3541,48 @@ read-only startup before asking for another provider observation.
 
 Evidence: E121, E122, E123
 
+### E124 — The corrected installed page can inspect the existing slot
+
+The same entry test failed at inventory on the #191 tree and passed on #192.
+After a verified 84-file install and a Liska-only reload, the normal launcher
+opened Backup Center in Comet with one existing slot and no preselection.
+Explicit selection and Inspect reported an absent association. No observation
+or mutation followed; restart-stable Retain remains unproved in the browser.
+
+### E125 — Matching archive copies can still be partial or exceed replay limits
+
+The two retained ChatGPT regression controls had equal File and Obsidian
+core files: all seven for images and all three for the long conversation.
+The offline analyzer from main verified both image cores as byte-identical
+with a partial-capture reason: four fetched images and two unattempted records.
+On the long control the JSON scanner reached value 1,000,001 while reading
+the first canonical file, before canonical replay. No budget changed. File-only
+HTML and Text matched their separate receipts on both controls.
+
+### D73 — Keep physical parity, content completeness and resume eligibility separate
+
+Do not treat matching copies or verified replay alone as a reason to skip a
+baseline item. Preserve a partial result and its omission states. A limit stop
+does not prove a corrupt capture and must not silently trigger another provider
+read. Resume needs the exact owner, purpose and destination evidence for the
+intended operation.
+
+Evidence: E18, E27, E70, E125
+
+### E126 — Rebuilding from raw separates producer evidence from analyzer limits
+
+Using the normalizer from `674cd7d` on the two E125 controls, the strict
+manifest and raw scan fit the existing limits. The producer verified its
+inputs, including fetched assets, and rebuilt each canonical archive in
+memory. Its serialized bytes matched both destinations without parsing the
+stored canonical files. Traversal agreed with the branch catalog on all 18
+long-control leaf paths, covering all 6,416 nodes. Current-branch HTML and
+Text also matched the four previously saved File views byte for byte.
+
+This is positive offline producer evidence, not an analyzer pass for the long
+pair. It does not prove a fresh provider response, asset completeness, current
+account ownership or any new destination write. No limit or journal changed.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3553,11 +3595,10 @@ request from Retain itself.
 Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
-Status: E120 proves the binding/Rename/Forget boundary. E123 stops before
-Inspect. First verify the corrected installed inventory and Inspect, then
-exercise the worker-inactivity and reload checks with separate approval for
-the observation. Recheck ordinary exports, branches, attachments and both
-destinations before scaling up.
+Status: E120 proves the binding/Rename/Forget boundary. E124 closes the
+startup failure in E123. Exercise worker inactivity and reload with separate
+approval for the observation. Recheck ordinary exports, branches, attachments
+and both destinations before scaling up.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3836,6 +3877,10 @@ catalog admission or update discovery.
 - [evidence] E122: the reviewed candidate preserves digest-free public routes and existing binding semantics while making Retain survive worker replacement #code
 - [evidence] E123: installed center launch reached inventory failure while the popup listed one slot; the original-context URL mismatch is reproduced synthetically #live
 - [decision] D72: match the exact launch context and cleaned page separately; verify read-only startup before observing again
+- [evidence] E124: the installed center listed one slot and returned absent on explicit Inspect without observing or retaining #live
+- [evidence] E125: the historical image pair verifies with omissions, while the physically matching long pair exceeds the replay scanner budget #local-only
+- [decision] D73: local byte parity or replay alone cannot authorize either skipping or repeating a provider capture
+- [evidence] E126: producer replay from preserved inputs matched both canonical pairs, the long branch catalog and four File views without changing analyzer limits #local-only
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4007,3 +4052,6 @@ catalog admission or update discovery.
 - S156 — [ADR-107: Move ChatGPT scope retention to a private Backup Center](../adr/107-private-backup-center-scope-custody.md), base main `79850f988194e778c7759e9b6368c69e636eb9c4`
 - S157 — local receipt `LISKA-CHATGPT-BACKUP-CENTER-CUSTODY-IMPLEMENTATION-20261213`; visibility: local-only; repeated same-worker liveness failure, opaque capsule/commitment boundary, safe aggregate tests/build/review evidence and zero installed/catalog/update/scheduler authority only
 - S158 — [PR #191](https://github.com/la4ox/liska-threadkeeper/pull/191), reviewed head `27cc360`, merged main `9db76b8`; [installed launch checkpoint](../../STATUS.md#backup-priorities--2026-12-30) and [entry regression](../../test/backup-center/entry.test.ts)
+- S159 — [PR #192](https://github.com/la4ox/liska-threadkeeper/pull/192), reviewed head `f376bee`, merged main `674cd7d`; [installed inventory and Inspect](../../STATUS.md#backup-priorities--2026-12-30)
+- S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)
+- S161 — E126 extends S160 with offline [normalization](../../src/archive/normalizers/chatgpt/core.ts), [branch catalog](../../src/archive/branches.ts) and [traversal](../../src/archive/traverse.ts) at `674cd7d`; no fresh capture.
