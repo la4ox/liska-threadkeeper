@@ -3688,15 +3688,24 @@ or a recovery file with an operational grant.
 
 Evidence: E115, E128, E131
 
+### E132 — Private delivery does not require the conversation page
+
+The extension worker and a private page now exchange a selected pair without
+opening ChatGPT. The synthetic runtime test uses the real worker listener.
+Listing slots reads no binding. An invalid caller, extra transport field or
+stale revision yields no private payload. The page verifies canonical bytes
+for the selected ID and revision. The download observer uses one browser ID
+and never retries an unknown outcome.
+
 ### T62 — Export the retained ChatGPT association before depending on it
 
 After T61, design one separately acknowledged private export-only artifact for
 the exact local slot plus association. Preserve canonical bytes and integrity
 checks without import, restore, catalog, update or execution authority.
 
-Status: E131 verifies offline preparation only. A dedicated private delivery
-surface, explicit acknowledgement, Save As and independent byte verification
-remain open. Do not export the retained pair automatically.
+Status: E131 and E132 cover synthetic preparation and delivery. A separately
+acknowledged installed Save As and independent byte verification remain open.
+Do not export the retained pair automatically.
 
 Trigger: T61 is accepted and the association is about to become an input to
 catalog admission or update discovery.
@@ -3982,6 +3991,7 @@ catalog admission or update discovery.
 - [tail] T61: installed retention and reload verified; keep the association, with binding-only Forget already verified separately
 - [evidence] E131: synthetic existing-only reads and deterministic verification preserve the exact selected records #synthetic
 - [decision] D76: match by immutable slot, check revision and reread both originals before private delivery
+- [evidence] E132: private delivery uses the selected records and an exact download ID without starting a provider operation #synthetic
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -4160,3 +4170,4 @@ catalog admission or update discovery.
 - S164 — local receipt `LISKA-GRAPH-FALLBACK-20261230`; visibility: local-only; paired note metadata and unchanged inventory at `9f3c2e6`; [capture selection](../../src/content/extractors/chatgpt.ts) and [operation outcome](../../src/background/export-operation-controller.ts).
 - S165 — local receipt `LISKA-GRAPH-OUTCOME-20261230`; visibility: local-only; fixed UI outcome on `8805e22` and unchanged inventories only; [request target check](../../src/content/capture/chatgpt-document-start.ts).
 - S166 — [ADR-108: private ChatGPT scope recovery](../adr/108-private-chatgpt-scope-recovery.md), [offline preparation tests](../../test/chatgpt-scope-recovery/prepare.test.ts).
+- S167 — [private transport](../../test/chatgpt-scope-recovery/route.test.ts), [download](../../test/chatgpt-scope-recovery/download.test.ts) and [runtime dependency boundary](../../test/arch/chatgpt-scope-recovery-boundary.test.ts); no installed save.

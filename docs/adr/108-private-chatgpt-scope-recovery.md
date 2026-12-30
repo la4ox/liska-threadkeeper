@@ -1,6 +1,6 @@
 # ADR-108: Preserve a ChatGPT local slot and its association together
 
-- Status: Proposed; offline preparation only
+- Status: Private export implemented; installed acceptance pending
 - Date: 2026-12-30
 - Scope: T62, before a catalog can depend on the association
 
@@ -43,17 +43,28 @@ by reversal or a change after the final check.
 
 ## Private delivery boundary
 
-This preparation layer has no browser entry point. Before exposing it:
+In Settings → Archive tools, **ChatGPT slot recovery file** opens a private
+extension page. The toolbar popup gets no recovery payload. The worker
+accepts only the active top-level document at the exact extension address,
+before generic message handling. The page has no external connections and
+the feature adds no manifest permissions.
 
-- Require an explicit selection and a separate acknowledgement on an
-  extension-private page. Disclose the local label and linkable pseudonym,
-  lack of encryption, and inability to restore or run anything.
-- Keep the prepared payload out of the ordinary popup, provider pages,
-  logs and settings. Verify it against the original selection before a
-  distinct user Save action. Discard it on selection or consent changes.
-- Use a neutral name and a single Save As request. Distinguish a browser
-  completion from an independently checked file and never retry an uncertain
-  outcome automatically.
+Opening the page lists existing slots without opening the association store.
+No slot is preselected. To prepare a file the user chooses one, acknowledges
+the unencrypted, linkable contents, and clicks **Prepare file**. Only this
+request can return the private wire. It carries a slot ID, revision and fixed
+acknowledgement; the page cannot supply a binding or substitute record bytes.
+The page verifies the response against the original selection before making
+Save available. A late reply cannot revive a previous selection. Changing the
+slot or acknowledgement or leaving the page discards prepared data.
+
+**Save private file…** consumes one prepared snapshot, not a promise that
+the slot has remained unchanged since preparation. A shared private downloader
+opens Save As for `liska-chatgpt-scope-recovery.json` using a Blob URL and
+uniquification. It observes the exact browser download ID, never a recent file
+or a similar name. A timeout is an unknown outcome, not a retry instruction.
+Browser completion is not independent disk-byte verification. The existing
+Claude download keeps its previous filename, size ceiling and lifecycle.
 
 This format contains no chat messages, original headers, login data, account
 catalogs or execution grants. Import, restore, scheduling and using the
@@ -63,5 +74,9 @@ association for eligibility are separate decisions.
 
 Synthetic [reader](../../test/chatgpt-scope-recovery/reader.test.ts),
 [codec](../../test/chatgpt-scope-recovery/capsule.test.ts) and
-[preparation](../../test/chatgpt-scope-recovery/prepare.test.ts) tests.
+[preparation](../../test/chatgpt-scope-recovery/prepare.test.ts) tests cover
+the record boundary. [Worker and page transport](../../test/chatgpt-scope-recovery/route.test.ts),
+[page lifecycle](../../test/chatgpt-scope-recovery/app.test.ts) and
+[download](../../test/chatgpt-scope-recovery/download.test.ts) tests exercise
+delivery without accessing an installed profile.
 There is no installed export receipt for this format yet.

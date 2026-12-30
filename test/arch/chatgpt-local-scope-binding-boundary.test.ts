@@ -162,6 +162,7 @@ it('restricts private recovery preparation to the read-only storage and codec bo
       '../lib/chatgpt-local-slot-contract',
       '../lib/readonly-existing-idb',
       './reader',
+      './protocol',
       './capsule',
     ],
   };

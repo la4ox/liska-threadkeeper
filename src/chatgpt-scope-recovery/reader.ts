@@ -1,6 +1,11 @@
 import { decodeScopeBinding } from '../chatgpt-local-scope-bindings/codec';
 import { decodeLocalSlot } from '../chatgpt-local-slots/codec';
-import { SLOT_LIMIT, validRevision, validSlotId } from '../lib/chatgpt-local-slot-contract';
+import {
+  SLOT_LIMIT,
+  validRevision,
+  validSlotId,
+  type ChatGptLocalSlot,
+} from '../lib/chatgpt-local-slot-contract';
 import { readonlyExisting, type ReadonlyStorageOptions } from '../lib/readonly-existing-idb';
 
 // Match the v1 registries without importing their create/write-capable modules.
@@ -34,6 +39,16 @@ async function readInventory<Row extends { slotId: string }>(
   });
   if (result?.value === invalidInventory) throw new Error('invalid-scope-recovery-inventory');
   return result?.value;
+}
+
+/** The picker reads labels and revisions only, never the association store. */
+export async function readScopeRecoverySlots(options: ReadonlyStorageOptions) {
+  const rows: ChatGptLocalSlot[] = [];
+  await readInventory(slots, options, decodeLocalSlot, row => {
+    rows.push(row);
+    return false;
+  });
+  return rows;
 }
 
 /** Observes two readonly transactions; cross-database bracketing is the caller's job. */

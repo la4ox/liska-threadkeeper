@@ -2089,5 +2089,66 @@
   },
   "backupCenter_slotChanged": {
     "message": "選択したスロットが変更されました。バックアップセンターを開き直して最新のスロットを読み込んでください。"
+  },
+  "scopeRecovery_title": { "message": "ChatGPT スロットの復旧ファイル" },
+  "scopeRecovery_linkHelp": {
+    "message": "チャットメッセージを含めずに、ローカルスロット 1 件とその関連付けを書き出します。"
+  },
+  "scopeRecovery_kicker": { "message": "Liska · アーカイブツール" },
+  "scopeRecovery_intro": {
+    "message": "既存のローカルスロット 1 件とその関連付けを書き出します。チャットメッセージの読み取り、ChatGPT への通信、バックアップの開始は行いません。"
+  },
+  "scopeRecovery_select": { "message": "既存のスロットを 1 件選択" },
+  "scopeRecovery_label": { "message": "ローカルの ChatGPT スロット" },
+  "scopeRecovery_choose": { "message": "スロットを選択…" },
+  "scopeRecovery_consent": {
+    "message": "この暗号化されていないファイルにはスロット名と、実行やインストールをまたいで関連付け可能な仮名識別子が含まれることを理解しました。アカウントの証明にはならず、チャットメッセージは含まれません。このバージョンではファイルのインポート、復元、ファイルからの処理の実行はできません。ファイルは非公開にします。"
+  },
+  "scopeRecovery_integrity": {
+    "message": "チェックサムは偶発的な変更を検出しますが、真正性を証明するものではありません。"
+  },
+  "scopeRecovery_prepare": { "message": "ファイルを準備" },
+  "scopeRecovery_save": { "message": "非公開ファイルを保存…" },
+  "scopeRecovery_loading": { "message": "ローカルスロットを確認中…" },
+  "scopeRecovery_noSlots": { "message": "既存の ChatGPT スロットがありません。" },
+  "scopeRecovery_inventoryUnavailable": {
+    "message": "ローカルスロットの一覧を取得できません。このページを開き直して再度確認してください。"
+  },
+  "scopeRecovery_preparing": {
+    "message": "選択したローカルスロットと関連付けを確認中…"
+  },
+  "scopeRecovery_ready": {
+    "message": "復旧ファイルをメモリ内に準備しました。まだ保存されていません。"
+  },
+  "scopeRecovery_stopped": { "message": "準備を停止しました。ファイルは保存されていません。" },
+  "scopeRecovery_busy": {
+    "message": "別のローカル操作が進行中です。ファイルは準備されませんでした。"
+  },
+  "scopeRecovery_pairUnavailable": {
+    "message": "このスロットと関連付けを対応する組として取得できません。ファイルは準備されませんでした。"
+  },
+  "scopeRecovery_changed": {
+    "message": "選択したローカル記録が変更されました。このページを開き直し、スロットを選択し直してください。"
+  },
+  "scopeRecovery_storageUnavailable": {
+    "message": "ローカル記録を取得できません。ファイルは準備されませんでした。"
+  },
+  "scopeRecovery_timeout": {
+    "message": "準備がタイムアウトしました。ファイルは保存されていません。"
+  },
+  "scopeRecovery_downloadRequested": {
+    "message": "「名前を付けて保存」を要求しました。保存完了はまだ確認できていません。"
+  },
+  "scopeRecovery_downloadComplete": {
+    "message": "ブラウザーが完了を報告しました。ディスク上のバイト列は独立して検証していません。"
+  },
+  "scopeRecovery_downloadInterrupted": {
+    "message": "ブラウザーがダウンロードを中断しました。再試行は行っていません。"
+  },
+  "scopeRecovery_downloadFailed": {
+    "message": "ブラウザーがダウンロードを開始できませんでした。再試行は行っていません。"
+  },
+  "scopeRecovery_downloadUnknown": {
+    "message": "ダウンロード結果が不明です。ブラウザーのダウンロード一覧を確認してください。再試行は行っていません。"
   }
 }

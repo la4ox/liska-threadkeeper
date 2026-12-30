@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="scopeRecovery_title">ChatGPT slot recovery file</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header>
+        <p class="kicker" data-i18n="scopeRecovery_kicker">Liska · Archive tools</p>
+        <h1 data-i18n="scopeRecovery_title">ChatGPT slot recovery file</h1>
+        <p class="intro" data-i18n="scopeRecovery_intro">
+          Export one existing local slot and its association. This does not read chat messages,
+          contact ChatGPT, or start a backup.
+        </p>
+      </header>
+      <section class="panel" aria-labelledby="scope-recovery-heading">
+        <h2 id="scope-recovery-heading" data-i18n="scopeRecovery_select">
+          Select one existing slot
+        </h2>
+        <label for="scope-recovery-slot" data-i18n="scopeRecovery_label">Local ChatGPT slot</label>
+        <select id="scope-recovery-slot" aria-describedby="scope-recovery-inventory" disabled>
+          <option value="" selected disabled data-i18n="scopeRecovery_choose">
+            Choose a slot…
+          </option>
+        </select>
+        <p id="scope-recovery-inventory" class="status" role="status"></p>
+        <label class="consent">
+          <input id="scope-recovery-consent" type="checkbox" autocomplete="off" disabled />
+          <span data-i18n="scopeRecovery_consent">
+            I understand this unencrypted file contains the slot label and a pseudonym linkable
+            across runs and installations. It is not proof of an account and contains no chat
+            messages. This version cannot import or restore it, or run anything from it. I will keep
+            it private.
+          </span>
+        </label>
+        <p class="note" data-i18n="scopeRecovery_integrity">
+          Checksums detect accidental changes; they do not prove authenticity.
+        </p>
+        <div class="step">
+          <button
+            id="scope-recovery-prepare"
+            class="primary"
+            type="button"
+            data-i18n="scopeRecovery_prepare"
+            disabled
+          >
+            Prepare file
+          </button>
+          <p id="scope-recovery-preparation" class="status" role="status"></p>
+        </div>
+        <div class="step">
+          <button
+            id="scope-recovery-save"
+            class="secondary"
+            type="button"
+            data-i18n="scopeRecovery_save"
+            disabled
+          >
+            Save private file…
+          </button>
+          <p id="scope-recovery-download" class="status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="entry.ts"></script>
+  </body>
+</html>

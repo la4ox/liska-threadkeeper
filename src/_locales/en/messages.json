@@ -2194,5 +2194,64 @@
   },
   "backupCenter_slotChanged": {
     "message": "The selected slot changed. Reopen Backup Center to read the current slots."
+  },
+  "scopeRecovery_title": { "message": "ChatGPT slot recovery file" },
+  "scopeRecovery_linkHelp": {
+    "message": "Export one local slot and its association, without chat messages."
+  },
+  "scopeRecovery_kicker": { "message": "Liska · Archive tools" },
+  "scopeRecovery_intro": {
+    "message": "Export one existing local slot and its association. This does not read chat messages, contact ChatGPT, or start a backup."
+  },
+  "scopeRecovery_select": { "message": "Select one existing slot" },
+  "scopeRecovery_label": { "message": "Local ChatGPT slot" },
+  "scopeRecovery_choose": { "message": "Choose a slot…" },
+  "scopeRecovery_consent": {
+    "message": "I understand this unencrypted file contains the slot label and a pseudonym linkable across runs and installations. It is not proof of an account and contains no chat messages. This version cannot import or restore it, or run anything from it. I will keep it private."
+  },
+  "scopeRecovery_integrity": {
+    "message": "Checksums detect accidental changes; they do not prove authenticity."
+  },
+  "scopeRecovery_prepare": { "message": "Prepare file" },
+  "scopeRecovery_save": { "message": "Save private file…" },
+  "scopeRecovery_loading": { "message": "Checking local slots…" },
+  "scopeRecovery_noSlots": { "message": "No existing ChatGPT slots." },
+  "scopeRecovery_inventoryUnavailable": {
+    "message": "Local slot inventory is unavailable. Reopen this page to try again."
+  },
+  "scopeRecovery_preparing": {
+    "message": "Checking the selected local slot and association…"
+  },
+  "scopeRecovery_ready": {
+    "message": "The recovery file is prepared in memory. Nothing has been saved."
+  },
+  "scopeRecovery_stopped": { "message": "Preparation stopped. No file was saved." },
+  "scopeRecovery_busy": {
+    "message": "Another local operation is active. No file was prepared."
+  },
+  "scopeRecovery_pairUnavailable": {
+    "message": "This slot and its association are not available as a matching pair. No file was prepared."
+  },
+  "scopeRecovery_changed": {
+    "message": "The selected local records changed. Reopen this page and select the slot again."
+  },
+  "scopeRecovery_storageUnavailable": {
+    "message": "Local records are unavailable. No file was prepared."
+  },
+  "scopeRecovery_timeout": { "message": "Preparation timed out. No file was saved." },
+  "scopeRecovery_downloadRequested": {
+    "message": "Save As requested. The file is not yet confirmed saved."
+  },
+  "scopeRecovery_downloadComplete": {
+    "message": "The browser reports completion. Disk bytes were not independently verified."
+  },
+  "scopeRecovery_downloadInterrupted": {
+    "message": "The browser interrupted the download. No retry was made."
+  },
+  "scopeRecovery_downloadFailed": {
+    "message": "The browser could not start the download. No retry was made."
+  },
+  "scopeRecovery_downloadUnknown": {
+    "message": "Download outcome is unknown. Check browser Downloads. No retry was made."
   }
 }

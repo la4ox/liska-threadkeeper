@@ -132,6 +132,32 @@ describe('offline ChatGPT scope preparation', () => {
     release?.();
   });
 
+  it.each(['encoding', 'reread'])('drops results arriving after timeout during %s', async stage => {
+    const factory = await seed();
+    const pair = (await reader.readScopeRecoveryPair(slotId, 0, { indexedDB: factory }))!;
+    const bytes = await codec.encodeScopeCapsule(pair, slotId, 0);
+    vi.useFakeTimers();
+    const reads = vi.spyOn(reader, 'readScopeRecoveryPair').mockResolvedValueOnce(pair);
+    const encode = vi.spyOn(codec, 'encodeScopeCapsule');
+    let resume!: () => void;
+    const gate = new Promise<void>(resolve => {
+      resume = resolve;
+    });
+    if (stage === 'encoding') encode.mockReturnValueOnce(gate.then(() => bytes));
+    else {
+      encode.mockResolvedValueOnce(bytes);
+      reads.mockReturnValueOnce(gate.then(() => pair));
+    }
+    const waiting = prepareScopeRecovery(slotId, 0, factory);
+    await vi.advanceTimersByTimeAsync(PREPARE_TIMEOUT_MS);
+    expect(await waiting).toEqual({ status: 'stopped', code: 'timeout' });
+    expect(reads.mock.calls.at(-1)?.[2].signal?.aborted).toBe(true);
+    resume();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(reads).toHaveBeenCalledTimes(stage === 'encoding' ? 1 : 2);
+    expect(encode).toHaveBeenCalledOnce();
+  });
+
   it.each([
     [new Error('synthetic private detail'), 'prepare-failed'],
     [new ReadonlyStorageError('unavailable'), 'storage-unavailable'],

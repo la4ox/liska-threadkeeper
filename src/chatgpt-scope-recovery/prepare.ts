@@ -3,20 +3,10 @@ import { equalBytes } from '../chatgpt-local-slots/codec';
 import { validRevision, validSlotId } from '../lib/chatgpt-local-slot-contract';
 import { ReadonlyStorageError } from '../lib/readonly-existing-idb';
 import { encodeScopeCapsule } from './capsule';
+import { stopped } from './protocol';
 import { readScopeRecoveryPair } from './reader';
 
 export const PREPARE_TIMEOUT_MS = 15_000;
-
-type Stop =
-  | 'invalid-selection'
-  | 'busy'
-  | 'pair-unavailable'
-  | 'source-changed'
-  | 'storage-unavailable'
-  | 'timeout'
-  | 'prepare-failed';
-
-const stopped = (code: Stop) => ({ status: 'stopped' as const, code });
 
 async function bracket(
   slotId: string,
