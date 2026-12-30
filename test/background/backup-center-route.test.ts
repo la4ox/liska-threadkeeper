@@ -8,6 +8,7 @@ import {
   BACKUP_INSPECT,
   BACKUP_LIST,
   BACKUP_OBSERVE,
+  BACKUP_REOPEN_REQUIRED,
   BACKUP_RETAIN,
   snapshotBackupPrepared,
   type BackupCapsule,
@@ -68,13 +69,14 @@ function harness() {
   };
   let sourceState: typeof initialSource | undefined = initialSource;
   let pageLive = true;
+  let pageTab: Pick<chrome.tabs.Tab, 'windowId' | 'openerTabId' | 'url'> & { id: number } = tab;
   const sourceTab = () => ({
     id: source.tabId,
     ...sourceState!,
     active: active === source.tabId,
   });
   const get = vi.fn(async (id: number) => {
-    if (id === page.tabId && pageLive) return { ...tab, active: id === active };
+    if (id === pageTab.id && pageLive) return { ...pageTab, active: id === active };
     if (id === source.tabId && sourceState) return sourceTab();
     if (id === owned?.id) return { ...owned, active: id === active };
     throw new Error('tab absent');
@@ -82,7 +84,7 @@ function harness() {
   const tabs = {
     get,
     query: vi.fn(async (filter: { active?: boolean }) =>
-      filter.active ? [await get(active)] : [tab, sourceTab(), ...(owned ? [owned] : [])]
+      filter.active ? [await get(active)] : [pageTab, sourceTab(), ...(owned ? [owned] : [])]
     ),
     update: vi.fn(async (id: number) => {
       events.push('active:' + id);
@@ -154,6 +156,10 @@ function harness() {
     },
     restoreSource: () => {
       sourceState = initialSource;
+    },
+    showPage: (next: typeof pageTab) => {
+      pageTab = next;
+      active = next.id;
     },
     closePage: () => {
       pageLive = false;
@@ -293,6 +299,58 @@ describe('Backup Center private runtime boundary', () => {
     expect(h.tabs.create).not.toHaveBeenCalled();
   });
 
+  it('requires a fresh linked launch to observe after expiry and loss of the opener', async () => {
+    const expired = await prepared(launched);
+    vi.spyOn(Date, 'now').mockReturnValue(expired.expiresAt);
+    const detached = { ...launched, tab: { ...tab, openerTabId: undefined } };
+    h.showPage(detached.tab);
+    h.tabs.create.mockClear();
+    h.tabs.update.mockClear();
+    h.scripting.executeScript.mockClear();
+    h.storage.set.mockClear();
+    h.storage.remove.mockClear();
+
+    expect(await send(inspect, detached)).toBe(BACKUP_REOPEN_REQUIRED);
+    expect(await send(observe, detached)).toBe(BACKUP_REOPEN_REQUIRED);
+    expect(await send({ action: BACKUP_LIST, source }, detached)).toMatchObject({
+      code: 'invalid-message',
+      slots: [],
+    });
+    expect(h.tabs.create).not.toHaveBeenCalled();
+    expect(h.tabs.update).not.toHaveBeenCalled();
+    expect(h.scripting.executeScript).not.toHaveBeenCalled();
+    expect(h.storage.set).not.toHaveBeenCalled();
+    expect(h.storage.remove).not.toHaveBeenCalled();
+    expect(await hasBindings()).toBe(false);
+
+    const fresh = { ...launched, documentId: 'fresh-document', tab: { ...tab, id: 21 } };
+    h.showPage(fresh.tab);
+    expect(await send({ action: BACKUP_LIST, source }, fresh)).toMatchObject({ code: 'listed' });
+    expect(await send(inspect, fresh)).toMatchObject({ code: 'absent' });
+    expect(await prepared(fresh)).toMatchObject({
+      page: { tabId: fresh.tab.id, documentId: fresh.documentId },
+      finishedAt: expired.expiresAt,
+    });
+    expect(h.tabs.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects observation when the opener changes after a good Inspect', async () => {
+    expect(await send(inspect)).toMatchObject({ code: 'absent' });
+    const detached = { ...sender, tab: { ...tab, openerTabId: 99 } };
+    h.showPage(detached.tab);
+    expect(await send(observe, detached)).toBe(BACKUP_REOPEN_REQUIRED);
+    expect(await send(inspect, detached)).toBe(BACKUP_REOPEN_REQUIRED);
+    expect(
+      await send({ ...inspect, target: { ...target, expectedRevision: 1 } }, detached)
+    ).toMatchObject({ code: 'slot-changed' });
+    expect(await send({ ...observe, acknowledgement: 'different' }, detached)).toMatchObject({
+      code: 'evidence-unavailable',
+    });
+    expect(h.tabs.create).not.toHaveBeenCalled();
+    expect(h.scripting.executeScript).not.toHaveBeenCalled();
+    expect(h.storage.set).not.toHaveBeenCalled();
+  });
+
   it.each([sender, launched])('retains only once across a worker restart (%#)', async from => {
     const slots = await runLocalSlotRequest({ action: LIST_LOCAL_SLOTS });
     expect(await send(inspect, from)).toMatchObject({ code: 'absent' });
@@ -332,6 +390,7 @@ describe('Backup Center private runtime boundary', () => {
     h.scripting.executeScript.mockClear();
     // Manual worker stop may take the operator outside the opener tab group.
     const returnedPage = { ...from, tab: { ...tab, openerTabId: undefined } };
+    h.showPage(returnedPage.tab);
     const outcomes = await Promise.all([
       send(retain(capsule), returnedPage),
       send(retain(capsule), returnedPage),
@@ -340,11 +399,11 @@ describe('Backup Center private runtime boundary', () => {
       outcomes.filter(result => (result as { code: string }).code === 'retained')
     ).toHaveLength(1);
     expect(await hasBindings()).toBe(true);
-    expect(await send(inspect, from)).toMatchObject({ code: 'present' });
-    expect(await send(forget, from)).toMatchObject({ code: 'forgotten' });
+    expect(await send(inspect, returnedPage)).toMatchObject({ code: 'present' });
+    expect(await send(forget, returnedPage)).toMatchObject({ code: 'forgotten' });
     vi.resetModules();
-    expect(await send(retain(capsule))).toMatchObject({ code: 'evidence-changed' });
-    expect(await send(inspect)).toMatchObject({ code: 'absent' });
+    expect(await send(retain(capsule), returnedPage)).toMatchObject({ code: 'evidence-changed' });
+    expect(await send(inspect, returnedPage)).toBe(BACKUP_REOPEN_REQUIRED);
     expect(await runLocalSlotRequest({ action: LIST_LOCAL_SLOTS })).toEqual(slots);
     expect(h.tabs.update).not.toHaveBeenCalled();
     expect(h.scripting.executeScript).not.toHaveBeenCalled();

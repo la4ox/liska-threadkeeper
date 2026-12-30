@@ -3,6 +3,7 @@ import {
   BACKUP_INSPECT,
   BACKUP_LIST,
   BACKUP_OBSERVE,
+  BACKUP_REOPEN_REQUIRED,
   BACKUP_RETAIN,
   capsuleCurrent,
   capsuleMatches,
@@ -36,10 +37,12 @@ type Status =
   | 'inspect'
   | 'inspecting'
   | 'absent'
+  | 'absentReopen'
   | 'present'
   | 'readUnavailable'
   | 'observing'
   | 'observationFailed'
+  | 'reopenRequired'
   | 'prepared'
   | 'expired'
   | 'retaining'
@@ -211,6 +214,10 @@ export class BackupCenter {
     const raw = await this.#request({ action: BACKUP_INSPECT, ...selection });
     if (generation !== this.#generation) return;
     this.#busy = undefined;
+    if (raw === BACKUP_REOPEN_REQUIRED) {
+      this.#status = 'absentReopen';
+      return this.#paint();
+    }
     const code = snapshotScopeBindingResult(raw, INSPECT_SCOPE_BINDING)?.code;
     if (code === 'present' || code === 'absent') {
       this.#inspection = code;
@@ -253,6 +260,11 @@ export class BackupCenter {
     });
     if (generation !== this.#generation) return;
     this.#busy = undefined;
+    if (raw === BACKUP_REOPEN_REQUIRED) {
+      this.#reset();
+      this.#status = 'reopenRequired';
+      return this.#paint();
+    }
     const capsule = snapshotBackupPrepared(raw)?.capsule;
     if (
       !capsule ||

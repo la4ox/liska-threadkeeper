@@ -3583,6 +3583,28 @@ This is positive offline producer evidence, not an analyzer pass for the long
 pair. It does not prove a fresh provider response, asset completeness, current
 account ownership or any new destination write. No limit or journal changed.
 
+### E127 — Preparation worked, but the same page could not prepare again
+
+The installed center received a confirmation and the temporary tab closed.
+Control returned after the one-minute deadline. The page reported expiry;
+Inspect confirmed no association. A separately authorized attempt on that
+page returned no confirmation and Inspect again found no association. There
+was no Retain, Forget or chat export. An inactive worker seen after expiry
+does not prove a successful write after worker replacement.
+
+The earlier implementation allowed an absent Inspect to arm Observe even
+when the browser no longer supplied the matching opener. Tests reproduce
+that mismatch. The generic live failure did not identify its cause.
+
+### D74 — Separate eligibility to observe from permission to finish saving
+
+When the opener is missing or different, keep local readback available.
+If the slot is absent, offer a fresh launch from ChatGPT instead of a
+nonfunctional Observe action. Recheck on Observe itself. Keep document-bound
+Retain independent of opener loss; do not renew or transfer expired custody.
+
+Evidence: E124, E127
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3596,9 +3618,10 @@ Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
 Status: E120 proves the binding/Rename/Forget boundary. E124 closes the
-startup failure in E123. Exercise worker inactivity and reload with separate
-approval for the observation. Recheck ordinary exports, branches, attachments
-and both destinations before scaling up.
+startup failure in E123. E127 reaches preparation but not Retain. Use a
+fresh launch and separate approval for the next observation. Verify worker
+inactivity before Retain and reload persistence. Recheck ordinary exports,
+branches, attachments and both destinations before scaling up.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3881,6 +3904,8 @@ catalog admission or update discovery.
 - [evidence] E125: the historical image pair verifies with omissions, while the physically matching long pair exceeds the replay scanner budget #local-only
 - [decision] D73: local byte parity or replay alone cannot authorize either skipping or repeating a provider capture
 - [evidence] E126: producer replay from preserved inputs matched both canonical pairs, the long branch catalog and four File views without changing analyzer limits #local-only
+- [evidence] E127: installed preparation reached expiry without Retain; a later same-page attempt delivered no confirmation and the live cause is unknown #local-only
+- [decision] D74: a lost opener blocks a new observation, not local readback or use of a still-valid document-bound confirmation
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4055,3 +4080,4 @@ catalog admission or update discovery.
 - S159 — [PR #192](https://github.com/la4ox/liska-threadkeeper/pull/192), reviewed head `f376bee`, merged main `674cd7d`; [installed inventory and Inspect](../../STATUS.md#backup-priorities--2026-12-30)
 - S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)
 - S161 — E126 extends S160 with offline [normalization](../../src/archive/normalizers/chatgpt/core.ts), [branch catalog](../../src/archive/branches.ts) and [traversal](../../src/archive/traverse.ts) at `674cd7d`; no fresh capture.
+- S162 — local receipt `LISKA-CENTER-EXPIRY-20261230`; visibility: local-only; preparation, expiry and absent readbacks on the #192 build; [worker route tests](../../test/background/backup-center-route.test.ts) and [page tests](../../test/popup/backup-center.test.ts) cover lost-opener recovery separately.

@@ -8,6 +8,7 @@ import {
   BACKUP_INSPECT,
   BACKUP_LIST,
   BACKUP_OBSERVE,
+  BACKUP_REOPEN_REQUIRED,
   BACKUP_RETAIN,
   snapshotBackupCapsule,
   type BackupRequest,
@@ -165,6 +166,82 @@ describe('Backup Center page custody', () => {
       await h.controller.retain(trusted);
       expect(h.view().canRetain).toBe(false);
       expect(h.send).toHaveBeenCalledTimes(3);
+    }
+  );
+
+  it('blocks fresh consent after expiry on a detached page, but keeps explicit readback', async () => {
+    let inspectReply: unknown;
+    const h = await harness(request =>
+      request.action === BACKUP_INSPECT ? inspectReply : undefined
+    );
+    const c = h.controller;
+    await h.prepare();
+    expect(h.view()).toMatchObject({ status: 'prepared', canRetain: true });
+    await vi.advanceTimersByTimeAsync(SCOPE_BINDING_HANDLE_MS);
+    expect(h.view()).toMatchObject({ status: 'expired', canInspect: true, canRetain: false });
+    expect(h.send).toHaveBeenCalledTimes(3);
+
+    inspectReply = BACKUP_REOPEN_REQUIRED;
+    await c.inspect(trusted);
+    expect(h.view()).toMatchObject({
+      status: 'absentReopen',
+      canInspect: true,
+      canAcknowledge: false,
+      acknowledged: false,
+      canObserve: false,
+      canRetain: false,
+    });
+    c.acknowledge(trusted, true);
+    await c.observe(trusted);
+    await c.retain(trusted);
+    expect(h.send.mock.calls.map(([r]) => r.action)).toEqual([
+      BACKUP_LIST,
+      BACKUP_INSPECT,
+      BACKUP_OBSERVE,
+      BACKUP_INSPECT,
+    ]);
+
+    inspectReply = scopeBindingResult('present');
+    await c.inspect(trusted);
+    expect(h.view()).toMatchObject({ status: 'present', canForget: true, canObserve: false });
+  });
+
+  it('clears consent and calls for reopening when Observe loses the opener after Inspect', async () => {
+    const h = await harness(request =>
+      request.action === BACKUP_OBSERVE ? BACKUP_REOPEN_REQUIRED : undefined
+    );
+    await h.prepare();
+    const c = h.controller;
+    expect(h.view()).toMatchObject({
+      status: 'reopenRequired',
+      canInspect: true,
+      canAcknowledge: false,
+      acknowledged: false,
+      canObserve: false,
+      canRetain: false,
+    });
+    c.acknowledge(trusted, true);
+    await c.observe(trusted);
+    await c.retain(trusted);
+    expect(h.send).toHaveBeenCalledTimes(3);
+    await c.inspect(trusted);
+    expect(h.send).toHaveBeenLastCalledWith({ action: BACKUP_INSPECT, source, target });
+  });
+
+  it.each([{ code: BACKUP_REOPEN_REQUIRED }, BACKUP_REOPEN_REQUIRED + ' '])(
+    'treats a malformed reopen reply (%#) as an ordinary failure',
+    async reply => {
+      let failedInspect = false;
+      const h = await harness(request =>
+        request.action === BACKUP_OBSERVE || (request.action === BACKUP_INSPECT && failedInspect)
+          ? reply
+          : undefined
+      );
+      await h.prepare();
+      expect(h.view()).toMatchObject({ status: 'observationFailed', canRetain: false });
+      failedInspect = true;
+      await h.controller.inspect(trusted);
+      expect(h.view()).toMatchObject({ status: 'readUnavailable', canAcknowledge: false });
     }
   );
 
