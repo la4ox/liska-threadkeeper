@@ -1825,12 +1825,12 @@ function opaqueProbeUrl(primordials: PagePrimordials, input: RequestInfo | URL):
 
 function hasExactOpaqueProbeQuery(primordials: PagePrimordials, url: URL): boolean {
   const search = applyCaptured<string>(primordials, primordials.document.urlSearch, url, []);
-  // Compare the raw query verbatim rather than decoding keys or values. The
-  // two allowed orderings are the whole grammar, so duplicates, extras, and
-  // percent-encoded lookalikes cannot slip through.
+  // Match each observed spelling verbatim on both request and response.
+  // The model-switcher flag is only known in the turns-first form below.
   return (
     search === '?include_has_versions=true&num_turns=10' ||
-    search === '?num_turns=10&include_has_versions=true'
+    search === '?num_turns=10&include_has_versions=true' ||
+    search === '?num_turns=10&include_has_versions=true&include_model_switcher_metadata=false'
   );
 }
 

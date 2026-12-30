@@ -392,10 +392,20 @@ length and SHA-256, valid DOCX ZIP structure, one fetched canonical asset, two
 untouched previews, matching raw provenance, and zero marker tabs. Custom-GPT,
 library-ID, Calpico, retry, and broad content scans remain unsupported.
 
-ChatGPT's newer virtualized UI may request only
-`/backend-api/conversations/{conversationId}?include_has_versions=true&num_turns=10`
-and never issue the legacy full-graph request observed by the original capture
-bridge. A disabled-by-default metadata-only `A-strict` probe now tests whether
+ChatGPT's virtualized UI may request only a page of conversation detail and
+never issue the legacy full-graph request observed by the original capture
+bridge. For `/backend-api/conversations/{conversationId}` the source request
+and its non-redirected response are each checked against these exact raw queries:
+
+- `?include_has_versions=true&num_turns=10`
+- `?num_turns=10&include_has_versions=true`
+- `?num_turns=10&include_has_versions=true&include_model_switcher_metadata=false`
+
+The third spelling was observed in December 2026. It is not a general
+optional parameter. It changes neither the conversation list grammar nor
+the fixed destinations used for the full graph and attachments.
+
+A disabled-by-default metadata-only `A-strict` probe tests whether
 that plural request can serve as an opaque authorization template without
 crossing the credential boundary. The page closure uses captured
 Request accessors/`Request.prototype.clone` as the native brand check, requires
