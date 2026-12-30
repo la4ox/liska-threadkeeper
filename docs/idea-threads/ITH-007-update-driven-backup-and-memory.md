@@ -3605,6 +3605,19 @@ Retain independent of opener loss; do not renew or transfer expired custody.
 
 Evidence: E124, E127
 
+### E128 — An installed confirmation survived idle worker replacement
+
+The #194 Comet installation showed both sides of D74. On an absent slot,
+switching away and back changed Inspect from ready to acknowledge to a
+reopen instruction. A fresh center from the original ChatGPT tab restored
+the choice. No observation ran on the detached page.
+
+One approved observation on the fresh page closed its temporary tab. The
+worker became visibly inactive before the separate Retain click. Retain
+succeeded, and explicit Inspect reported present both immediately and from
+a new center after an extension reload. The operator left the record intact.
+This tests local persistence, not the identity of an account or conversation.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3617,11 +3630,11 @@ request from Retain itself.
 Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
-Status: E120 proves the binding/Rename/Forget boundary. E124 closes the
-startup failure in E123. E127 reaches preparation but not Retain. Use a
-fresh launch and separate approval for the next observation. Verify worker
-inactivity before Retain and reload persistence. Recheck ordinary exports,
-branches, attachments and both destinations before scaling up.
+Status: E120 covers installed binding/Rename/Forget isolation. E124 closes
+the startup failure in E123. E128 completes the installed Retain and reload
+check left open in E127. Route tests, not live traffic inspection, establish
+Retain does not start a provider operation. Keep the existing association.
+Ordinary export regression and portable recovery remain separate checks.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3906,7 +3919,8 @@ catalog admission or update discovery.
 - [evidence] E126: producer replay from preserved inputs matched both canonical pairs, the long branch catalog and four File views without changing analyzer limits #local-only
 - [evidence] E127: installed preparation reached expiry without Retain; a later same-page attempt delivered no confirmation and the live cause is unknown #local-only
 - [decision] D74: a lost opener blocks a new observation, not local readback or use of a still-valid document-bound confirmation
-- [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
+- [evidence] E128: installed opener-loss recovery and one Retain after worker inactivity passed immediate and post-reload Inspect #local-only
+- [tail] T61: installed retention and reload verified; keep the association, with binding-only Forget already verified separately
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -4081,3 +4095,4 @@ catalog admission or update discovery.
 - S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)
 - S161 — E126 extends S160 with offline [normalization](../../src/archive/normalizers/chatgpt/core.ts), [branch catalog](../../src/archive/branches.ts) and [traversal](../../src/archive/traverse.ts) at `674cd7d`; no fresh capture.
 - S162 — local receipt `LISKA-CENTER-EXPIRY-20261230`; visibility: local-only; preparation, expiry and absent readbacks on the #192 build; [worker route tests](../../test/background/backup-center-route.test.ts) and [page tests](../../test/popup/backup-center.test.ts) cover lost-opener recovery separately.
+- S163 — [PR #194](https://github.com/la4ox/liska-threadkeeper/pull/194), reviewed head `c378779`, merged main `9f3c2e6`; [installed retention](../adr/107-private-backup-center-scope-custody.md#installed-retention); local receipt `LISKA-CENTER-RETAIN-20261230`; visibility: local-only; opener loss, worker inactivity and readbacks only.

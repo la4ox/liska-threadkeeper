@@ -2,23 +2,18 @@
 
 ## Backup priorities — 2026-12-30
 
-The [launch fix](docs/adr/107-private-backup-center-scope-custody.md#launch-url-compatibility)
-in #192 (`674cd7d`, 84 installed files / 6,577,157 bytes) restored inventory
-and explicit Inspect after #191. #193 (`c18db63`) changed documentation only.
-Comet then delivered one private confirmation and closed the temporary tab.
-The minute to save elapsed while window control was unavailable. Inspect
-confirmed absence. A separately authorized attempt on that same page returned
-no confirmation; Inspect still reported absent. No Retain or Forget ran.
+PR #194 merged reviewed head `c378779` into `9f3c2e6` with identical trees.
+CI passed 14,353 tests (five skipped); both reviews finished with zero open
+threads. All 84 installed files / 6,578,476 bytes matched the local ZIP.
 
-The old page could offer Observe even when its opening tab link was gone.
-This reproduces the symptom in tests, not a confirmed live cause. Backup
-Center now directs the user to reopen from ChatGPT in that case, preserving
-readback and already prepared confirmations.
-
-Next: verify the reviewed build, launch a fresh center from ChatGPT, select
-and Inspect. With explicit consent, check a single observation, worker
-inactivity before Retain, independent readback and persistence after a
-Liska-only reload. Never retry a lost result automatically.
+The [installed Backup Center](docs/adr/107-private-backup-center-scope-custody.md#installed-retention)
+reproduced opener loss on a tab switch. Inspect directed a fresh launch
+instead of enabling Observe. From that launch, one approved observation
+prepared a confirmation and closed the temporary tab. Comet showed the
+worker switch from active to inactive before one successful Retain. Inspect
+showed the association both immediately and after a Liska-only reload.
+Keep this association; do not repeat Observe or Forget for that evidence.
+It is a local pseudonym, not proof of account or response ownership.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
