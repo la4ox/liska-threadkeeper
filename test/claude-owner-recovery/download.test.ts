@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MAX_CAPSULE_BYTES } from '../../src/claude-owner-recovery/contract';
 import {
   DOWNLOAD_LATE_MS,
   DOWNLOAD_TIMEOUT_MS,
@@ -33,6 +34,20 @@ afterEach(() => {
 });
 
 describe('page-owned recovery download', () => {
+  it('accepts a capsule up to the exact Claude capsule contract cap', () => {
+    const { downloader, state } = setup();
+    downloader.save(new Uint8Array(), state);
+    downloader.save(new Uint8Array(MAX_CAPSULE_BYTES + 1), state);
+    expect(state.mock.calls).toEqual([['failed'], ['failed']]);
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    expect(chrome.downloads.download).not.toHaveBeenCalled();
+
+    downloader.save(new Uint8Array(MAX_CAPSULE_BYTES), state);
+    expect(state).toHaveBeenLastCalledWith('requested');
+    expect(chrome.downloads.download).toHaveBeenCalledOnce();
+    downloader.dispose();
+  });
+
   it('uses the exact bytes with neutral Save As options and only the assigned terminal ID', async () => {
     const { downloader, state } = setup();
     downloader.save(bytes, state);

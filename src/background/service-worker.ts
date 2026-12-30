@@ -11,6 +11,7 @@ import { routeClaudeUpdateCheck } from './claude-update-route';
 import { routeClaudeCandidate } from './claude-candidate-route';
 import { routeClaudeManual } from './claude-manual-route';
 import { routeClaudeOwnerRecovery } from './claude-owner-recovery-route';
+import { routeChatGptScopeRecovery } from './chatgpt-scope-recovery-route';
 import { routeManualTransport } from './claude-manual-transport';
 import { routeSlotPreview } from './slot-preview-route';
 import { ExportOperationController } from './export-operation-controller';
@@ -385,6 +386,8 @@ chrome.runtime.onMessage.addListener(
       claudeListOperations
     );
     if (recovery !== undefined) return recovery;
+    const scopeRecovery = routeChatGptScopeRecovery(message, entryAction, sender, sendResponse);
+    if (scopeRecovery !== undefined) return scopeRecovery;
     const manualTransport = routeManualTransport(message, entryAction, sender, sendResponse);
     if (manualTransport !== undefined) return manualTransport;
     const localSlots = routeChatGptLocalSlots(message, entryAction, sender, sendResponse);

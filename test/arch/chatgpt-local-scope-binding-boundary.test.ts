@@ -123,13 +123,15 @@ it('keeps canonical evidence private and adds no catalog, capture, update, sched
       continue;
     if (/from [^;]*chatgpt-local-scope-bindings?\b/u.test(read(path))) externalImports.push(path);
   }
-  // The separate extension page uses the public result codec; only its own worker
-  // route can borrow binding operations (not the store itself).
+  // The offline recovery reader and verifier use only the canonical byte codec.
+  // Neither receives mutation functions, live evidence or public messaging.
   expect(externalImports.sort()).toEqual([
     'src/background/backup-center-custody.ts',
     'src/background/backup-center-route.ts',
     worker,
     'src/backup-center/controller.ts',
+    'src/chatgpt-scope-recovery/capsule.ts',
+    'src/chatgpt-scope-recovery/reader.ts',
     'src/lib/backup-center-contract.ts',
   ]);
   expect(read('src/lib/messaging.ts')).not.toContain('ChatGptLocalScopeBinding');
@@ -142,6 +144,34 @@ it('keeps canonical evidence private and adds no catalog, capture, update, sched
     'scripting',
   ]);
   expect(JSON.stringify(manifest)).not.toContain('scope-binding');
+});
+
+it('restricts private recovery preparation to the read-only storage and codec boundary', () => {
+  const root = 'src/chatgpt-scope-recovery/';
+  const common = [
+    '../chatgpt-local-scope-bindings/codec',
+    '../chatgpt-local-slots/codec',
+    '../lib/chatgpt-local-slot-contract',
+  ];
+  const allowed = {
+    'reader.ts': [...common, '../lib/readonly-existing-idb'],
+    'capsule.ts': [...common, '../lib/sha256'],
+    'prepare.ts': [
+      '../background/chatgpt-local-mutation-flight',
+      '../chatgpt-local-slots/codec',
+      '../lib/chatgpt-local-slot-contract',
+      '../lib/readonly-existing-idb',
+      './reader',
+      './protocol',
+      './capsule',
+    ],
+  };
+  for (const [file, boundaries] of Object.entries(allowed)) {
+    expect(imports(root + file)).toEqual(boundaries.sort());
+    expect(read(root + file)).not.toMatch(
+      /\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket)\s*\(|\bchrome\.|\bconsole\.|\b(?:localStorage|sessionStorage)\b|\.(?:open|put|add|delete|update|deleteDatabase|createObjectStore)\s*\(|['"]readwrite['"]/u
+    );
+  }
 });
 
 it('ships the Backup Center launcher and slot editor, never the older association panel', () => {

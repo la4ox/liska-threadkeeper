@@ -29,7 +29,16 @@ part of the source address differed. The diagnostic keeps only a fixed code
 on the scoped export operation; no capture rule or archive format changed.
 Next: verify the actual address shape without retaining private values.
 Do not broaden accepted requests on a guess or proceed to the long control
-until the short control produces a verified snapshot.
+until the short control produces a verified snapshot. #195 merged reviewed
+head `a63b959` into `dab6374` (14,395 passed, five skipped). All 86 installed
+files / 6,582,059 bytes matched the final ZIP. The live diagnostic above was
+not repeated on that final build.
+
+[ADR-108](docs/adr/108-private-chatgpt-scope-recovery.md) now connects
+the ChatGPT slot and binding to a private, explicitly acknowledged export
+page. Only synthetic records and download events have been tested. The
+installed Save As and independent byte check still require the user's
+separate acknowledgement. Do not rely on the association for resume.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the

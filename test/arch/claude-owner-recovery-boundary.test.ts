@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import { closure, modules } from './recovery-closure';
 import { describe, expect, it } from 'vitest';
 import { RECOVERY_PAGE } from '../../src/claude-owner-recovery/contract';
 
@@ -10,40 +10,7 @@ const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 const folder = 'src/claude-owner-recovery/';
 const route = 'src/background/claude-owner-recovery-route.ts';
 const reader = 'src/lib/readonly-existing-idb.ts';
-const resolve = (from: string, imported: string) => {
-  expect(imported.startsWith('.'), from).toBe(true);
-  const file = path.posix.join(path.posix.dirname(from), imported);
-  return existsSync(path.join(root, file + '.ts')) ? file + '.ts' : file + '/index.ts';
-};
 
-function closure(entry: string) {
-  const seen = new Set<string>();
-  function visit(file: string) {
-    if (seen.has(file)) return;
-    seen.add(file);
-    const tree = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
-    function walk(node: ts.Node) {
-      if (ts.isCallExpression(node))
-        expect(node.expression.getText(tree), file).not.toMatch(
-          /^(?:import|require|eval|Function)$/u
-        );
-      if (
-        (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-        node.moduleSpecifier &&
-        !(ts.isImportDeclaration(node) ? node.importClause?.isTypeOnly : node.isTypeOnly)
-      ) {
-        expect(ts.isStringLiteral(node.moduleSpecifier), file).toBe(true);
-        visit(resolve(file, (node.moduleSpecifier as ts.StringLiteral).text));
-      }
-      ts.forEachChild(node, walk);
-    }
-    walk(tree);
-  }
-  visit(entry);
-  return [...seen].sort();
-}
-
-const modules = (prefix: string, names: string[]) => names.map(name => `src/${prefix}/${name}.ts`);
 const common = [
   ...modules('claude-owner-recovery', ['capsule', 'contract']),
   ...modules('lib', [
@@ -78,6 +45,7 @@ describe('isolated Claude owner recovery export', () => {
     const pageClosure = [
       ...common,
       ...modules('claude-owner-recovery', ['app', 'download', 'entry']),
+      ...modules('lib', ['private-recovery-download']),
     ].sort();
     const routeClosure = [
       ...common,
