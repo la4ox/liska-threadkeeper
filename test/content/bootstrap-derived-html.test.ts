@@ -204,6 +204,30 @@ describe('bootstrap canonical HTML delivery', () => {
     expect(mocks.order.at(-1)).toBe('markdown');
   });
 
+  it('shows an immediate partial-view warning instead of a green save for ChatGPT DOM fallback', async () => {
+    vi.useFakeTimers();
+    try {
+      const { data } = extraction(false);
+      mocks.extract.mockResolvedValue({
+        success: true,
+        data: { ...data!, capture: { mode: 'dom-fallback', completeness: 'partial' } },
+        chatGptGraphIssue: 'conversation-response-timeout',
+      });
+      await handleSync();
+      expect(mocks.order).toEqual(['markdown']);
+      expect(mocks.showWarningToast).toHaveBeenCalledWith(
+        expect.stringContaining('Partial ChatGPT view')
+      );
+      expect(mocks.showToast).not.toHaveBeenCalledWith('Saved locally', 'success');
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(mocks.showWarningToast).toHaveBeenCalledWith(
+        expect.stringContaining(DERIVED_HTML_UNAVAILABLE_WARNING)
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('warns instead of fabricating HTML for a rendered fallback', async () => {
     vi.useFakeTimers();
     try {

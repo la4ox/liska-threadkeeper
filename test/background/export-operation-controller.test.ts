@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { webcrypto } from 'node:crypto';
 import { ExportOperationController } from '../../src/background/export-operation-controller';
+import type { ChatGptGraphIssue } from '../../src/lib/chatgpt-graph-issue';
 import { DEFAULT_SYNC_SETTINGS } from '../../src/lib/settings-schema';
 import {
   EXPORT_DURABLE_ACTIONS,
@@ -16,16 +17,17 @@ const route = 'https://chatgpt.com/c/01234567-89ab-4cde-8f01-23456789abcd';
 const extensionId = 'test-extension-id';
 const url = (path: string) => `chrome-extension://${extensionId}/${path}`;
 const toolbar = { id: extensionId, url: url('src/popup/index.html') };
-const source = () =>
+const graphIssue = 'opaque-replay-target-not-observed' satisfies ChatGptGraphIssue;
+const source = (claimRoute = route) =>
   ({
     id: extensionId,
-    tab: { id: 7, windowId: 3, url: route },
+    tab: { id: 7, windowId: 3, url: claimRoute },
     frameId: 0,
     documentId: 'document-one',
-    url: route,
+    url: claimRoute,
   }) as chrome.runtime.MessageSender;
 
-function fixture() {
+function fixture(claimRoute = route) {
   let clock = 1_000;
   let stored: Record<string, unknown> = {};
   let settings = {
@@ -33,7 +35,7 @@ function fixture() {
     obsidianApiKey: 'synthetic',
     outputOptions: { file: true, obsidian: false, clipboard: false },
   };
-  const tab = { id: 7, windowId: 3, url: route, title: 'Synthetic target' };
+  const tab = { id: 7, windowId: 3, url: claimRoute, title: 'Synthetic target' };
   const readSettings = vi.fn(async () => settings);
   let latestClaim: ExportClaim | undefined;
   let controller: ExportOperationController;
@@ -61,8 +63,12 @@ function fixture() {
       sendMessage: vi.fn(async (_id: number, message: Record<string, unknown>) => {
         if (message.action === 'beginExportOperation') {
           latestClaim = (await controller.handle(
-            { action: 'claimExportOperation', intentId: message.intentId as string, route },
-            source()
+            {
+              action: 'claimExportOperation',
+              intentId: message.intentId as string,
+              route: claimRoute,
+            },
+            source(claimRoute)
           )) as ExportClaim;
           return { accepted: latestClaim.success };
         }
@@ -114,21 +120,22 @@ function fixture() {
     settings: (update: Partial<typeof settings>) => {
       settings = { ...settings, ...update };
     },
-    complete: () =>
+    complete: (issue?: ChatGptGraphIssue, sender = source(claimRoute)) =>
       controller.handle(
         {
           action: 'completeExportOperation',
           exportOperationId: latestClaim!.exportOperationId!,
           outcome: 'ended',
+          ...(issue === undefined ? {} : { chatGptGraphIssue: issue }),
         },
-        source()
+        sender
       ),
     start: async (mode: 'current' | 'selected' = 'current') =>
       controller.handle(
         {
           action: 'startExportOperation',
           mode,
-          expectedTarget: { tabId: 7, route },
+          expectedTarget: { tabId: 7, route: claimRoute },
           expectedOutputs: ['file'],
         },
         toolbar
@@ -1165,6 +1172,7 @@ describe('worker-owned export generations', () => {
           action: 'completeExportOperation',
           exportOperationId: f.claim.exportOperationId!,
           outcome: 'branch-preparation-ended',
+          chatGptGraphIssue: graphIssue,
         },
         source()
       );
@@ -1175,6 +1183,7 @@ describe('worker-owned export generations', () => {
           phase: 'completed',
           mode: 'selected',
           outcome: 'branch-preparation-ended',
+          ...(phase === 'preparing' ? { chatGptGraphIssue: graphIssue } : {}),
         },
       };
       expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).toMatchObject(
@@ -1184,9 +1193,10 @@ describe('worker-owned export generations', () => {
         operations: [{ outcome: 'branch-preparation-ended' }],
       });
       f.restart();
-      expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).toMatchObject(
-        expected
-      );
+      const reopened = await f.controller.handle({ action: 'getExportStatus' }, toolbar);
+      expect(reopened).toMatchObject(expected);
+      if (phase === 'awaiting-selection')
+        expect(reopened).not.toHaveProperty('operation.chatGptGraphIssue');
       expect(await f.authorize('saveToOutputs', { outputs: ['file'] })).toBe(false);
     }
   );
@@ -1221,15 +1231,69 @@ describe('worker-owned export generations', () => {
           exportOperationId: f.claim.exportOperationId!,
           // A content claim cannot label an authorized export as no-save.
           outcome: 'branch-preparation-ended',
+          ...(mode === 'selected' ? { chatGptGraphIssue: graphIssue } : {}),
         },
         source()
       );
       f.restart();
-      expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).toMatchObject({
+      const status = await f.controller.handle({ action: 'getExportStatus' }, toolbar);
+      expect(status).toMatchObject({
         operation: { mode, phase: 'completed', outcome: 'ended' },
       });
+      expect(status).not.toHaveProperty('operation.chatGptGraphIssue');
     }
   );
+  it('lets only the owned document report an issue, and reopening retains the first receipt', async () => {
+    const f = fixture();
+    await f.start();
+    const id = f.claim.exportOperationId;
+    await expect(
+      f.complete(graphIssue, { ...source(), documentId: 'other-document' })
+    ).resolves.toMatchObject({ success: false });
+    expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).toMatchObject({
+      operation: { phase: 'exporting' },
+    });
+    await expect(f.complete(graphIssue)).resolves.toEqual({ success: true });
+    const writes = f.api.storage.session.set.mock.calls.length;
+    await expect(f.complete('conversation-request-timeout')).resolves.toEqual({ success: true });
+    await expect(f.complete()).resolves.toEqual({ success: true });
+    expect(f.api.storage.session.set).toHaveBeenCalledTimes(writes);
+    f.restart();
+    expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).toMatchObject({
+      operation: { id, phase: 'completed', outcome: 'ended', chatGptGraphIssue: graphIssue },
+    });
+    expect(await f.authorize('saveToOutputs', { outputs: ['file'] })).toBe(false);
+    expect(await f.start()).toMatchObject({ operation: { phase: 'exporting' } });
+    expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).not.toHaveProperty(
+      'operation.chatGptGraphIssue'
+    );
+  });
+  it('completes with the generic outcome when diagnostic data is invalid', async () => {
+    const f = fixture();
+    await f.start();
+    await expect(f.complete('unbounded provider data' as never)).resolves.toEqual({
+      success: true,
+    });
+    // A replay cannot amend even a generic terminal receipt.
+    await f.complete(graphIssue);
+    f.restart();
+    const status = await f.controller.handle({ action: 'getExportStatus' }, toolbar);
+    expect(status).toMatchObject({ operation: { phase: 'completed', outcome: 'ended' } });
+    expect(status).not.toHaveProperty('operation.chatGptGraphIssue');
+    expect(JSON.stringify(f.stored)).not.toContain('unbounded provider data');
+  });
+  it('does not attach a ChatGPT graph issue to another provider', async () => {
+    const f = fixture('https://claude.ai/chat/01234567-89ab-4cde-8f01-23456789abcd');
+    await f.start();
+    await expect(f.complete(graphIssue)).resolves.toEqual({ success: true });
+    f.restart();
+    const status = await f.controller.handle({ action: 'getExportStatus' }, toolbar);
+    expect(status).toMatchObject({
+      target: { platform: 'claude' },
+      operation: { phase: 'completed', outcome: 'ended' },
+    });
+    expect(status).not.toHaveProperty('operation.chatGptGraphIssue');
+  });
   it('completion cannot turn cancellation into a completed result', async () => {
     const f = fixture();
     await f.start('selected');
@@ -1242,6 +1306,7 @@ describe('worker-owned export generations', () => {
         action: 'completeExportOperation',
         exportOperationId: f.claim.exportOperationId!,
         outcome: 'branch-preparation-ended',
+        chatGptGraphIssue: graphIssue,
       },
       source()
     );
@@ -1249,6 +1314,41 @@ describe('worker-owned export generations', () => {
     const status = await f.controller.handle({ action: 'getExportStatus' }, toolbar);
     expect(status).toMatchObject({ operation: { phase: 'cancelled' } });
     expect(status).not.toHaveProperty('operation.outcome');
+    expect(status).not.toHaveProperty('operation.chatGptGraphIssue');
+  });
+  it.each([
+    ['arbitrary text', { chatGptGraphIssue: '<script>provider text</script>' }],
+    ['explicit null', { chatGptGraphIssue: null }],
+    ['live', { phase: 'exporting', outcome: undefined }],
+    ['cancelled', { phase: 'cancelled', outcome: undefined }],
+    ['missing outcome', { outcome: undefined }],
+    [
+      'picker opened',
+      {
+        mode: 'selected',
+        outcome: 'branch-preparation-ended',
+        selectionId: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+      },
+    ],
+    [
+      'choice authorized',
+      { mode: 'selected', choice: 1, selectionId: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' },
+    ],
+    ['another provider', {}],
+  ])('rejects invalid graph-issue metadata on hydration: %s', async (scenario, alterations) => {
+    const f = fixture(
+      scenario === 'another provider'
+        ? 'https://claude.ai/chat/01234567-89ab-4cde-8f01-23456789abcd'
+        : route
+    );
+    await f.start();
+    await f.complete();
+    const stored = f.stored[EXPORT_STATE_KEY] as { operations: Array<Record<string, unknown>> };
+    Object.assign(stored.operations[0], { chatGptGraphIssue: graphIssue }, alterations);
+    f.restart();
+    expect(await f.controller.handle({ action: 'getExportStatus' }, toolbar)).not.toHaveProperty(
+      'operation'
+    );
   });
   it('rejects unbounded completion text and corrupt persisted outcome metadata', async () => {
     const f = fixture();

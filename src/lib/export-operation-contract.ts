@@ -1,3 +1,4 @@
+import type { ChatGptGraphIssue } from './chatgpt-graph-issue';
 import { platformForHost } from './platform-registry';
 import type { AIPlatform, ContentScriptSettings, OutputDestination } from './types';
 
@@ -39,6 +40,7 @@ export interface ExportStatus {
     mode: ExportMode;
     selectionId?: string;
     outcome?: ExportTerminalOutcome;
+    chatGptGraphIssue?: ChatGptGraphIssue;
   };
   options?: ExportBranchOption[];
 }
@@ -65,6 +67,7 @@ export type ExportControlMessage =
       action: 'completeExportOperation';
       exportOperationId: string;
       outcome: ExportTerminalOutcome;
+      chatGptGraphIssue?: ChatGptGraphIssue;
     };
 export interface ExportClaim {
   success: boolean;

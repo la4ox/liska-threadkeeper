@@ -1923,6 +1923,18 @@
   "export_outcome_branch_preparation_ended": {
     "message": "エクスポート対象を選ばないままブランチの準備が終了しました。何も保存されていません。"
   },
+  "export_graphIssue_current": {
+    "message": "会話全体をエクスポートできませんでした。表示された代替結果がある場合、それは部分的なものです。出力先を確認してください。コード: $CODE$。",
+    "placeholders": {
+      "code": { "content": "$1" }
+    }
+  },
+  "export_graphIssue_selected": {
+    "message": "ブランチを利用できません。何も保存されていません。コード: $CODE$。",
+    "placeholders": {
+      "code": { "content": "$1" }
+    }
+  },
   "recovery_title": { "message": "Claude オーナーの復旧カプセル" },
   "recovery_linkHelp": {
     "message": "既存の Claude スロット 1 件から、停止中の非公開メタデータを書き出す"

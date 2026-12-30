@@ -15,6 +15,19 @@ showed the association both immediately and after a Liska-only reload.
 Keep this association; do not repeat Observe or Forget for that evidence.
 It is a local pseudonym, not proof of account or response ownership.
 
+**Fresh ChatGPT regression is blocked at graph acquisition.** The installed
+#194 control wrote a partial rendered note to both destinations, with no new
+capture folder in either. Choose branch ended before a choice. The browser
+reported a passive request timeout, but that is not the final cause: normal
+mode can try its separate graph path once after that timeout. The old popup
+preserved neither the reason for a partial view nor the branch failure code.
+
+The diagnostic change keeps only a fixed terminal graph code on the scoped
+export operation and marks a rendered fallback immediately. It changes no
+provider or storage permissions, retry policy, note bytes or archive format.
+Next: inspect one fresh Choose branch result on the short control before
+proceeding to the long control. Do not equate note success with an archive.
+
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
 image pair verified the supplied bytes but retained a partial-capture warning.

@@ -39,6 +39,7 @@ import {
   type ChatGptTransientAssetResolver,
 } from '../../lib/chatgpt-capture-contract';
 import { MAX_CONTENT_SIZE } from '../../lib/constants';
+import { CHATGPT_CURRENT_BRANCH_ERROR_CODES } from '../../lib/chatgpt-graph-issue';
 import type { ChatGptCaptureStageAccess } from '../../lib/chatgpt-capture-stage-access';
 import { bytesToBase64 } from '../../lib/image-utils';
 import { canonicalBase64ByteLength } from '../../lib/base64';
@@ -108,18 +109,7 @@ const ARTIFACT_ID = 'conversation';
 const ARTIFACT_PATH = 'responses/conversation.json';
 const CAPTURE_ID_PREFIX = 'capture-chatgpt-';
 
-export const CHATGPT_CURRENT_BRANCH_ERROR_CODES = [
-  'invalid-conversation-id',
-  'capture-failed',
-  'capture-response-invalid',
-  'capture-payload-invalid',
-  'capture-id-unavailable',
-  'capture-id-invalid',
-  'runtime-message-failed',
-  'capture-integrity-failed',
-  'normalization-failed',
-  'projection-failed',
-] as const;
+export { CHATGPT_CURRENT_BRANCH_ERROR_CODES };
 
 export type ChatGptCurrentBranchErrorCode =
   | (typeof CHATGPT_CURRENT_BRANCH_ERROR_CODES)[number]

@@ -7,6 +7,7 @@ import type { RawCaptureBundle } from '../archive/capture';
 import type { LiskaThreadArchive } from '../archive/types';
 import type { StagedBinaryAssetDescriptor } from '../shared/binary-asset-descriptor';
 import type { ArchiveStageDescriptor } from './archive-stage-contract';
+import type { ChatGptGraphIssue } from './chatgpt-graph-issue';
 import type { ChatGptRouteFamily } from './chatgpt-owner-context';
 import type { DerivedHtmlArtifact, DerivedOutputSource } from './derived-presentation-contract';
 import type {
@@ -988,6 +989,8 @@ export interface SaveResponse {
  */
 export interface ExtractionResult {
   success: boolean;
+  /** Operation-only reason, never a field of the conversation or its archive. */
+  chatGptGraphIssue?: ChatGptGraphIssue;
   /** A trusted local picker was dismissed before any output was requested. */
   cancelled?: boolean;
   data?: ConversationData;

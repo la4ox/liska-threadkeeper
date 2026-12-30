@@ -2030,6 +2030,18 @@
   "export_outcome_branch_preparation_ended": {
     "message": "Branch preparation ended without an export choice. Nothing was saved."
   },
+  "export_graphIssue_current": {
+    "message": "The full conversation could not be exported. Any rendered fallback is partial. Check the outputs. Code: $CODE$.",
+    "placeholders": {
+      "code": { "content": "$1" }
+    }
+  },
+  "export_graphIssue_selected": {
+    "message": "Branches are unavailable. Nothing was saved. Code: $CODE$.",
+    "placeholders": {
+      "code": { "content": "$1" }
+    }
+  },
   "recovery_title": { "message": "Claude owner recovery capsule" },
   "recovery_linkHelp": { "message": "Export private paused metadata for one existing Claude slot" },
   "recovery_kicker": { "message": "Liska · Archive tools" },

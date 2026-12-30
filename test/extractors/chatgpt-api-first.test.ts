@@ -212,9 +212,53 @@ describe('ChatGPTExtractor API-first bridge', () => {
     expect(captureCurrentBranch).toHaveBeenCalledWith(CONVERSATION_ID, false);
     expect(captureReplayCurrentBranch).toHaveBeenCalledWith(CONVERSATION_ID, false);
     expect(result.success).toBe(true);
+    expect(result.chatGptGraphIssue).toBeUndefined();
     expect(result.chatGptStructuredPresentationContext).toBe(retained);
     expect(result.structuredPresentationContext).toBe(retained);
     expect(result.data?.capture).toEqual({ mode: 'structured-api', completeness: 'complete' });
+  });
+
+  it.each(['current', 'selected'] as const)(
+    'reports only the final fixed graph stop after a passive timeout (%s)',
+    async mode => {
+      renderedConversation();
+      const capture = vi
+        .fn()
+        .mockRejectedValue(new ChatGptCurrentBranchError('conversation-request-timeout'));
+      const replay = vi.fn().mockRejectedValue(
+        new ChatGptCurrentBranchError('capture-failed', {
+          detailCode: 'opaque-replay-target-not-observed',
+        })
+      );
+      const extractor = new ChatGPTExtractor({
+        captureCurrentBranch: capture,
+        captureArchive: capture,
+        captureReplayCurrentBranch: replay,
+        captureReplayArchive: replay,
+        manifestAllowsStructuredCapture: () => true,
+      });
+      extractor.setBranchExportMode(mode);
+      const result = await extractor.extract();
+      expect(capture).toHaveBeenCalledOnce();
+      expect(replay).toHaveBeenCalledOnce();
+      expect(result.chatGptGraphIssue).toBe('opaque-replay-target-not-observed');
+      expect(result.success).toBe(mode === 'current');
+      if (mode === 'current') expect(result.data).not.toHaveProperty('chatGptGraphIssue');
+      else expect(result.data).toBeUndefined();
+    }
+  );
+
+  it('does not carry an unrecognized detail into operation metadata', async () => {
+    renderedConversation();
+    const extractor = new ChatGPTExtractor({
+      captureCurrentBranch: vi.fn().mockRejectedValue(
+        new ChatGptCurrentBranchError('capture-failed', {
+          detailCode: 'opaque-replay-synthetic-unlisted-detail',
+        })
+      ),
+      manifestAllowsStructuredCapture: () => true,
+    });
+    expect((await extractor.extract()).chatGptGraphIssue).toBe('capture-failed');
   });
 
   it('does not replay a passive capture that already claimed the provider request', async () => {
@@ -661,6 +705,7 @@ describe('ChatGPTExtractor API-first bridge', () => {
     expect(captureArchive).not.toHaveBeenCalled();
     expect(result).toEqual({
       success: false,
+      chatGptGraphIssue: 'permission-unavailable',
       error: 'ChatGPT complete graph is unavailable for branch selection (permission-unavailable).',
     });
   });
@@ -678,6 +723,7 @@ describe('ChatGPTExtractor API-first bridge', () => {
 
     expect(result).toEqual({
       success: false,
+      chatGptGraphIssue: 'route-unavailable',
       error: 'ChatGPT complete graph is unavailable for branch selection (route-unavailable).',
     });
   });
