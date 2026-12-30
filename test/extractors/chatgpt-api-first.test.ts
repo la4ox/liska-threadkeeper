@@ -4,9 +4,11 @@ import {
   ChatGPTExtractor,
 } from '../../src/content/extractors/chatgpt';
 import {
+  CHATGPT_CURRENT_BRANCH_ERROR_CODES,
   ChatGptCurrentBranchError,
   type ChatGptArchiveCapture,
 } from '../../src/content/capture/chatgpt-current-branch';
+import { isChatGptGraphIssue } from '../../src/lib/chatgpt-graph-issue';
 import type { ArchiveProjectionResult } from '../../src/content/archive-projection';
 import type {
   ArchiveCompanionBundle,
@@ -25,6 +27,10 @@ import {
 } from '../fixtures/dom-helpers';
 
 const CONVERSATION_ID = '01234567-89ab-4cde-8f01-23456789abcd';
+
+it('covers every current-branch stop in the separate operation diagnostic allowlist', () => {
+  expect(CHATGPT_CURRENT_BRANCH_ERROR_CODES.filter(code => !isChatGptGraphIssue(code))).toEqual([]);
+});
 
 function projection(toolContent?: string): ArchiveProjectionResult {
   return {

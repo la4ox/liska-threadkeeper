@@ -22,11 +22,14 @@ reported a passive request timeout, but that is not the final cause: normal
 mode can try its separate graph path once after that timeout. The old popup
 preserved neither the reason for a partial view nor the branch failure code.
 
-The diagnostic change keeps only a fixed terminal graph code on the scoped
-export operation and marks a rendered fallback immediately. It changes no
-provider or storage permissions, retry policy, note bytes or archive format.
-Next: inspect one fresh Choose branch result on the short control before
-proceeding to the long control. Do not equate note success with an archive.
+The installed diagnostic candidate `8805e22` reported
+`opaque-replay-source-request-target-mismatch` on Choose branch, both in the
+notification and the popup. This locates the stop before dispatch, not which
+part of the source address differed. The diagnostic keeps only a fixed code
+on the scoped export operation; no capture rule or archive format changed.
+Next: verify the actual address shape without retaining private values.
+Do not broaden accepted requests on a guess or proceed to the long control
+until the short control produces a verified snapshot.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the

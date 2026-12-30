@@ -3643,6 +3643,15 @@ the conversation in a future baseline.
 
 Evidence: E125, E129
 
+### E130 — The secondary path rejected the request target before dispatch
+
+The initial diagnostic candidate reported the same fixed
+`opaque-replay-source-request-target-mismatch` in the branch notification
+and popup. Neither inventory changed. This identifies the secondary stop,
+not the precise component of the address. It is not evidence that the full
+graph endpoint refused the request. Keep the existing acceptance rules
+until the actual variation is known.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3947,6 +3956,7 @@ catalog admission or update discovery.
 - [evidence] E128: installed opener-loss recovery and one Retain after worker inactivity passed immediate and post-reload Inspect #local-only
 - [evidence] E129: fresh File and Obsidian notes were partial, no new archive appeared and the passive timeout alone does not identify the terminal cause #local-only
 - [decision] D75: show bounded graph failure separately from note delivery and keep fallback notes out of verified snapshot counts
+- [evidence] E130: the installed diagnostic reported a request target mismatch before dispatch, without identifying which address component changed #local-only
 - [tail] T61: installed retention and reload verified; keep the association, with binding-only Forget already verified separately
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4124,3 +4134,4 @@ catalog admission or update discovery.
 - S162 — local receipt `LISKA-CENTER-EXPIRY-20261230`; visibility: local-only; preparation, expiry and absent readbacks on the #192 build; [worker route tests](../../test/background/backup-center-route.test.ts) and [page tests](../../test/popup/backup-center.test.ts) cover lost-opener recovery separately.
 - S163 — [PR #194](https://github.com/la4ox/liska-threadkeeper/pull/194), reviewed head `c378779`, merged main `9f3c2e6`; [installed retention](../adr/107-private-backup-center-scope-custody.md#installed-retention); local receipt `LISKA-CENTER-RETAIN-20261230`; visibility: local-only; opener loss, worker inactivity and readbacks only.
 - S164 — local receipt `LISKA-GRAPH-FALLBACK-20261230`; visibility: local-only; paired note metadata and unchanged inventory at `9f3c2e6`; [capture selection](../../src/content/extractors/chatgpt.ts) and [operation outcome](../../src/background/export-operation-controller.ts).
+- S165 — local receipt `LISKA-GRAPH-OUTCOME-20261230`; visibility: local-only; fixed UI outcome on `8805e22` and unchanged inventories only; [request target check](../../src/content/capture/chatgpt-document-start.ts).
