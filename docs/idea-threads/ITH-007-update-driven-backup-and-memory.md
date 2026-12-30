@@ -3549,6 +3549,26 @@ opened Backup Center in Comet with one existing slot and no preselection.
 Explicit selection and Inspect reported an absent association. No observation
 or mutation followed; restart-stable Retain remains unproved in the browser.
 
+### E125 — Matching archive copies can still be partial or exceed replay limits
+
+The two retained ChatGPT regression controls had equal File and Obsidian
+core files: all seven for images and all three for the long conversation.
+The offline analyzer from main verified both image cores as byte-identical
+with a partial-capture reason: four fetched images and two unattempted records.
+On the long control the JSON scanner reached value 1,000,001 while reading
+the first canonical file, before canonical replay. No budget changed. File-only
+HTML and Text matched their separate receipts on both controls.
+
+### D73 — Keep physical parity, content completeness and resume eligibility separate
+
+Do not treat matching copies or verified replay alone as a reason to skip a
+baseline item. Preserve a partial result and its omission states. A limit stop
+does not prove a corrupt capture and must not silently trigger another provider
+read. Resume needs the exact owner, purpose and destination evidence for the
+intended operation.
+
+Evidence: E18, E27, E70, E125
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3844,6 +3864,8 @@ catalog admission or update discovery.
 - [evidence] E123: installed center launch reached inventory failure while the popup listed one slot; the original-context URL mismatch is reproduced synthetically #live
 - [decision] D72: match the exact launch context and cleaned page separately; verify read-only startup before observing again
 - [evidence] E124: the installed center listed one slot and returned absent on explicit Inspect without observing or retaining #live
+- [evidence] E125: the historical image pair verifies with omissions, while the physically matching long pair exceeds the replay scanner budget #local-only
+- [decision] D73: local byte parity or replay alone cannot authorize either skipping or repeating a provider capture
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4016,3 +4038,4 @@ catalog admission or update discovery.
 - S157 — local receipt `LISKA-CHATGPT-BACKUP-CENTER-CUSTODY-IMPLEMENTATION-20261213`; visibility: local-only; repeated same-worker liveness failure, opaque capsule/commitment boundary, safe aggregate tests/build/review evidence and zero installed/catalog/update/scheduler authority only
 - S158 — [PR #191](https://github.com/la4ox/liska-threadkeeper/pull/191), reviewed head `27cc360`, merged main `9db76b8`; [installed launch checkpoint](../../STATUS.md#backup-priorities--2026-12-30) and [entry regression](../../test/backup-center/entry.test.ts)
 - S159 — [PR #192](https://github.com/la4ox/liska-threadkeeper/pull/192), reviewed head `f376bee`, merged main `674cd7d`; [installed inventory and Inspect](../../STATUS.md#backup-priorities--2026-12-30)
+- S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)

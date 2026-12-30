@@ -26,6 +26,12 @@ Next: with explicit consent, check one observation, Retain after worker
 inactivity, independent readback and extension reload. Do not retry a lost
 result. The one-minute window begins at observation completion, not Inspect.
 
+Offline controls: the two historical image/long snapshot pairs still match
+across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
+image pair verified the supplied bytes but retained a partial-capture warning.
+The long pair hit the analyzer's JSON-value ceiling before replay. Neither
+comparison proves a fresh capture or authorizes a skip; see ITH-007 E125.
+
 Prioritize recoverable conversations: recheck ordinary ChatGPT exports,
 branches, files, images and destination receipts; privately export the slot
 and association before depending on them; build a slow resumable baseline
