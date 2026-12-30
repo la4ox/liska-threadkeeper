@@ -42,9 +42,6 @@ function receipt(a: Attempt) {
   const state = inFlight(a.phase) ? (active.has(a.attemptId) ? 'in-flight' : 'unknown') : a.phase;
   return manualReceipt(state, 1, a.readbacks.length);
 }
-function observedOr(a: Attempt | null, empty: 'none' | 'eligible' | 'stopped') {
-  return a ? receipt(a) : manualReceipt(empty);
-}
 async function destination(snapshot: ExtensionSettings) {
   if (!snapshot.outputOptions.obsidian || !snapshot.obsidianApiKey)
     throw Error('destination-unavailable');
@@ -58,6 +55,20 @@ async function destination(snapshot: ExtensionSettings) {
     JSON.stringify(['obsidian-readback/1', settings.obsidianUrl, settings.vaultPath])
   );
   return { settings, plan };
+}
+
+// Historical readbacks and charges survive a change of destination. They
+// cannot confirm the new plan or make its Start button resumable.
+async function storedReceipt(a: Attempt, deps: ManualServices) {
+  if (a.phase !== 'reserved' && a.phase !== 'confirmed' && a.phase !== 'confirmed-empty')
+    return receipt(a);
+  try {
+    const { plan } = await destination(await deps.settings());
+    if (a.destinationPlanDigest === plan) return receipt(a);
+  } catch {
+    // Missing current settings do not erase the existing operation.
+  }
+  return manualReceipt('destination-unverified', 1, a.readbacks.length);
 }
 type Session = InstanceType<typeof CollectorSession>;
 async function verify(session: Session, deps: ManualServices, settings?: ExtensionSettings) {
@@ -236,19 +247,19 @@ async function localCommand(
   prior: Attempt | null,
   deps: ManualServices
 ) {
-  const empty = source.stopped ? 'stopped' : 'none';
-  if (prior && prior.binding.conversationId !== source.identity.conversationId)
-    return manualReceipt('stopped', 1, prior.readbacks.length);
-  if (prior && driftedTerminal(prior, source))
-    return manualReceipt('unknown', 1, prior.readbacks.length);
-  if (request.command === 'recover') {
-    if (prior && orphaned(prior, source))
-      return receipt(await change(deps, prior, { kind: 'unknown' }));
-    return observedOr(prior, empty);
+  if (!prior) {
+    if (!source.binding || request.command === 'recover')
+      return manualReceipt(source.stopped ? 'stopped' : 'none');
+    if (request.command === 'inspect') return manualReceipt('eligible');
+    return;
   }
-  if (!source.binding || request.command === 'inspect')
-    return observedOr(prior, source.binding ? 'eligible' : empty);
-  if (prior && prior.phase !== 'reserved') return receipt(prior);
+  if (prior.binding.conversationId !== source.identity.conversationId)
+    return manualReceipt('stopped', 1, prior.readbacks.length);
+  if (driftedTerminal(prior, source)) return manualReceipt('unknown', 1, prior.readbacks.length);
+  if (request.command === 'recover' && orphaned(prior, source))
+    return receipt(await change(deps, prior, { kind: 'unknown' }));
+  if (request.command === 'start' && prior.phase === 'reserved' && source.binding) return;
+  return storedReceipt(prior, deps);
 }
 async function fence(
   error: unknown,
@@ -269,7 +280,7 @@ async function fence(
   if (box?.a.phase === 'reserved') {
     try {
       const actual = await inspectAttempt(deps.factory, box.a.binding);
-      return actual ? receipt(actual) : manualReceipt('unknown', 1);
+      return actual ? storedReceipt(actual, deps) : manualReceipt('unknown', 1);
     } catch {
       return manualReceipt('unknown', 1);
     }
@@ -333,6 +344,16 @@ async function preflight(deps: ManualServices, request: ManualRequest, id: strin
     return { local: uncertain };
   }
 }
+function manualSession(request: ManualRequest, deps: ManualServices) {
+  return new CollectorSession(
+    deps.browser,
+    deps.operations,
+    Date.now() + 90_000,
+    Date.now,
+    crypto.randomUUID(),
+    request.source
+  );
+}
 /** A single explicit click. The popup never receives internal IDs, target evidence or source material. */
 export async function runManualBaseline(raw: ManualRequest, deps: ManualServices) {
   const request = readManualRequest(raw);
@@ -345,17 +366,12 @@ export async function runManualBaseline(raw: ManualRequest, deps: ManualServices
     if (local) return local;
     // Only a count, not an owned reservation or a cleanup capability.
     observedCharge = prior?.charge ?? 0;
-    session = new CollectorSession(
-      deps.browser,
-      deps.operations,
-      Date.now() + 90_000,
-      Date.now,
-      crypto.randomUUID(),
-      request.source
-    );
+    session = manualSession(request, deps);
     await session.select();
     await verify(session, deps);
     const { settings, plan } = await destination(await session.wait(deps.settings));
+    if (prior && prior.destinationPlanDigest !== plan)
+      return manualReceipt('destination-unverified', 1, prior.readbacks.length);
     const sameSource = async () => {
       const current = await session!.wait(() => readManualSource(deps.factory, request.slotId, id));
       if (JSON.stringify(source) !== JSON.stringify(current)) throw Error('source-changed');

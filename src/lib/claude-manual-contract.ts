@@ -34,6 +34,7 @@ export const MANUAL_STATES = [
   'in-flight',
   'confirmed',
   'confirmed-empty',
+  'destination-unverified',
   'partial',
   'scope-stopped',
   'unknown',
@@ -59,6 +60,8 @@ function validCounts(state: ManualState, charge: number, count: number) {
       return count === 3;
     case 'confirmed-empty':
       return count === 2;
+    case 'destination-unverified':
+      return count === 0 || count === 2 || count === 3;
     case 'reserved':
     case 'scope-stopped':
       return count === 0;

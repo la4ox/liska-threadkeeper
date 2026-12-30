@@ -35,6 +35,7 @@ const stateKeys: Record<ManualState, string> = {
   'in-flight': 'manualBaselineStateInFlight',
   confirmed: 'manualBaselineStateConfirmed',
   'confirmed-empty': 'manualBaselineStateConfirmedEmpty',
+  'destination-unverified': 'manualBaselineStateDestinationUnverified',
   partial: 'manualBaselineStatePartial',
   'scope-stopped': 'manualBaselineStateScopeStopped',
   unknown: 'manualBaselineStateUnknown',

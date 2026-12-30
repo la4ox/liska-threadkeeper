@@ -34,11 +34,18 @@ head `a63b959` into `dab6374` (14,395 passed, five skipped). All 86 installed
 files / 6,582,059 bytes matched the final ZIP. The live diagnostic above was
 not repeated on that final build.
 
-[ADR-108](docs/adr/108-private-chatgpt-scope-recovery.md) now connects
-the ChatGPT slot and binding to a private, explicitly acknowledged export
-page. Only synthetic records and download events have been tested. The
-installed Save As and independent byte check still require the user's
+[ADR-108](docs/adr/108-private-chatgpt-scope-recovery.md) landed in #196
+(`8c75536` → `10b8dad`, identical trees, 14,477 tests passed, five skipped,
+both reviews complete). Its private export page has synthetic evidence only.
+Comet still has #195. The installed Save As and independent byte check require
 separate acknowledgement. Do not rely on the association for resume.
+
+For [manual Claude](docs/adr/104-claude-manual-baseline-attempt.md#destination-aware-readback),
+only a matching Obsidian plan can present an earlier confirmation or reservation
+as applicable. A synthetic restart after 16 separate Start actions retained
+the 16 records without another detail request or write. Target 17 needed its
+own Start. This is the manual store, not a way around the separate general
+journal's 16-record lifetime limit. There is no multi-item runner yet.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the

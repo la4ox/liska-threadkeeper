@@ -1,6 +1,6 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { vi } from 'vitest';
-import { openAccountCatalog } from '../../src/account-catalog-owner';
+import { openAccountCatalog, type AccountCatalogOwner } from '../../src/account-catalog-owner';
 import { sealDecision } from '../../src/claude-candidate-decision/codec';
 import { appendCandidate } from '../../src/claude-candidate-decision/storage';
 import { savePausedBaseline } from '../../src/slot-execution-owner';
@@ -27,11 +27,12 @@ export async function setup(
   db?: IDBFactory,
   slot = 0,
   scope: number | string = 0,
-  collection?: string
+  collection?: string,
+  targetCount = 12
 ) {
   const h = harness(),
     factory = db ?? new IDBFactory();
-  const input = makeInput(slot, typeof scope === 'string' ? 0 : scope, 12);
+  const input = makeInput(slot, typeof scope === 'string' ? 0 : scope, targetCount);
   if (typeof scope === 'string') input.admission.catalog.scopeKey = scope;
   if (collection) input.collectionId = collection;
   const catalog = await openAccountCatalog({ indexedDB: factory });
@@ -39,6 +40,16 @@ export async function setup(
   await catalog.close();
   const text = asText(held ? await twelveHolds() : await evidence());
   await savePausedBaseline({ indexedDB: factory }, owner, input.slotId, SAME_SLOT, text);
+  return openManualContext(factory, owner, index, h);
+}
+
+/** Reopen the caller and worker dependencies without reseeding either local owner. */
+export async function openManualContext(
+  factory: IDBFactory,
+  owner: AccountCatalogOwner,
+  index: number,
+  h = harness()
+) {
   const id = conversationId(index),
     url = 'https://claude.ai/chat/' + id;
   Object.assign(h.tab, { active: true, url });
@@ -47,7 +58,7 @@ export async function setup(
     request = (command: ManualRequest['command']): ManualRequest => ({
       action: MANUAL_ACTION,
       command,
-      slotId: input.slotId,
+      slotId: owner.slotId,
       source,
       ...(command === 'start' ? { assertion: MANUAL_ASSERTION } : {}),
     });

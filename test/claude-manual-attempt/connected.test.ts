@@ -275,6 +275,17 @@ it.each(['nonempty', 'empty', 'scope-mismatch', 'lost-readback', 'reserved-reope
     const before = [...events];
     expect(await run('inspect')).toEqual(receipt);
     expect(await run('start')).toEqual(receipt);
+    if (mode === 'nonempty' || mode === 'empty') {
+      const folder = t.settings.vaultPath;
+      t.settings.vaultPath = 'Elsewhere';
+      for (const command of ['inspect', 'start'] as const) {
+        expect(await run(command)).toEqual({ ...receipt, state: 'destination-unverified' });
+      }
+      t.settings.vaultPath = ' ' + folder + ' ';
+      t.settings.obsidianUrl += '/';
+      expect(await run('inspect')).toEqual(receipt);
+      expect(await inspectAttempt(t.factory, identity)).toEqual(operation);
+    }
     expect(events).toEqual(before);
   }
 );

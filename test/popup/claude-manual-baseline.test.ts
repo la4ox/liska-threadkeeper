@@ -460,6 +460,24 @@ describe('manual baseline popup', () => {
     ['in-flight', manualReceipt('in-flight', 1), true, 'manualBaselineStateInFlight'],
     ['confirmed', manualReceipt('confirmed', 1, 3), false, 'manualBaselineStateConfirmed'],
     [
+      'unmatched reservation',
+      manualReceipt('destination-unverified', 1),
+      false,
+      'manualBaselineStateDestinationUnverified',
+    ],
+    [
+      'unmatched empty capture',
+      manualReceipt('destination-unverified', 1, 2),
+      false,
+      'manualBaselineStateDestinationUnverified',
+    ],
+    [
+      'unmatched capture',
+      manualReceipt('destination-unverified', 1, 3),
+      false,
+      'manualBaselineStateDestinationUnverified',
+    ],
+    [
       'confirmed-empty',
       manualReceipt('confirmed-empty', 1, 2),
       false,

@@ -34,6 +34,33 @@ Once preflight has observed an exact reserved attempt, a refused resume reports 
 
 If the Recover fence aborts or loses its terminal receipt, the reply remains unknown but retains the charge and verified artifact prefix already read. No second fence is attempted. A later Inspect may observe the original in-flight row or the committed unknown phase with the same IDs and evidence.
 
+## Destination-aware readback
+
+The original path verified the destination plan when claiming a reservation
+but could display a previous confirmation or offer a reservation after the
+address or folder changed. On reopen, compare the stored plan digest with
+the same normalized Obsidian origin and vault-path template used at admission.
+A matching result describes the earlier verified writes, not a fresh check
+of files or the identity of the vault behind that address.
+
+If the destination is disabled, unavailable or different, inspection of a
+reserved, confirmed or confirmed-empty attempt reports
+`destination-unverified`. Preserve its charge and verified count. No start
+is offered. A Start for a reserved attempt also compares the frozen plan
+before arming content, and the original transaction still enforces exact
+equality. Returning to the original configuration permits a fresh inspection,
+not automatic execution. In-flight, unknown, partial and scope-stopped
+outcomes retain their existing handling.
+
+The [synthetic restart test](../../test/claude-manual-attempt/resume-window.test.ts)
+uses real local execution control with simulated provider and writer responses.
+Sixteen separately confirmed targets remain unchanged across worker restart.
+An independent seventeenth Start can process one untouched target without
+replaying those sixteen. A lost manifest readback instead retains the raw
+confirmation and blocks the next target for that owner. This proves neither
+automatic traversal nor permission to reuse a receipt for a newer observation.
+It does not alter the separate provider checkpoint or its lifetime capacity.
+
 ## What is verified
 
 Before charging, the selected popup document must still be present. The worker sends a generation-specific, ephemeral Arm to the exact foreground document. The visible content listener verifies the real extension-worker sender; its reverse metadata echo must identify the original tab, window, top frame, active document, exact URL and origin. The worker rechecks its host/scripting permissions, the configured loopback destination, the source pin and the popup. Echo has **no** provider or staging capability. Missing sender metadata, unsupported Chromium context inspection, lost echo, popup loss or a replaced/hidden document stops before the reservation. Every exit retires its own arm. Read-only Inspect never arms. Closing an already-submitted popup cannot undo a committed operation or external effects.
