@@ -29,8 +29,12 @@ result. The one-minute window begins at observation completion, not Inspect.
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
 image pair verified the supplied bytes but retained a partial-capture warning.
-The long pair hit the analyzer's JSON-value ceiling before replay. Neither
-comparison proves a fresh capture or authorizes a skip; see ITH-007 E125.
+The long pair hit the analyzer's JSON-value ceiling before replay. Separately,
+the current producer rebuilt both canonical files from manifest, raw and
+fetched assets. Each matched both destinations byte for byte; all 18 paths in
+the long graph covered all 6,416 nodes. Current-branch HTML and Text matched
+all four saved File views. This offline check changed no limits, contacted no
+provider and certified no new capture; see ITH-007 E125–E126.
 
 Prioritize recoverable conversations: recheck ordinary ChatGPT exports,
 branches, files, images and destination receipts; privately export the slot

@@ -3569,6 +3569,20 @@ intended operation.
 
 Evidence: E18, E27, E70, E125
 
+### E126 — Rebuilding from raw separates producer evidence from analyzer limits
+
+Using the normalizer from `674cd7d` on the two E125 controls, the strict
+manifest and raw scan fit the existing limits. The producer verified its
+inputs, including fetched assets, and rebuilt each canonical archive in
+memory. Its serialized bytes matched both destinations without parsing the
+stored canonical files. Traversal agreed with the branch catalog on all 18
+long-control leaf paths, covering all 6,416 nodes. Current-branch HTML and
+Text also matched the four previously saved File views byte for byte.
+
+This is positive offline producer evidence, not an analyzer pass for the long
+pair. It does not prove a fresh provider response, asset completeness, current
+account ownership or any new destination write. No limit or journal changed.
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3866,6 +3880,7 @@ catalog admission or update discovery.
 - [evidence] E124: the installed center listed one slot and returned absent on explicit Inspect without observing or retaining #live
 - [evidence] E125: the historical image pair verifies with omissions, while the physically matching long pair exceeds the replay scanner budget #local-only
 - [decision] D73: local byte parity or replay alone cannot authorize either skipping or repeating a provider capture
+- [evidence] E126: producer replay from preserved inputs matched both canonical pairs, the long branch catalog and four File views without changing analyzer limits #local-only
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -4039,3 +4054,4 @@ catalog admission or update discovery.
 - S158 — [PR #191](https://github.com/la4ox/liska-threadkeeper/pull/191), reviewed head `27cc360`, merged main `9db76b8`; [installed launch checkpoint](../../STATUS.md#backup-priorities--2026-12-30) and [entry regression](../../test/backup-center/entry.test.ts)
 - S159 — [PR #192](https://github.com/la4ox/liska-threadkeeper/pull/192), reviewed head `f376bee`, merged main `674cd7d`; [installed inventory and Inspect](../../STATUS.md#backup-priorities--2026-12-30)
 - S160 — local receipt `LISKA-CHATGPT-PAIRED-CONTROLS-20261230`; visibility: local-only; selected core parity, view receipt checks, omission states and [analysis limits](../../src/archive/snapshots/contracts.ts) only; [ADR-054](../adr/054-local-verification-outside-capture-journal.md)
+- S161 — E126 extends S160 with offline [normalization](../../src/archive/normalizers/chatgpt/core.ts), [branch catalog](../../src/archive/branches.ts) and [traversal](../../src/archive/traverse.ts) at `674cd7d`; no fresh capture.
