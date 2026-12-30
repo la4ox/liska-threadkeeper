@@ -18,6 +18,9 @@ export const BACKUP_INSPECT = 'backupCenterInspectChatGptScope';
 export const BACKUP_OBSERVE = 'backupCenterObserveChatGptScope';
 export const BACKUP_RETAIN = 'backupCenterRetainChatGptScope';
 export const BACKUP_FORGET = 'backupCenterForgetChatGptScope';
+// Private page only: an absent Inspect cannot arm a new observation, or
+// the launch link was lost between Inspect and Observe. Never a write reply.
+export const BACKUP_REOPEN_REQUIRED = 'backup-center/reopen-from-chatgpt/1';
 const actions = [
   BACKUP_LIST,
   BACKUP_INSPECT,

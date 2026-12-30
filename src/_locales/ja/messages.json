@@ -2024,6 +2024,9 @@
   "backupCenter_absent": {
     "message": "関連付けはありません。内容に同意すると観測と準備ができます。"
   },
+  "backupCenter_absentReopen": {
+    "message": "関連付けはありません。観測を開始するには、元の ChatGPT タブで Liska のポップアップからバックアップセンターを開き直してください。"
+  },
   "backupCenter_present": {
     "message": "このスロットには既にローカルな関連付けがあります。"
   },
@@ -2034,7 +2037,10 @@
     "message": "一時的な ChatGPT タブで一度だけ観測中です。まだ保存していません。"
   },
   "backupCenter_observationFailed": {
-    "message": "確認情報を受け取れませんでした。保存は行われていません。再試行する前に関連付けを確認してください。"
+    "message": "確認情報を受け取れませんでした。保存は行われていません。再試行する前に ChatGPT からバックアップセンターを開き直し、スロットを確認してください。"
+  },
+  "backupCenter_reopenRequired": {
+    "message": "元の ChatGPT タブとの関連が失われたため、観測を開始できませんでした。そのタブで Liska のポップアップからバックアップセンターを開き直してください。"
   },
   "backupCenter_prepared": {
     "message": "観測が完了し、一時タブは閉じられました。1 分以内にローカルに保存するか、保存せずにページを離れてください。"

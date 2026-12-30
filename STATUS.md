@@ -2,29 +2,23 @@
 
 ## Backup priorities — 2026-12-30
 
-PR #191 merged as `9db76b8`. The installed Comet folder matched all 84
-reviewed files (6,575,826 bytes); the previous 79 files are in rollback.
-After extension reload the new launcher opened Backup Center. The popup
-listed one existing ChatGPT slot, but the center failed at inventory, before
-Inspect, observation or any association write. This is not a missing-slot
-receipt or evidence of a provider change.
-
 The [launch fix](docs/adr/107-private-backup-center-scope-custody.md#launch-url-compatibility)
-handles a script context that still reports the exact original launch address
-after its tab has removed the fragment. The failure is reproducible with that
-browser metadata in tests; the live error did not expose which check failed.
+in #192 (`674cd7d`, 84 installed files / 6,577,157 bytes) restored inventory
+and explicit Inspect after #191. #193 (`c18db63`) changed documentation only.
+Comet then delivered one private confirmation and closed the temporary tab.
+The minute to save elapsed while window control was unavailable. Inspect
+confirmed absence. A separately authorized attempt on that same page returned
+no confirmation; Inspect still reported absent. No Retain or Forget ran.
 
-PR #192 merged reviewed head `f376bee` into `674cd7d`; the trees match.
-CI passed 14,347 tests with five skipped. Both reviews completed with zero
-open threads. The ZIP and installed folder each matched the candidate's 84
-files / 6,577,157 bytes. Comet confirmed a Liska-only reload. A fresh launch
-listed one existing slot without selecting it. Explicit selection and Inspect
-returned absent, with Observe, Retain and Forget disabled. No observation,
-association write or chat export was made in this check.
+The old page could offer Observe even when its opening tab link was gone.
+This reproduces the symptom in tests, not a confirmed live cause. Backup
+Center now directs the user to reopen from ChatGPT in that case, preserving
+readback and already prepared confirmations.
 
-Next: with explicit consent, check one observation, Retain after worker
-inactivity, independent readback and extension reload. Do not retry a lost
-result. The one-minute window begins at observation completion, not Inspect.
+Next: verify the reviewed build, launch a fresh center from ChatGPT, select
+and Inspect. With explicit consent, check a single observation, worker
+inactivity before Retain, independent readback and persistence after a
+Liska-only reload. Never retry a lost result automatically.
 
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the

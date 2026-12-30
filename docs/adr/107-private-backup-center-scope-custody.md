@@ -1,6 +1,6 @@
 # ADR-107: Move ChatGPT scope retention to a private Backup Center
 
-- Status: PR #192 installed; inventory and absent Inspect verified, worker-replacement Retain pending
+- Status: Installed through preparation and expiry; worker-replacement Retain pending
 - Date: 2026-12-13
 - Base main: `79850f988194e778c7759e9b6368c69e636eb9c4`
 - Scope: replace ADR-106's worker-lifetime-dependent consent handoff with one
@@ -96,6 +96,21 @@ Observe rechecks the exact absent slot/revision and source, activates the frozen
 ChatGPT source, reuses the bounded ADR-097 observer and returns focus to the
 Backup Center best-effort. It never silently starts from page load, Inspect or
 Retain. Retain never launches a provider request.
+
+### Recover from a lost opener
+
+After switching tabs, the browser may no longer report the original ChatGPT
+tab as this page's opener. Inspect can still read local state. Only a verified
+absent result with that opener missing or mismatched gets the private
+reopen instruction instead of arming Observe. A present result stays present;
+a failed read never becomes absence. If the link is lost between Inspect and
+Observe, the worker returns the same fixed instruction before starting the
+observer. The page clears consent and tells the user to reopen Backup Center
+from the original ChatGPT tab. No tab is reopened automatically.
+
+Do not extend this opener requirement to Retain: its existing document-bound
+confirmation remains usable until expiry, including after switching tabs to
+check worker inactivity. Reopening the center cannot transfer that confirmation.
 
 ### Give the page an opaque single-use capsule, not the pseudonym
 
@@ -193,6 +208,12 @@ On 2026-12-30 the same entry test reproduced the inventory failure on the
 PR #191 tree and passed on PR #192. The corrected installed Comet page listed
 one local slot and reported an absent association on explicit Inspect. This
 accepts startup and readback only, not the subsequent observation or write.
+
+In a subsequent installed check, preparation succeeded and the temporary
+tab closed. The confirmation expired before Retain. A separately approved
+attempt from the original center returned no confirmation after an absent
+Inspect. The original error did not identify which check failed; the popup's
+public status does not distinguish an earlier observation. See ITH-007 E127.
 
 ## Acceptance
 

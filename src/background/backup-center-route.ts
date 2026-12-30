@@ -4,6 +4,7 @@ import {
   BACKUP_INSPECT,
   BACKUP_LIST,
   BACKUP_OBSERVE,
+  BACKUP_REOPEN_REQUIRED,
   BACKUP_RETAIN,
   backupPrepared,
   capsuleCurrent,
@@ -201,11 +202,17 @@ function snapshotBindingResult(
 }
 
 type Rejection = 'invalid-sender' | 'invalid-message';
+interface Admission {
+  page: BackupDocument;
+  request: BackupRequest;
+  linked: boolean;
+}
+
 function admit(
   message: unknown,
   entry: PropertyDescriptor,
   sender: chrome.runtime.MessageSender
-): { page: BackupDocument; request: BackupRequest } | Rejection {
+): Admission | Rejection {
   const page = exactBackupDocument(sender);
   if (!page) return 'invalid-sender';
   const request = snapshotBackupRequest(message, entry);
@@ -217,25 +224,28 @@ function admit(
     const holder = request.capsule.page;
     if (holder.tabId !== page.tabId || holder.documentId !== page.documentId)
       return 'invalid-sender';
-  } else if (request.action === BACKUP_LIST || request.action === BACKUP_OBSERVE) {
-    // Chromium may forget openers when switching tabs. Require it for launch
-    // and observation, not for spending an already document-bound capsule.
-    if (source.tabId !== sender.tab?.openerTabId) return 'invalid-message';
   }
-  return { page, request };
+  const linked = source.tabId === sender.tab?.openerTabId;
+  if (request.action === BACKUP_LIST && !linked) return 'invalid-message';
+  return { page, request, linked };
 }
 
-function reject(send: Send, action: BackupAction, code: Rejection): false {
-  const result =
-    action === BACKUP_LIST
-      ? localSlotInventory(code)
-      : scopeBindingResult(action === BACKUP_OBSERVE ? 'evidence-unavailable' : code);
+function respond(send: Send, result: unknown): false {
   try {
     send(result);
   } catch {
     /* document disconnected */
   }
   return false;
+}
+
+function reject(send: Send, action: BackupAction, code: Rejection): false {
+  return respond(
+    send,
+    action === BACKUP_LIST
+      ? localSlotInventory(code)
+      : scopeBindingResult(action === BACKUP_OBSERVE ? 'evidence-unavailable' : code)
+  );
 }
 
 /** Own-action routing before generic transport handling. The only private reply is one-shot. */
@@ -255,18 +265,17 @@ export function routeBackupCenter(
     void isCurrentPage(page, source).then(
       current =>
         current
-          ? dispatch(request, page, send, permitted)
+          ? dispatch(result, send, permitted)
           : reject(send, request.action, 'invalid-sender'),
       () => reject(send, request.action, 'invalid-sender')
     );
     return true;
   }
-  return dispatch(request, page, send, permitted);
+  return dispatch(result, send, permitted);
 }
 
 function dispatch(
-  request: BackupRequest,
-  page: BackupDocument,
+  { request, page, linked }: Admission,
   send: Send,
   permitted: () => Promise<boolean>
 ) {
@@ -276,6 +285,9 @@ function dispatch(
     );
   }
   if (request.action === BACKUP_OBSERVE) {
+    // Switching tabs can clear the opener. Never start a new observation
+    // without it; an already issued capsule has its own document binding.
+    if (!linked) return respond(send, BACKUP_REOPEN_REQUIRED);
     return replyChannel<Awaited<ReturnType<typeof observe>>>(
       send,
       snapshotBackupPrepared,
@@ -284,7 +296,12 @@ function dispatch(
   }
   return replyChannel(
     send,
-    raw => snapshotBindingResult(raw, request.action),
+    raw => {
+      const result = snapshotBindingResult(raw, request.action);
+      return request.action === BACKUP_INSPECT && result?.code === 'absent' && !linked
+        ? BACKUP_REOPEN_REQUIRED
+        : result;
+    },
     scopeBindingResult
   ).run(changeBinding(request));
 }

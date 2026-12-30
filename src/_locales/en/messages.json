@@ -2129,6 +2129,9 @@
   "backupCenter_absent": {
     "message": "No association. Acknowledge the terms to observe and prepare."
   },
+  "backupCenter_absentReopen": {
+    "message": "No association. To start an observation, reopen Backup Center from the Liska popup on the original ChatGPT tab."
+  },
   "backupCenter_present": {
     "message": "This slot already has a local association."
   },
@@ -2139,7 +2142,10 @@
     "message": "Observing once in a temporary ChatGPT tab. Nothing has been retained."
   },
   "backupCenter_observationFailed": {
-    "message": "No confirmation was delivered. Nothing has been retained. Inspect before trying again."
+    "message": "No confirmation was delivered. Nothing was saved. Reopen Backup Center from ChatGPT and inspect the slot before trying again."
+  },
+  "backupCenter_reopenRequired": {
+    "message": "Observation did not start. This page lost its link to ChatGPT. Reopen Backup Center from the Liska popup on the original ChatGPT tab."
   },
   "backupCenter_prepared": {
     "message": "Observation finished and the temporary tab closed. Retain locally within one minute, or leave without saving."
