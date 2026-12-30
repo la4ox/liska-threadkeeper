@@ -6,9 +6,8 @@
  * inside initPopup() rather than at module scope.
  */
 
-import { AccountCatalog } from './account-catalog';
+import { AccountCatalog, queryClaudeCatalogElements } from './account-catalog';
 import { setupBackupCenterLauncher } from './backup-center-launcher';
-import { queryClaudeCatalogElements } from './claude-catalog-elements';
 import { ClaudeManualBaseline } from './claude-manual-baseline';
 import { ClaudeSlotProgress } from './claude-slot-progress';
 import { setupChatGptLocalSlotControls } from './chatgpt-local-slot-controls';
