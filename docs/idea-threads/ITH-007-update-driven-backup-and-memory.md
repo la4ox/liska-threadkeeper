@@ -3670,11 +3670,33 @@ check left open in E127. Route tests, not live traffic inspection, establish
 Retain does not start a provider operation. Keep the existing association.
 Ordinary export regression and portable recovery remain separate checks.
 
+### E131 — The selected ChatGPT pair can be preserved without a provider read
+
+Synthetic existing-only reads and a deterministic envelope preserve the
+original slot and binding bytes. The reader validates both bounded inventories,
+including unrelated rows, before returning only the selected pair. Tests
+cover stale selection, missing or altered records, delayed reads, corrupt
+envelopes and busy mutation exclusion. No browser entry point, download or
+live storage inspection was used.
+
+### D76 — Preserve both originals under one explicit selection
+
+Use the immutable slot ID to match the two records and the slot revision to
+detect a rename. Reread the pair around encoding; reject a missing or changed
+record. Do not equate matching reads with atomicity, integrity with identity,
+or a recovery file with an operational grant.
+
+Evidence: E115, E128, E131
+
 ### T62 — Export the retained ChatGPT association before depending on it
 
 After T61, design one separately acknowledged private export-only artifact for
 the exact local slot plus association. Preserve canonical bytes and integrity
 checks without import, restore, catalog, update or execution authority.
+
+Status: E131 verifies offline preparation only. A dedicated private delivery
+surface, explicit acknowledgement, Save As and independent byte verification
+remain open. Do not export the retained pair automatically.
 
 Trigger: T61 is accepted and the association is about to become an input to
 catalog admission or update discovery.
@@ -3958,6 +3980,8 @@ catalog admission or update discovery.
 - [decision] D75: show bounded graph failure separately from note delivery and keep fallback notes out of verified snapshot counts
 - [evidence] E130: the installed diagnostic reported a request target mismatch before dispatch, without identifying which address component changed #local-only
 - [tail] T61: installed retention and reload verified; keep the association, with binding-only Forget already verified separately
+- [evidence] E131: synthetic existing-only reads and deterministic verification preserve the exact selected records #synthetic
+- [decision] D76: match by immutable slot, check revision and reread both originals before private delivery
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
 ## Relations
@@ -4135,3 +4159,4 @@ catalog admission or update discovery.
 - S163 — [PR #194](https://github.com/la4ox/liska-threadkeeper/pull/194), reviewed head `c378779`, merged main `9f3c2e6`; [installed retention](../adr/107-private-backup-center-scope-custody.md#installed-retention); local receipt `LISKA-CENTER-RETAIN-20261230`; visibility: local-only; opener loss, worker inactivity and readbacks only.
 - S164 — local receipt `LISKA-GRAPH-FALLBACK-20261230`; visibility: local-only; paired note metadata and unchanged inventory at `9f3c2e6`; [capture selection](../../src/content/extractors/chatgpt.ts) and [operation outcome](../../src/background/export-operation-controller.ts).
 - S165 — local receipt `LISKA-GRAPH-OUTCOME-20261230`; visibility: local-only; fixed UI outcome on `8805e22` and unchanged inventories only; [request target check](../../src/content/capture/chatgpt-document-start.ts).
+- S166 — [ADR-108: private ChatGPT scope recovery](../adr/108-private-chatgpt-scope-recovery.md), [offline preparation tests](../../test/chatgpt-scope-recovery/prepare.test.ts).

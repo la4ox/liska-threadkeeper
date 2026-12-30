@@ -31,6 +31,12 @@ Next: verify the actual address shape without retaining private values.
 Do not broaden accepted requests on a guess or proceed to the long control
 until the short control produces a verified snapshot.
 
+In parallel, [ADR-108](docs/adr/108-private-chatgpt-scope-recovery.md)
+has a synthetic-only implementation of exact slot and binding preparation.
+Neither record was read from the installed profile by the recovery code.
+No recovery page or download is connected; private delivery and independent
+verification still precede any operational dependency on this association.
+
 Offline controls: the two historical image/long snapshot pairs still match
 across File and Obsidian (7/7 and 3/3 core files respectively). Replay of the
 image pair verified the supplied bytes but retained a partial-capture warning.
