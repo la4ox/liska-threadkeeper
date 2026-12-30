@@ -7,7 +7,7 @@ thread_id: ITH-007
 thread_state: growing
 privacy: repository-safe
 opened: 2026-10-31
-last_turn: 2026-12-13
+last_turn: 2026-12-30
 ---
 
 # ITH-007 — Update-driven backup before living memory
@@ -3517,6 +3517,30 @@ earlier pre-review-fix all-files run is not current-head evidence; exact-head CI
 remains the whole-repository gate. Installed page/worker acceptance remains
 open.
 
+### E123 — The installed center opened but did not list an existing slot
+
+The PR #191 build matched the installed folder by path, size and SHA-256
+across 84 files. After reload, Comet opened the new page from ChatGPT and
+displayed the inventory failure. The ordinary popup listed one existing
+slot. No observation or mutation followed. The live message did not identify
+the failing check, so this is not evidence that ChatGPT changed or data was
+lost.
+
+The old route rejected an initial script-context URL with the launch fragment
+even when the tab had already removed it. A regression now runs page startup
+through the real worker route and a synthetic local registry, including a
+canonical reload with no inventory request.
+
+### D72 — Verify the launch address and the cleaned tab separately
+
+Accept only the canonical sender or the exact launch address for the frozen
+source. In the latter case require independent confirmation of the cleaned
+page, keeping document, opener and slot checks intact. Separate launch,
+source, reply and storage errors without showing private identifiers. Test
+read-only startup before asking for another provider observation.
+
+Evidence: E121, E122, E123
+
 ### T61 — Accept installed local ChatGPT scope association
 
 Implement ADR-107 without changing slot bytes, binding bytes or ADR-097 public
@@ -3529,9 +3553,11 @@ request from Retain itself.
 Trigger: reviewed ADR-107 implementation is merged and the user explicitly
 authorizes one fresh installed observation from the private Backup Center.
 
-Status: repository implementation fulfilled by E122; installed acceptance
-remains open. E120 proves the binding/Rename/Forget boundary, while E121 rejects
-the same-worker popup transport that ADR-107 replaces.
+Status: E120 proves the binding/Rename/Forget boundary. E123 stops before
+Inspect. First verify the corrected installed inventory and Inspect, then
+exercise the worker-inactivity and reload checks with separate approval for
+the observation. Recheck ordinary exports, branches, attachments and both
+destinations before scaling up.
 
 ### T62 — Export the retained ChatGPT association before depending on it
 
@@ -3808,6 +3834,8 @@ catalog admission or update discovery.
 - [rejected] X9: do not make faster popup clicking or repeated provider observations the retention protocol
 - [decision] D71: use an exact private Backup Center document with opaque transient custody and restart-stable single-use commitment
 - [evidence] E122: the reviewed candidate preserves digest-free public routes and existing binding semantics while making Retain survive worker replacement #code
+- [evidence] E123: installed center launch reached inventory failure while the popup listed one slot; the original-context URL mismatch is reproduced synthetically #live
+- [decision] D72: match the exact launch context and cleaned page separately; verify read-only startup before observing again
 - [tail] T61: accept one installed Backup Center observation, worker-replacement Retain/readback, reload persistence and exact Forget isolation
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
 
@@ -3978,3 +4006,4 @@ catalog admission or update discovery.
 - S155 — local receipt `LISKA-CHATGPT-LOCAL-SCOPE-ASSOCIATION-INSTALLED-CHECKPOINT-20261213`; visibility: local-only; exact installed parity, one digest-free fresh observation, Retain/readback, Rename preservation, Forget/absent isolation, evidence-unavailable re-retain stop and pending fresh-observation/re-retain/readback/reload gates only
 - S156 — [ADR-107: Move ChatGPT scope retention to a private Backup Center](../adr/107-private-backup-center-scope-custody.md), base main `79850f988194e778c7759e9b6368c69e636eb9c4`
 - S157 — local receipt `LISKA-CHATGPT-BACKUP-CENTER-CUSTODY-IMPLEMENTATION-20261213`; visibility: local-only; repeated same-worker liveness failure, opaque capsule/commitment boundary, safe aggregate tests/build/review evidence and zero installed/catalog/update/scheduler authority only
+- S158 — [PR #191](https://github.com/la4ox/liska-threadkeeper/pull/191), reviewed head `27cc360`, merged main `9db76b8`; [installed launch checkpoint](../../STATUS.md#backup-priorities--2026-12-30) and [entry regression](../../test/backup-center/entry.test.ts)

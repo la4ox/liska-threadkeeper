@@ -1,5 +1,28 @@
 # Project status
 
+## Backup priorities — 2026-12-30
+
+PR #191 merged as `9db76b8`. The installed Comet folder matched all 84
+reviewed files (6,575,826 bytes); the previous 79 files are in rollback.
+After extension reload the new launcher opened Backup Center. The popup
+listed one existing ChatGPT slot, but the center failed at inventory, before
+Inspect, observation or any association write. This is not a missing-slot
+receipt or evidence of a provider change.
+
+The [launch fix](docs/adr/107-private-backup-center-scope-custody.md#launch-url-compatibility)
+handles a script context that still reports the exact original launch address
+after its tab has removed the fragment. The failure is reproducible with that
+browser metadata in tests; the live error did not expose which check failed.
+Next: verify the corrected launcher and absent Inspect in Comet without
+starting a provider run. Then, with explicit consent, check one observation,
+Retain after worker inactivity, independent readback and extension reload.
+
+Prioritize recoverable conversations: recheck ordinary ChatGPT exports,
+branches, files, images and destination receipts; privately export the slot
+and association before depending on them; build a slow resumable baseline
+with verified skips. Provider-specific change checks precede any opt-in daily
+service. No automatic account-wide run or archive rewrite.
+
 ## Inert language-tagged reading blocks — reviewed local candidate
 
 Branch `codex/inert-reading-code-blocks` addresses Security Cloud occurrence

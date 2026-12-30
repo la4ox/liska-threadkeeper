@@ -27,6 +27,8 @@ import {
 type Gesture = Pick<Event, 'isTrusted'>;
 type Status =
   | 'sourceRequired'
+  | 'launchRejected'
+  | 'workerUnavailable'
   | 'loading'
   | 'inventoryUnavailable'
   | 'empty'
@@ -167,7 +169,10 @@ export class BackupCenter {
       this.#status = result.slots.length ? 'pick' : 'empty';
     } else {
       this.#source = undefined;
-      this.#status = 'inventoryUnavailable';
+      if (!result || result.code === 'result-invalid') this.#status = 'workerUnavailable';
+      else if (result.code === 'invalid-sender') this.#status = 'launchRejected';
+      else if (result.code === 'invalid-message') this.#status = 'sourceRequired';
+      else this.#status = 'inventoryUnavailable';
     }
     this.#paint();
   }

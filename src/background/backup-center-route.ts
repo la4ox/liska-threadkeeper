@@ -15,7 +15,7 @@ import {
   type BackupDocument,
   type BackupRequest,
 } from '../lib/backup-center-contract';
-import { BACKUP_CENTER_PATH } from '../lib/backup-center-launch';
+import { BACKUP_CENTER_PATH, backupLaunchFragment } from '../lib/backup-center-launch';
 import type { RequestScopeSource } from '../lib/chatgpt-interactive-request-scope-contract';
 import {
   FORGET_SCOPE_BINDING,
@@ -48,11 +48,22 @@ function exactBackupDocument(sender: chrome.runtime.MessageSender): BackupDocume
     id &&
     sender.id === id &&
     sender.origin === 'chrome-extension://' + id &&
-    sender.url === chrome.runtime.getURL(BACKUP_CENTER_PATH) &&
     sender.frameId === 0 &&
     sender.documentLifecycle === 'active'
   )
     return snapshotBackupDocument(sender.tab?.id, sender.documentId);
+}
+
+// Chromium can keep the script context's launch URL in sender.url after
+// replaceState. Only the exact fragment generated for this request's source
+// may differ, and the browser must independently confirm the cleaned page.
+function matchesPageUrl(sender: chrome.runtime.MessageSender, source: RequestScopeSource) {
+  const canonical = chrome.runtime.getURL(BACKUP_CENTER_PATH);
+  const tab = sender.tab;
+  if (!tab || tab.discarded || (tab.pendingUrl !== undefined && tab.pendingUrl !== canonical))
+    return false;
+  if (tab.url !== undefined && tab.url !== canonical) return false;
+  return sender.url === canonical || sender.url === canonical + backupLaunchFragment(source);
 }
 
 function sameWindow(
@@ -89,6 +100,7 @@ async function isCurrentPage(
   if (
     tab.id !== page.tabId ||
     !sameWindow(source, page, tab) ||
+    (tab.url !== undefined && tab.url !== canonical) ||
     tab.discarded ||
     tab.pendingUrl ||
     (requireActive && !tab.active)
@@ -158,7 +170,7 @@ const noEvidence = () => scopeBindingResult('evidence-unavailable');
 async function listSlots(source: RequestScopeSource) {
   return (await readSource(source))
     ? runLocalSlotRequest({ action: LIST_LOCAL_SLOTS })
-    : localSlotInventory('unavailable');
+    : localSlotInventory('invalid-message'); // Source is no longer an eligible launch target.
 }
 
 async function changeBinding(
@@ -199,6 +211,7 @@ function admit(
   const request = snapshotBackupRequest(message, entry);
   if (!request) return 'invalid-message';
   const source = request.action === BACKUP_RETAIN ? request.capsule.source : request.source;
+  if (!matchesPageUrl(sender, source)) return 'invalid-sender';
   if (!sameWindow(source, page, sender.tab)) return 'invalid-message';
   if (request.action === BACKUP_RETAIN) {
     const holder = request.capsule.page;
@@ -237,6 +250,26 @@ export function routeBackupCenter(
   const result = admit(message, entry, sender);
   if (typeof result === 'string') return reject(send, entry.value, result);
   const { request, page } = result;
+  if (sender.tab?.url === undefined && sender.url !== chrome.runtime.getURL(BACKUP_CENTER_PATH)) {
+    const source = request.action === BACKUP_RETAIN ? request.capsule.source : request.source;
+    void isCurrentPage(page, source).then(
+      current =>
+        current
+          ? dispatch(request, page, send, permitted)
+          : reject(send, request.action, 'invalid-sender'),
+      () => reject(send, request.action, 'invalid-sender')
+    );
+    return true;
+  }
+  return dispatch(request, page, send, permitted);
+}
+
+function dispatch(
+  request: BackupRequest,
+  page: BackupDocument,
+  send: Send,
+  permitted: () => Promise<boolean>
+) {
   if (request.action === BACKUP_LIST) {
     return replyChannel(send, snapshotLocalSlotInventory, localSlotInventory).run(
       listSlots(request.source)

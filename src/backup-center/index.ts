@@ -6,11 +6,16 @@ import { monitorBackupLifetime } from './lifetime';
 import './styles.css';
 
 function consumeLaunch(): RequestScopeSource | undefined {
+  if (window.top !== window) return;
   const canonical = chrome.runtime.getURL(BACKUP_CENTER_PATH);
   const source = readBackupLaunch(location.href, canonical);
   try {
     if (location.href !== canonical) history.replaceState(null, '', canonical);
-    if (!(document as Document & { wasDiscarded?: boolean }).wasDiscarded) return source;
+    if (
+      location.href === canonical &&
+      !(document as Document & { wasDiscarded?: boolean }).wasDiscarded
+    )
+      return source;
   } catch {
     // Unknown/noncanonical navigation is inert; never share the original URL.
   }

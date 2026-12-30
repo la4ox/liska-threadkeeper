@@ -2000,8 +2000,14 @@
   "backupCenter_loading": {
     "message": "ローカルスロットを読み込み中…"
   },
+  "backupCenter_launchRejected": {
+    "message": "このバックアップセンターのページを確認できませんでした。ChatGPT のタブで Liska のポップアップから開き直してください。"
+  },
+  "backupCenter_workerUnavailable": {
+    "message": "拡張機能から有効な応答がありませんでした。ChatGPT からバックアップセンターを開き直してください。"
+  },
   "backupCenter_inventoryUnavailable": {
-    "message": "ローカルスロットまたは ChatGPT の元タブを確認できませんでした。ChatGPT からバックアップセンターを開き直してください。"
+    "message": "ローカルスロットを読み取れませんでした。設定でスロット一覧を確認してください。"
   },
   "backupCenter_empty": {
     "message": "ローカルスロットはまだありません。Liska のポップアップで作成してから、バックアップセンターを開き直してください。"
