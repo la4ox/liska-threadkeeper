@@ -3779,6 +3779,34 @@ the summary into a request to Claude or an automatic continuation.
 
 Evidence: E133, E134, E135
 
+### E136 — One new detail query can reproduce the pre-dispatch stop
+
+Two detail requests in an ordinary chat used the same turns-first query
+with a trailing `include_model_switcher_metadata=false`. Three historical
+packages rejected that spelling in an offline fixture, including the build
+that had successfully exported the long control earlier. The observation
+was not a recording of the failed temporary tab. The same fixture now passes
+for the graph, probe and both active attachment paths.
+
+### D79 — Recognize the observed spelling, not arbitrary detail parameters
+
+Keep both old forms and add only the exact observed third form. Apply the
+same rule to the source request and the response URL. Do not copy the query
+into downstream requests, change list discovery, skip the first candidate
+or increase the retry budget.
+
+Evidence: E130, E136
+
+### E137 — A matching reading count can conceal a recovered graph
+
+The installed candidate offered the current branch with 34 canonical
+messages. One selection produced a new snapshot at each destination. Both
+seven-file sets verified and matched byte for byte; rebuilding from raw
+reproduced the canonical bytes. The two reading notes still counted 19
+messages, as in E129, but now linked the archive and four verified images.
+All four hashes and both unattempted references matched the historical
+control. One leaf does not establish multi-branch behavior.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -4068,6 +4096,9 @@ Evidence: E133, E134, E135
 - [tail] T63: reconcile a selected owner's manual target progress without retrying, migrating or expanding capacity
 - [evidence] E135: selected-slot progress separates holds, candidates, charges and unattempted targets without provider or destination effects #synthetic
 - [decision] D78: publish only matched historical counts and stop conditions, never a reusable execution decision
+- [evidence] E136: the observed three-field detail source reproduced the pre-dispatch error in three old builds #synthetic
+- [decision] D79: admit one further raw query spelling without relaxing other source or destination checks
+- [evidence] E137: the installed image control restored identical seven-file pairs despite unchanged Markdown counts and two unattempted references #live
 
 ## Relations
 
@@ -4250,3 +4281,5 @@ Evidence: E133, E134, E135
 - S169 — [general checkpoint capacity](../../test/resumability-journal/provider-baseline/progress.test.ts), [manual restart](../../test/claude-manual-attempt/resume-window.test.ts) and [destination drift](../../test/claude-manual-attempt/operation.test.ts); [ADR-104](../adr/104-claude-manual-baseline-attempt.md#destination-aware-readback).
 - S170 — [PR #197](https://github.com/la4ox/liska-threadkeeper/pull/197), reviewed head `c4d1ebb`, merged main `e435726`; destination-aware manual readback.
 - S171 — [ADR-109: Claude slot progress](../adr/109-claude-local-slot-progress.md), [mixed records](../../test/claude-manual-attempt/slot-progress.test.ts), [panel tests](../../test/popup/claude-slot-progress.test.ts).
+- S172 — [Detail source predicate](../../src/content/capture/chatgpt-document-start.ts), [source and response tests](../../test/content/chatgpt-plain-headers.test.ts), [ADR-031](../adr/031-loss-aware-archive-pipeline.md).
+- S173 — local receipt `LISKA-DETAIL-SHAPE-20261230`; visibility: local-only; query form, synthetic controls and installed aggregate readback only.

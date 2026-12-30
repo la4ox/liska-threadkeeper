@@ -11,6 +11,15 @@ import {
 const ID = '01234567-89ab-4cde-8f01-23456789abcd';
 const NONCE = 'f8c1f0a5-b3dd-4d2a-9a11-8e915f6c3e72';
 const SOURCE = `https://chatgpt.com/backend-api/conversations/${ID}?num_turns=10&include_has_versions=true`;
+const MODEL_SWITCHER_FLAG = 'include_model_switcher_metadata=false';
+const SOURCE_WITH_MODEL_SWITCHER = `${SOURCE}&${MODEL_SWITCHER_FLAG}`;
+const MODEL_SWITCHER_NEAR_MISSES = [
+  ['enabled model switcher flag', SOURCE_WITH_MODEL_SWITCHER.replace('=false', '=true')],
+  ['duplicate model switcher flag', `${SOURCE_WITH_MODEL_SWITCHER}&${MODEL_SWITCHER_FLAG}`],
+  ['extra query after model switcher flag', `${SOURCE_WITH_MODEL_SWITCHER}&extra=1`],
+  ['model switcher flag first', SOURCE.replace('?', `?${MODEL_SWITCHER_FLAG}&`)],
+  ['encoded model switcher flag', SOURCE_WITH_MODEL_SWITCHER.replace('=false', '=%66alse')],
+] as const;
 const SINGULAR = `https://chatgpt.com/backend-api/conversation/${ID}`;
 const SENTINEL = 'synthetic-authorization-private-sentinel';
 const responseMetadata = new WeakMap<object, { url: unknown; redirected: unknown }>();
@@ -202,6 +211,7 @@ describe('interpreter-only owned transport', () => {
     ['source-first', SOURCE],
     ['command-first', SOURCE.slice('https://chatgpt.com'.length)],
     ['source-first', SOURCE.slice('https://chatgpt.com'.length)],
+    ['source-first', SOURCE_WITH_MODEL_SWITCHER],
   ])('dispatches two exact sequential endpoints with %s and %s', async (order, input) => {
     let resolveFirst!: (response: Response) => void;
     const firstPending = new Promise<Response>(resolve => {
@@ -209,6 +219,7 @@ describe('interpreter-only owned transport', () => {
     });
     let helperCalls = 0;
     const source = jsonResponse();
+    responseMetadata.set(source, { url: new NodeURL(input, SOURCE).href, redirected: false });
     const clone = vi.spyOn(source, 'clone');
     const fixture = setup(
       request =>
@@ -473,15 +484,19 @@ describe('interpreter-only owned transport', () => {
 });
 
 describe('one-PNG active owned transport', () => {
-  it.each(['command-first', 'source-first'])(
-    'preserves primitive/native source calls and one exact PNG dispatch in %s order',
-    async order => {
+  it.each([
+    ['command-first', SOURCE],
+    ['source-first', SOURCE],
+    ['source-first', SOURCE_WITH_MODEL_SWITCHER],
+  ])(
+    'preserves primitive/native source calls and one exact PNG dispatch in %s order for %s',
+    async (order, url) => {
       for (const inputKind of ['primitive', 'native']) {
         for (const credentials of ['include', 'same-origin'] as const) {
           const source =
             inputKind === 'primitive'
-              ? SOURCE
-              : new NativeRequest(SOURCE, {
+              ? url
+              : new NativeRequest(url, {
                   credentials: 'include',
                   headers: {
                     authorization: 'synthetic-original-secret',
@@ -489,6 +504,7 @@ describe('one-PNG active owned transport', () => {
                   },
                 });
           const response = jsonResponse();
+          responseMetadata.set(response, { url, redirected: false });
           const responseClone = vi.spyOn(response, 'clone');
           const sourcePromise = Promise.resolve(response);
           const fixture = setup(
@@ -677,6 +693,9 @@ describe.each(['interpreter-resolver', 'active-resolver'])(
       ['no init', SOURCE, undefined],
       ['native headers', SOURCE, { headers: new Headers({ authorization: SENTINEL }) }],
       ['URL object', new NodeURL(SOURCE), { headers: { authorization: SENTINEL } }],
+      ...MODEL_SWITCHER_NEAR_MISSES.map(
+        ([label, url]) => [label, url, { headers: { authorization: SENTINEL } }] as const
+      ),
     ] as const)('rejects %s before dispatch', async (_label, input, init) => {
       const fixture = setup(undefined, mode);
       await fixture.page.fetch(input as RequestInfo, init as RequestInit);
@@ -696,6 +715,7 @@ describe.each(['interpreter-resolver', 'active-resolver'])(
       ['extra query', `${SOURCE}&extra=1`, false],
       ['duplicate query', `${SOURCE}&num_turns=10`, false],
       ['encoded query', SOURCE.replace('num_turns', '%6eum_turns'), false],
+      ...MODEL_SWITCHER_NEAR_MISSES.map(([label, url]) => [label, url, false] as const),
       ['missing query', SOURCE.split('?')[0], false],
       ['username', SOURCE.replace('https://', 'https://user@'), false],
       ['password', SOURCE.replace('https://', 'https://user:password@'), false],
@@ -907,6 +927,22 @@ describe.each(['opaque-replay', 'opaque-probe'])('actual source response boundar
     expect(JSON.stringify(fixture.snapshot())).not.toContain(SENTINEL);
   };
 
+  it.each(MODEL_SWITCHER_NEAR_MISSES)('rejects request with %s before dispatch', async (_, url) => {
+    const fixture = setup(undefined, mode);
+    const init = { headers: { authorization: SENTINEL } };
+    await fixture.page.fetch(url, init);
+    expect(fixture.snapshot()).toMatchObject(
+      mode === 'opaque-replay'
+        ? { kind: 'error', code: 'source-request-target-mismatch', singularDispatchCount: 0 }
+        : {
+            kind: 'result',
+            result: { outcome: 'probe-failed', exactTarget: false, singularDispatchCount: 0 },
+          }
+    );
+    expect(fixture.original).toHaveBeenCalledExactlyOnceWith(url, init);
+    expect(fixture.constructed).toHaveLength(0);
+  });
+
   it.each([
     ['empty URL', '', false],
     ['malformed URL', 'https://[', false],
@@ -917,6 +953,7 @@ describe.each(['opaque-replay', 'opaque-probe'])('actual source response boundar
     ['extra query', `${SOURCE}&extra=1`, false],
     ['duplicate query', `${SOURCE}&num_turns=10`, false],
     ['encoded query', SOURCE.replace('num_turns', '%6eum_turns'), false],
+    ...MODEL_SWITCHER_NEAR_MISSES.map(([label, url]) => [label, url, false] as const),
     ['missing query', SOURCE.split('?')[0], false],
     ['username', SOURCE.replace('https://', 'https://user@'), false],
     ['password', SOURCE.replace('https://', 'https://user:password@'), false],
@@ -1040,8 +1077,11 @@ describe.each(['opaque-replay', 'opaque-probe'])('actual source response boundar
     ['absolute string', SOURCE],
     ['root-relative string', SOURCE.slice('https://chatgpt.com'.length)],
     ['native Request', new NativeRequest(SOURCE, { headers: { authorization: SENTINEL } })],
+    ['model switcher disabled', SOURCE_WITH_MODEL_SWITCHER],
   ] as const)('accepts an exact non-redirected response for %s', async (kind, input) => {
     const source = jsonResponse();
+    const url = typeof input === 'string' ? new NodeURL(input, SOURCE).href : input.url;
+    responseMetadata.set(source, { url, redirected: false });
     const sourcePromise = Promise.resolve(source);
     const fixture = setup(
       pageInput => (pageInput === input ? sourcePromise : Promise.resolve(jsonResponse())),
@@ -1059,12 +1099,16 @@ describe.each(['opaque-replay', 'opaque-probe'])('actual source response boundar
               kind: 'result',
               result: {
                 outcome: kind === 'native Request' ? 'eligible' : 'eligible-init-plain-headers',
+                singularDispatchCount: 0,
               },
             }
       )
     );
     expect(fixture.original.mock.calls[0]).toEqual(args);
     expect(fixture.original).toHaveBeenCalledTimes(mode === 'opaque-replay' ? 2 : 1);
+    expect(fixture.constructed.map(request => request.url)).toEqual(
+      mode === 'opaque-probe' && kind === 'native Request' ? [] : [SINGULAR]
+    );
     expect(source.bodyUsed).toBe(false);
   });
 

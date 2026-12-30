@@ -15,8 +15,8 @@ showed the association both immediately and after a Liska-only reload.
 Keep this association; do not repeat Observe or Forget for that evidence.
 It is a local pseudonym, not proof of account or response ownership.
 
-**Fresh ChatGPT regression is blocked at graph acquisition.** The installed
-#194 control wrote a partial rendered note to both destinations, with no new
+**ChatGPT detail acquisition recovered on the installed image control.**
+Before the fix, #194 wrote a partial note to both destinations, with no new
 capture folder in either. Choose branch ended before a choice. The browser
 reported a passive request timeout, but that is not the final cause: normal
 mode can try its separate graph path once after that timeout. The old popup
@@ -27,17 +27,25 @@ The installed diagnostic candidate `8805e22` reported
 notification and the popup. This locates the stop before dispatch, not which
 part of the source address differed. The diagnostic keeps only a fixed code
 on the scoped export operation; no capture rule or archive format changed.
-Next: verify the actual address shape without retaining private values.
-Do not broaden accepted requests on a guess or proceed to the long control
-until the short control produces a verified snapshot. #195 merged reviewed
-head `a63b959` into `dab6374` (14,395 passed, five skipped). All 86 installed
+PR #195 merged `a63b959` into `dab6374` (14,395 passed, five skipped). All 86 installed
 files / 6,582,059 bytes matched the final ZIP. The live diagnostic above was
 not repeated on that final build.
+
+Two observed detail requests included `include_model_switcher_metadata=false`.
+The [exact third spelling](docs/adr/031-loss-aware-archive-pipeline.md) reproduced
+the stop offline. The updated 92-file candidate matched the installed tree.
+One explicit branch selection produced byte-identical verified seven-file
+snapshots in File and Obsidian. Raw normalization reproduced both canonical
+files (35 nodes, 34 messages, one leaf); both Markdown notes had 19 reading
+messages, matched byte for byte and linked four files. HTML and Text matched
+their receipts. Two JPEGs and two PNGs matched the historical control; the
+same two other references remain unattempted. This is not complete asset
+coverage. The long multi-branch control is a separate acceptance check.
 
 [ADR-108](docs/adr/108-private-chatgpt-scope-recovery.md) landed in #196
 (`8c75536` → `10b8dad`, identical trees, 14,477 tests passed, five skipped,
 both reviews complete). Its private export page has synthetic evidence only.
-Comet still has #195. The installed Save As and independent byte check require
+The installed Save As and independent byte check require
 separate acknowledgement. Do not rely on the association for resume.
 
 For [manual Claude](docs/adr/104-claude-manual-baseline-attempt.md#destination-aware-readback),
@@ -47,7 +55,9 @@ confirmation or reservation as applicable. In the separate manual store a
 synthetic 17th target needed its own Start; no earlier target was replayed.
 The general journal still has a 16-record lifetime limit.
 
-[Inspect slot progress](docs/adr/109-claude-local-slot-progress.md) reconciles
+[Inspect slot progress](docs/adr/109-claude-local-slot-progress.md) merged in
+#198 (`63d23de` → `72579bd`, both reviews clean, CI 14,551 passed and five
+skipped; reviewed and merged trees identical). It reconciles
 the selected Claude slot's original holds, retained candidates and charged
 attempts locally. It cannot queue or start anything. The next installed
 check is Inspect only, without creating a candidate or touching a hold.
