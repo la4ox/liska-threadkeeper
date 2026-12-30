@@ -266,6 +266,7 @@ it.each(['arm', 'destination', 'permission', 'source', 'missing-at-cas'] as cons
     const put = vi.spyOn(IDBObjectStore.prototype, 'put');
     const separate = new IDBFactory(),
       open = t.factory.open.bind(t.factory);
+    const healthySettings = t.deps.settings;
     if (cut === 'arm') t.arm.mockResolvedValueOnce({ armed: false });
     if (cut === 'permission') t.h.deps.permitted.mockResolvedValueOnce(false);
     if (cut === 'destination') t.settings.outputOptions.obsidian = false;
@@ -292,10 +293,88 @@ it.each(['arm', 'destination', 'permission', 'source', 'missing-at-cas'] as cons
     expect(t.write).not.toHaveBeenCalled();
     expect(await separate.databases()).toEqual([]);
     vi.restoreAllMocks();
+    t.deps.settings = healthySettings;
+    if (cut === 'destination') {
+      expect((await t.run('inspect')).state).toBe('destination-unverified');
+      t.settings.outputOptions.obsidian = true;
+    }
     expect(await t.run('inspect')).toEqual(receipt);
     expect(await inspectAttempt(t.factory, identity)).toEqual(before);
   }
 );
+it.each(['folder', 'origin', 'disabled', 'unreadable'] as const)(
+  'does not present a confirmed snapshot as current after a destination change: %s',
+  async drift => {
+    const t = await setup();
+    const confirmed = await t.run('start');
+    expect(confirmed.state).toBe('confirmed');
+    const { identity } = await readManualSource(t.factory, t.owner.slotId, t.id);
+    const original = await inspectAttempt(t.factory, identity);
+    const priorSettings = t.deps.settings;
+    const changed = {
+      ...t.settings,
+      vaultPath: drift === 'folder' ? 'Other' : t.settings.vaultPath,
+      obsidianUrl: drift === 'origin' ? 'http://127.0.0.1:27124' : t.settings.obsidianUrl,
+      outputOptions: { obsidian: drift !== 'disabled' },
+    };
+    t.deps.settings = async () => {
+      if (drift === 'unreadable') throw new Error('private settings unavailable');
+      return changed as never;
+    };
+    t.arm.mockClear();
+    t.send.mockClear();
+    t.write.mockClear();
+    for (const command of ['inspect', 'recover', 'start'] as const) {
+      const current = await t.run(command);
+      expect(current).toMatchObject({
+        state: 'destination-unverified',
+        charged: 1,
+        verifiedArtifacts: 3,
+      });
+      expect(readManualReceipt(current)).toEqual(current);
+    }
+    t.deps.settings = priorSettings;
+    expect(await t.run('inspect')).toEqual(confirmed);
+    expect(await inspectAttempt(t.factory, identity)).toEqual(original);
+    expect(t.arm).not.toHaveBeenCalled();
+    expect(t.send).not.toHaveBeenCalled();
+    expect(t.write).not.toHaveBeenCalled();
+  }
+);
+
+it('a changed destination cannot offer or arm a reserved attempt, even before CAS', async () => {
+  const t = await setup();
+  for (let i = 0; i < 4; i++) t.h.deps.permitted.mockResolvedValueOnce(true);
+  t.h.deps.permitted.mockResolvedValueOnce(false);
+  const reserved = await t.run('start');
+  expect(reserved.state).toBe('reserved');
+  const { identity } = await readManualSource(t.factory, t.owner.slotId, t.id);
+  const before = await inspectAttempt(t.factory, identity);
+  const original = t.settings.vaultPath;
+  t.settings.vaultPath = 'Changed folder';
+  t.arm.mockClear();
+  for (const command of ['inspect', 'recover', 'start'] as const)
+    expect(await t.run(command)).toMatchObject({
+      state: 'destination-unverified',
+      charged: 1,
+      verifiedArtifacts: 0,
+    });
+  expect(t.arm).not.toHaveBeenCalled();
+  expect(t.send).not.toHaveBeenCalled();
+  expect(t.write).not.toHaveBeenCalled();
+  expect(await inspectAttempt(t.factory, identity)).toEqual(before);
+  t.settings.vaultPath = original;
+  expect(await t.run('inspect')).toEqual(reserved);
+  expect((await t.run('start')).state).toBe('confirmed');
+  expect(t.send.mock.calls[0][2]).toMatchObject({
+    intent: {
+      operationId: before!.operationId,
+      attemptId: before!.attemptId,
+      captureId: before!.captureId,
+    },
+  });
+});
+
 it('source drift after a capture cannot be used to publish a fresh confirmed or dispatchable result', async () => {
   const t = await setup();
   expect((await t.run('start')).state).toBe('confirmed');

@@ -141,7 +141,8 @@ it.each([
       a = (await advanceAttempt(t.factory, a, { kind: 'begin-write' }))!;
     if (cut === 'evidence') a = (await advanceAttempt(t.factory, a, { kind: 'verified' }))!;
     const inspected = await t.run('inspect');
-    expect(inspected.state).toBe(cut === 'reservation' ? 'reserved' : 'unknown');
+    // The test reservation was created with a different destination-plan digest.
+    expect(inspected.state).toBe(cut === 'reservation' ? 'destination-unverified' : 'unknown');
     expect(inspected.verifiedArtifacts).toBe(cut === 'evidence' ? 1 : 0);
     expect((await inspectAttempt(t.factory, t.source.identity))!.phase).toBe(a.phase);
     expect((await t.run('recover')).state).toBe(inspected.state);
@@ -154,7 +155,8 @@ it.each([
       expect(await t.run('start')).toEqual(inspected);
     } else {
       // Different destination configuration cannot adopt a paused reservation.
-      expect((await t.run('start')).state).toBe('reserved');
+      expect((await t.run('start')).state).toBe('destination-unverified');
+      expect(t.arm).not.toHaveBeenCalled();
       expect(await t.reserve(current)).toEqual(a);
     }
   }

@@ -1166,9 +1166,14 @@
   "manualBaselineStateInFlight": {
     "message": "処理中です。確認または復旧してください。再度開始しないでください。"
   },
-  "manualBaselineStateConfirmed": { "message": "対象を確認できました。" },
+  "manualBaselineStateConfirmed": {
+    "message": "この処理では、書き込み時に 3 件のアーカイブファイルすべてを検証しました。"
+  },
+  "manualBaselineStateDestinationUnverified": {
+    "message": "現在の Obsidian の保存先が前回と同じか確認できませんでした。件数は前回の記録です。元のアドレスとフォルダーを確認してから、もう一度状態を確認してください。"
+  },
   "manualBaselineStateConfirmedEmpty": {
-    "message": "空の対象を確認できました。必要な 2 件の成果物はどちらも検証済みです。"
+    "message": "この処理では、空の会話に必要な 2 件のファイルをどちらも書き込み時に検証しました。"
   },
   "manualBaselineStatePartial": {
     "message": "対象は部分的に処理されました。自動再試行はしません。"

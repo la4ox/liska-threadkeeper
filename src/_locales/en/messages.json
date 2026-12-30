@@ -1277,9 +1277,14 @@
   "manualBaselineStateInFlight": {
     "message": "Work is in flight. Inspect or recover; do not start again."
   },
-  "manualBaselineStateConfirmed": { "message": "The target is confirmed." },
+  "manualBaselineStateConfirmed": {
+    "message": "This attempt verified all three archive files at write time."
+  },
+  "manualBaselineStateDestinationUnverified": {
+    "message": "The current Obsidian destination could not be matched to the earlier attempt. Counts refer to that attempt. Check the original address and folder, then inspect again."
+  },
   "manualBaselineStateConfirmedEmpty": {
-    "message": "The empty target is confirmed: both required artifacts are verified."
+    "message": "This attempt verified both required files for an empty conversation at write time."
   },
   "manualBaselineStatePartial": { "message": "The target is partial; no automatic retry." },
   "manualBaselineStateScopeStopped": {

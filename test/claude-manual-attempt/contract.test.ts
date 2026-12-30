@@ -47,6 +47,8 @@ it('public strict protocol accepts only the exact command-specific fields and bo
     { ...good, accountComplete: true },
     { ...good, verifiedArtifacts: NaN },
     { ...good, verifiedArtifacts: 4 },
+    manualReceipt('destination-unverified', 0),
+    manualReceipt('destination-unverified', 1, 1),
     manualReceipt('confirmed', 1, 1),
     manualReceipt('reserved', 1, 2),
     manualReceipt('confirmed-empty', 1, 3),

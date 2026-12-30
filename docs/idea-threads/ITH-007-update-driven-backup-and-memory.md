@@ -3710,6 +3710,50 @@ Do not export the retained pair automatically.
 Trigger: T61 is accepted and the association is about to become an input to
 catalog admission or update discovery.
 
+### E133 — A budget rollover is not journal rollover
+
+The general provider checkpoint can describe 17 selected items but retains
+only 16 operations in its lifetime. A new budget window changes the stop from
+budget exhaustion to capacity exhaustion, not a fresh reservation. Even a
+consistent producer observation remains awaiting resolution.
+
+The separate Claude manual store has a 64-attempt ceiling. In a synthetic
+catalog with nine holds and 17 unresolved targets, 16 independent manual
+confirmations survived a module restart. Reinspecting and explicitly trying
+those targets again produced no further detail handoff or destination write.
+The seventeenth target did not start until explicitly requested. A separate
+lost-readback case preserved one verified artifact and fenced the next target.
+These are simulated provider and writer effects, not a live batch receipt.
+
+### E134 — Old verification counts can outlive the selected destination
+
+On the previous implementation, five synthetic checks exposed an old
+confirmation after an address, folder, availability or settings-read change,
+or a resumable-looking reservation for a different destination. The existing
+transaction rejected a mismatched claim but the earlier display could not
+be used to decide whether to skip the target.
+
+### D77 — Match the destination before interpreting earlier work
+
+Preserve the original attempt, charge and readback counts. When the normalized
+Obsidian plan no longer matches, do not call the old write confirmation
+current or offer a reserved attempt for resume. Restoring settings and
+inspecting again does not issue a request. Matching settings do not prove
+the files still exist.
+
+Evidence: E133, E134
+
+### T63 — Reconcile confirmed manual targets before choosing a batch
+
+Bind a read-only progress view to one exact slot, catalog, paused seed,
+observation and destination plan. Keep holds, confirmed attempts and
+unresolved effects distinct. Do not copy records into another journal,
+reset capacity, or schedule a new provider read.
+
+Trigger: destination-aware manual readback passes repository gates. A
+multi-target execution policy and any change to protective limits remain
+separate decisions.
+
 ## Observations
 
 - [hypothesis] H1: daily backup initially appeared equivalent to reopening every chat or keeping a fixed selection
@@ -3993,6 +4037,10 @@ catalog admission or update discovery.
 - [decision] D76: match by immutable slot, check revision and reread both originals before private delivery
 - [evidence] E132: private delivery uses the selected records and an exact download ID without starting a provider operation #synthetic
 - [tail] T62: export the exact slot plus association privately before catalog or update discovery depends on it
+- [evidence] E133: a separate seventeenth manual Claude target works after restart; the provider journal still stops at capacity #synthetic
+- [evidence] E134: five cases reproduced earlier receipts being presented without matching the current destination #synthetic
+- [decision] D77: preserve the historical facts and require destination agreement before presenting a confirmation or reservation as applicable
+- [tail] T63: reconcile a selected owner's manual target progress without retrying, migrating or expanding capacity
 
 ## Relations
 
@@ -4171,3 +4219,5 @@ catalog admission or update discovery.
 - S165 — local receipt `LISKA-GRAPH-OUTCOME-20261230`; visibility: local-only; fixed UI outcome on `8805e22` and unchanged inventories only; [request target check](../../src/content/capture/chatgpt-document-start.ts).
 - S166 — [ADR-108: private ChatGPT scope recovery](../adr/108-private-chatgpt-scope-recovery.md), [offline preparation tests](../../test/chatgpt-scope-recovery/prepare.test.ts).
 - S167 — [private transport](../../test/chatgpt-scope-recovery/route.test.ts), [download](../../test/chatgpt-scope-recovery/download.test.ts) and [runtime dependency boundary](../../test/arch/chatgpt-scope-recovery-boundary.test.ts); no installed save.
+- S168 — [PR #196](https://github.com/la4ox/liska-threadkeeper/pull/196), reviewed head `8c75536`, merged main `10b8dad`; synthetic recovery only.
+- S169 — [general checkpoint capacity](../../test/resumability-journal/provider-baseline/progress.test.ts), [manual restart](../../test/claude-manual-attempt/resume-window.test.ts) and [destination drift](../../test/claude-manual-attempt/operation.test.ts); [ADR-104](../adr/104-claude-manual-baseline-attempt.md#destination-aware-readback).
